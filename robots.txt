@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://delmar85.github.io/americamex-web/sitemap.xml

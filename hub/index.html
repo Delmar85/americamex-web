@@ -741,24 +741,13 @@ body.sin-red .app{padding-top:38px}
 }
 @media (prefers-reduced-motion:reduce){.page.show,.modal,.overlay,.toast{animation:none!important}}
 </style>
-<script>
-/* diagnóstico: si algo falla al cargar, lo muestra en pantalla */
-window.addEventListener('error', function (e) {
-  if (!e.message) return;
-  try {
-    var d = document.getElementById('__diag');
-    if (!d) { d = document.createElement('div'); d.id = '__diag'; d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#a31515;color:#fff;font:600 13px monospace;padding:10px 14px;white-space:pre-wrap;max-height:40vh;overflow:auto'; (document.body || document.documentElement).appendChild(d); }
-    d.textContent += 'ERROR: ' + (e.message || e.type) + (e.filename ? '  [' + e.filename.split('/').pop() + ':' + e.lineno + ':' + e.colno + ']' : '') + '\n';
-  } catch (x) {}
-}, true);
-</script>
 </head>
 <body>
 
 <!-- LOGIN -->
 <div class="login" id="loginScreen">
   <div class="login-box">
-    <img src="logo-large.png" alt="AmericaMex Multi-Services" onerror="this.style.display='none'">
+    <img src="../logo.png" alt="AmericaMex Multi-Services" onerror="this.style.display='none'">
     <h1>Entra al Hub</h1>
     <p class="login-sub">Clientes, trámites e impuestos del equipo.</p>
     <input type="email" id="email" placeholder="Correo" autocomplete="username">
@@ -771,7 +760,7 @@ window.addEventListener('error', function (e) {
 <!-- APP -->
 <div class="app hidden" id="app">
   <aside class="sidebar">
-    <div class="logo-box"><img src="logo-large.png" alt="AmericaMex Multi-Services" onerror="this.parentNode.innerHTML='<span class=logo-fallback>AmericaMex</span>'"></div>
+    <div class="logo-box"><img src="../logo.png" alt="AmericaMex Multi-Services" onerror="this.parentNode.innerHTML='<span class=logo-fallback>AmericaMex</span>'"></div>
     <nav class="nav" id="nav">
       <button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
       <button data-page="clientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Clientes</button>
@@ -786,6 +775,10 @@ window.addEventListener('error', function (e) {
       <div class="navgrp hidden" id="navgrpNeg">Negocio</div>
       <button data-page="finanzas" id="navFinanzas" class="hidden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V7M17 16v-3"/></svg>Reportes</button>
       <button data-page="usuarios" id="navUsuarios" class="hidden"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1"/><path d="M19 8v6M16 11h6"/></svg>Usuarios</button>
+      <div class="navgrp">Ecosistema</div>
+      <button type="button" onclick="abrirAnalitica()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>Analítica AI<span class="badge" style="background:var(--red);color:#fff;padding:1px 6px;font-size:10px">AI</span></button>
+      <button type="button" onclick="abrirAnalitica({ modo: 'pdf' })"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Firmar PDF (TaxAct)</button>
+      <button type="button" onclick="window.open('../index.html','_blank','noopener')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Página Web</button>
     </nav>
     <div class="side-foot">
       <div class="ver" id="hubVer">AmericaMex Hub · v33</div>
@@ -847,7 +840,7 @@ window.addEventListener('error', function (e) {
       <div class="page" id="page-clientes">
         <div id="clientesLista">
           <div class="toolbar">
-            <input class="search" id="buscar" type="search" placeholder="Buscar por nombre, teléfono o correo" oninput="renderClientes()">
+            <input class="search" id="buscar" type="search" placeholder="Buscar por nombre, teléfono o correo" oninput="renderClientesDebounced()">
             <span class="count" id="contador"></span>
             <span class="spacer"></span>
             <button class="btn" onclick="abrirMasivo('clientes')">⬆️ Importar de Excel</button>
@@ -1939,7 +1932,7 @@ window.addEventListener('error', function (e) {
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" integrity="sha384-7i/4BYWz4Mn+lJfg2HWfEPfZQ7tmFKF3CTSKlXBpxWjNlLjcg+T6smpHG4gLmU1u" crossorigin="anonymous"></script>
 <script>
 const SUPABASE_URL = 'https://kwebidsoeyfgwtyhoeni.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt3ZWJpZHNvZXlmZ3d0eWhvZW5pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEyMTM3NTgsImV4cCI6MjEwNjc4OTc1OH0.vD1Mt8VosqFStyrxTCaprQ3Ekzvpi-ZwlFa5aTGLSUw';
@@ -2043,11 +2036,17 @@ document.addEventListener('focusout', e => {
   if (esCampoTel(el)) { const f = fmtTel(el.value); if (f && f !== el.value) el.value = f; }
   else if (el.matches && el.matches(SEL_MONTO) && el.value !== '' && !isNaN(Number(el.value))) el.value = Number(el.value).toFixed(2);
 }, true);
-document.addEventListener('DOMContentLoaded', () => {
+let _pulirIniciado = false;
+function iniciarPulirMontos() {
+  if (_pulirIniciado) return;
+  _pulirIniciado = true;
   pulirMontos();
-  new MutationObserver(pedirPulir).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
-});
-if (document.readyState !== 'loading') { pulirMontos(); new MutationObserver(pedirPulir).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] }); }
+  new MutationObserver(ms => {
+    if (ms.some(m => m.type === 'childList' || (m.target && m.target.classList && m.target.classList.contains('overlay')))) pedirPulir();
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciarPulirMontos, { once: true });
+else iniciarPulirMontos();
 
 function waNumero(tel) {
   let n = soloDigitos(tel);
@@ -2218,6 +2217,11 @@ async function logout() {
 async function entrar(user) {
   currentUser = user;
   await cargarRol();
+  if (errorPerfil) {
+    currentUser = null;
+    $('loginError').textContent = 'No pude verificar tu perfil (revisa tu conexión e intenta de nuevo).';
+    return;
+  }
   if (sinPerfil) {
     currentUser = null;
     try { await supabaseClient.auth.signOut(); } catch (e) {}
@@ -2288,9 +2292,10 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && currentUser && Date.now() - ultimaCarga > 15 * 60 * 1000 && !hayVentanaAbierta()) actualizarDatos(true);
 });
 
-let sinPerfil = false;
+let sinPerfil = false, errorPerfil = null;
 async function cargarRol() {
   sinPerfil = false;
+  errorPerfil = null;
   nombrePerfil = currentUser.email.split('@')[0];
   rol = 'staff';
   try {
@@ -2300,6 +2305,7 @@ async function cargarRol() {
     else sinPerfil = true;
   } catch (e) {
     console.error('No pude leer el perfil:', e);
+    errorPerfil = e;
   }
 }
 
@@ -2333,10 +2339,10 @@ document.querySelectorAll('#nav button').forEach(b => b.addEventListener('click'
 
 /* ---------- DATOS ---------- */
 /* ---------- LECTURA COMPLETA (Supabase entrega máx. 1000 filas por llamada; aquí se pide por páginas) ---------- */
-async function leerTodo(tabla, ordenes) {
+async function leerTodo(tabla, ordenes, cols) {
   const PASO = 1000, filas = [];
   for (let desde = 0; ; desde += PASO) {
-    let q = supabaseClient.from(tabla).select('*');
+    let q = supabaseClient.from(tabla).select(cols || '*');
     (ordenes || []).forEach(o => { q = q.order(o[0], { ascending: !!o[1] }); });
     const { data, error } = await q.range(desde, desde + PASO - 1);
     if (error) throw error;
@@ -2534,6 +2540,33 @@ function filaMas(nCols, mostrados, total, act) {
   return '<tr class="fila-mas"><td colspan="' + nCols + '">Mostrando ' + mostrados.toLocaleString('es-MX') + ' de ' + total.toLocaleString('es-MX') +
     ' · <button class="btn btn-sm" data-mas="' + act + '">Ver ' + Math.min(LIM_PASO, total - mostrados) + ' más</button> <button class="btn btn-sm" data-mas="' + act + '-todos">Ver todos</button></td></tr>';
 }
+let _cliSearchTimer = null;
+function renderClientesDebounced() {
+  clearTimeout(_cliSearchTimer);
+  _cliSearchTimer = setTimeout(renderClientes, 140);
+}
+function analiticaBaseUrl() {
+  try {
+    const custom = localStorage.getItem('amx_analitica_url');
+    if (custom && /^https?:\/\//i.test(custom)) return custom.replace(/\/$/, '');
+  } catch (e) {}
+  const h = location.hostname || 'localhost';
+  if (h === 'localhost' || h === '127.0.0.1' || /^(192\.168\.|10\.)/.test(h)) {
+    return 'http://' + h + ':3000';
+  }
+  return 'https://analitica.americamextax.com';
+}
+function abrirAnalitica(opts) {
+  opts = opts || {};
+  const p = new URLSearchParams();
+  if (opts.cliente) p.set('cliente', opts.cliente);
+  if (opts.tel) p.set('tel', opts.tel);
+  if (opts.correo) p.set('correo', opts.correo);
+  if (opts.dir) p.set('dir', opts.dir);
+  if (opts.modo) p.set('modo', opts.modo);
+  const qs = p.toString();
+  window.open(analiticaBaseUrl() + (qs ? '/?' + qs : '/'), '_blank', 'noopener');
+}
 function renderClientes() {
   const q = $('buscar').value.trim();
   if (q !== limCliClave) { limCliClave = q; limCli = LIM_PASO; }
@@ -2615,6 +2648,8 @@ function renderPerfil() {
     (waNumero(c.telefono) ? '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + waNumero(c.telefono) + '?text=' + encodeURIComponent('Hola ' + (String(c.nombre || '').trim().split(/\s+/)[0] || '') + ', le escribe AmericaMex Tax.') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp</a>' +
       '<a class="btn" href="tel:+' + waNumero(c.telefono) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Llamar</a>' : '') +
     '<button class="btn btn-wa-soft" id="btnSegCli">📲 Seguimiento</button>' +
+    '<button class="btn" id="btnAnaliticaCli" style="border-color:#1A3A5C;color:#1A3A5C;background:#EBF1F7">📊 Analítica AI</button>' +
+    '<button class="btn" id="btnFirmarPdfCli" style="border-color:#1B6B3F;color:#1B6B3F;background:#E3F3EA">✍️ Firmar PDF</button>' +
     '<button class="btn" id="btnEditar">Editar</button>' +
     (rol === 'dueno' ? '<button class="btn btn-danger" id="btnBorrar">Eliminar</button>' : '') + '</div>' +
     cliResumenHtml(c) +
@@ -2624,6 +2659,8 @@ function renderPerfil() {
   $('btnVolver').onclick = cerrarPerfil;
   $('btnEditar').onclick = () => abrirModal(c.id);
   $('btnSegCli').onclick = () => abrirSeguimiento({ clienteId: c.id });
+  $('btnAnaliticaCli').onclick = () => abrirAnalitica({ cliente: c.nombre, tel: c.telefono, correo: c.correo, dir: c.direccion });
+  $('btnFirmarPdfCli').onclick = () => abrirAnalitica({ cliente: c.nombre, tel: c.telefono, modo: 'pdf' });
   if ($('btnBorrar')) $('btnBorrar').onclick = () => borrarCliente(c.id);
   $('tabs').addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -2730,13 +2767,10 @@ function renderPagosCliente(c, body) {
 }
 
 /* ---------- ACCESOS ---------- */
+const ACCESOS_COLS = 'id,cliente_id,tramite_id,portal,usuario,numero_caso,tiene_password,notas,created_at,updated_at';
 async function cargarAccesos() {
   try {
-    const { data, error } = await supabaseClient.from('accesos')
-      .select('id,cliente_id,tramite_id,portal,usuario,numero_caso,tiene_password,notas,created_at,updated_at')
-      .order('id', { ascending: false });
-    if (error) throw error;
-    accesos = data || [];
+    accesos = await leerTodo('accesos', [['id', false]], ACCESOS_COLS);
   } catch (e) {
     console.error('Accesos:', e);
     accesos = null;
@@ -2819,12 +2853,18 @@ async function mostrarPassword(id, btn) {
   pwTimers[id] = setTimeout(() => ocultarPw(span, btn), 20000);
 }
 
+let _clipTimer = null;
+async function copiarSensible(txt, msg) {
+  await copiarTexto(txt, msg || 'Copiado. Se borra del portapapeles en 30 segundos.');
+  clearTimeout(_clipTimer);
+  _clipTimer = setTimeout(() => { try { navigator.clipboard.writeText(' '); } catch (e) {} }, 30000);
+}
+
 async function copiarPassword(id) {
   const { data, error } = await supabaseClient.rpc('ver_password', { p_id: Number(id) });
   if (error) { toast('No pude copiarla: ' + error.message, true); return; }
   if (!data) { toast('Este acceso no tiene contraseña.', true); return; }
-  await copiarTexto(data, 'Contraseña copiada. Se borra del portapapeles en 30 segundos.');
-  setTimeout(() => { try { navigator.clipboard.writeText(' '); } catch (e) {} }, 30000);
+  await copiarSensible(data, 'Contraseña copiada. Se borra del portapapeles en 30 segundos.');
 }
 
 const PORTALES = ['USCIS (myUSCIS)', 'IRS', 'Login.gov', 'SSA (my Social Security)', 'CEAC / DS-160', 'Trusted Traveler (SENTRI)', 'EDD', 'DMV', 'Covered California', 'Correo electrónico (Gmail, Outlook)', 'SAT México', 'SRE México', 'INM México'];
@@ -3573,6 +3613,8 @@ function cargarLibXLSX(cb) {
   if (typeof XLSX !== 'undefined') { cb(true); return; }
   const sc = document.createElement('script');
   sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+  sc.integrity = 'sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw';
+  sc.crossOrigin = 'anonymous';
   sc.onload = () => cb(true); sc.onerror = () => cb(false);
   document.head.appendChild(sc);
 }
@@ -3581,6 +3623,13 @@ function bajarArchivo(nombre, blob) {
   a.href = url; a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
+function limpiarSensiblesRespaldo(fila) {
+  const y = Object.assign({}, fila);
+  Object.keys(y).forEach(k => {
+    if (k !== 'tiene_password' && /(cifrad|password|secret|token|ssn_full|numero_enc)/i.test(k)) delete y[k];
+  });
+  return y;
+}
 async function respaldoCompleto() {
   if (rol !== 'dueno') return;
   const b = $('btnRespaldo'); if (b) b.disabled = true;
@@ -3588,8 +3637,8 @@ async function respaldoCompleto() {
   const datos = {}, faltan = [];
   for (const t of RESP_TABLAS) {
     try {
-      let filas = await leerTodo(t, [['id', true]]);
-      if (t === 'intake_envios') filas = filas.map(x => { const y = Object.assign({}, x); delete y.datos_cifrados; return y; }); // nunca copiar SSN/banco
+      let filas = await leerTodo(t, [['id', true]], t === 'accesos' ? ACCESOS_COLS : '*');
+      if (t === 'intake_envios' || t === 'accesos' || t === 'itins') filas = filas.map(limpiarSensiblesRespaldo); // nunca copiar SSN, banco, ITIN o contraseñas cifradas
       datos[t] = filas;
     } catch (e) { faltan.push(t); }
   }
@@ -3650,11 +3699,13 @@ async function abrirBitacora() {
 function cerrarBitacora() { $('overlayAUD').classList.add('hidden'); }
 
 /* ---------- 🔄 En vivo: si alguien del equipo captura algo, se ve al instante ---------- */
+const _vivoGastos = () => (rol === 'dueno' ? cargarGastos() : null);
+const _vivoGastosFijos = () => (rol === 'dueno' ? cargarGastosFijos() : null);
 const VIVO_CARGA = {
-  clientes: () => cargarClientes(), tramites: () => cargarTramites(), pagos: () => cargarPagos(), actualizaciones: () => cargarActs(), tareas: () => cargarTareas(),
-  citas: () => cargarCitas(), depositos: () => cargarDepositos(), documentos: () => cargarDocumentos(), declaraciones: () => cargarDeclaraciones(),
-  declaraciones_visitas: () => cargarDeclaraciones(), itins: () => cargarItins(), itin_cartas: () => cargarItins(), intake_envios: () => cargarSolicitudes(),
-  pobox: () => cargarPobox(), pobox_periodos: () => cargarPobox(), gastos: () => (rol === 'dueno' ? cargarGastos() : null)
+  clientes: cargarClientes, tramites: cargarTramites, pagos: cargarPagos, actualizaciones: cargarActs, accesos: cargarAccesos, tareas: cargarTareas,
+  citas: cargarCitas, depositos: cargarDepositos, documentos: cargarDocumentos, negocio: cargarNegocio, declaraciones: cargarDeclaraciones,
+  declaraciones_visitas: cargarDeclaraciones, itins: cargarItins, itin_cartas: cargarItins, intake_envios: cargarSolicitudes,
+  pobox: cargarPobox, pobox_periodos: cargarPobox, gastos: _vivoGastos, gastos_fijos: _vivoGastosFijos
 };
 let vivoCanal = null, vivoPend = new Set(), vivoTimer = null;
 function vivoEstado(on) { const el = $('vivoDot'); if (el) { el.classList.toggle('on', !!on); el.title = on ? 'En vivo: los cambios del equipo aparecen solos' : 'Sin conexión en vivo (usa Actualizar)'; } }
@@ -6096,7 +6147,8 @@ $('repBody').addEventListener('click', e => {
 
 /* ----- exportar a Excel (CSV) ----- */
 function csvCelda(v) {
-  const s = String(v == null ? '' : v);
+  let s = String(v == null ? '' : v);
+  if (/^[=+@\t\r]/.test(s) || (/^-/.test(s) && !/^-\d+(\.\d+)?$/.test(s.trim()))) s = "'" + s;
   return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 }
 
@@ -6581,7 +6633,7 @@ function paperHTML(doc, idioma) {
   const lineas = [n.direccion, fmtTel(n.telefono), n.correo, n.sitio_web].filter(Boolean).map(esc).join('<br>');
   let h = '<div class="paper">';
   if (doc.anulado) h += '<div class="p-void">' + L.anulado + '</div>';
-  h += '<div class="p-head"><div class="p-logo"><img src="logo-large.png" alt="" onerror="this.style.display=\'none\'"></div>' +
+  h += '<div class="p-head"><div class="p-logo"><img src="../logo.png" alt="" onerror="this.style.display=\'none\'"></div>' +
     '<div class="p-biz"><b>' + esc(n.nombre || '') + '</b>' + (n.eslogan ? '<br><i>' + esc(n.eslogan) + '</i>' : '') + (lineas ? '<br>' + lineas : '') + '</div></div>';
   h += '<div class="p-title"><h2>' + L[doc.tipo] + (doc.tipo === 'invoice' ? '<small>' + L.invoiceSub + '</small>' : '') + '</h2>' +
     '<div class="p-num"><span>' + L.no + ' ' + esc(num) + '</span><br><small>' + L.fecha + ': ' + esc(fechaLargaDoc(d.fecha, idioma)) + '</small>' +
@@ -6627,7 +6679,14 @@ function paperHTML(doc, idioma) {
 }
 
 /* ----- cómo pagar: Zelle + Square (con QR) ----- */
-function linkPago(n, d) { return String((d && d.pago_link) || (n && n.square_link) || '').trim(); }
+function urlSegura(u) {
+  const s = String(u || '').trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(s)) return '';
+  return 'https://' + s;
+}
+function linkPago(n, d) { return urlSegura((d && d.pago_link) || (n && n.square_link) || ''); }
 function bloquePago(n, d, L) {
   const link = linkPago(n, d), zd = String(n.zelle_dato || '').trim(), zn = String(n.zelle_nombre || '').trim(), otras = String(n.datos_pago || '').trim();
   if (!link && !zd && !otras) return '';
@@ -6646,15 +6705,18 @@ function qrSvg(texto) {
   if (typeof qrcode === 'undefined') { cargarLibQR(() => { if (docActual && !$('overlayDOC').classList.contains('hidden')) renderDocumento(); }); return ''; }
   try { const q = qrcode(0, 'M'); q.addData(texto); q.make(); return q.createSvgTag({ cellSize: 3, margin: 0, scalable: true }); } catch (e) { return ''; }
 }
-function cargarLibQR(cb) {
+function cargarLibQR(cb, onErr) {
   if (typeof qrcode !== 'undefined') { cb && cb(); return; }
   window.__qrCbs = window.__qrCbs || []; if (cb) window.__qrCbs.push(cb);
+  window.__qrErrs = window.__qrErrs || []; if (onErr) window.__qrErrs.push(onErr);
   if (window.__qrCargando) return;
   window.__qrCargando = true;
   const sc = document.createElement('script');
   sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
-  sc.onload = () => { window.__qrCargando = false; const l = window.__qrCbs || []; window.__qrCbs = []; l.forEach(f => { try { f(); } catch (e) {} }); };
-  sc.onerror = () => { window.__qrCargando = false; };
+  sc.integrity = 'sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1';
+  sc.crossOrigin = 'anonymous';
+  sc.onload = () => { window.__qrCargando = false; window.__qrErrs = []; const l = window.__qrCbs || []; window.__qrCbs = []; l.forEach(f => { try { f(); } catch (e) {} }); };
+  sc.onerror = () => { window.__qrCargando = false; window.__qrCbs = []; const l = window.__qrErrs || []; window.__qrErrs = []; l.forEach(f => { try { f(); } catch (e) {} }); };
   document.head.appendChild(sc);
 }
 
@@ -7981,7 +8043,7 @@ $('itBody').addEventListener('click', async e => {
   else if (a === 'cambiarnum') { itNumEdit = true; itNumVisto = null; renderItinFicha(); }
   else if (a === 'cancelnum') { itNumEdit = false; renderItinFicha(); }
   else if (a === 'vernum') verItinNumero();
-  else if (a === 'copiar') { try { await navigator.clipboard.writeText(itNumVisto || ''); toast('Número copiado.'); } catch (x) { toast('No pude copiar; selecciónalo a mano.', true); } }
+  else if (a === 'copiar') { await copiarSensible(itNumVisto || '', 'Número copiado. Se borra del portapapeles en 30 segundos.'); }
   else if (a === 'carta') abrirCarta(null, null, i.id);
   else if (a === 'editcarta') abrirCarta(null, b.dataset.cid);
   else if (a === 'cartaresp') itMarcarCartaResp(b.dataset.cid);
@@ -8397,11 +8459,11 @@ function solPartirNombre(n) {
   return { nombre: p[0], apellidos: p.slice(1).join(' ') };
 }
 const solTel10 = v => String(v || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
-function solCampo(label, ver, copiar) {
+function solCampo(label, ver, copiar, sensible) {
   const v = ver == null ? '' : String(ver);
   const c = copiar === undefined ? v : (copiar == null ? '' : String(copiar));
   return '<div class="row cap"><div><small>' + esc(label) + '</small>' + (v ? '<b>' + esc(v) + '</b>' : '<b class="vacio">— no lo llenó</b>') + '</div>' +
-    (v && c ? '<button class="btn btn-sm" data-sol="copiar" data-v="' + esc(c) + '" title="Copiar">📋</button>' : '') + '</div>';
+    (v && c ? '<button class="btn btn-sm" data-sol="copiar" data-v="' + esc(c) + '"' + (sensible ? ' data-sens="1"' : '') + ' title="Copiar">📋</button>' : '') + '</div>';
 }
 function solCandado(label, txt) {
   return '<div class="row cap"><div><small>' + esc(label) + '</small><b class="vacio">🔒 ' + esc(txt || 'Toca «Ver datos protegidos»') + '</b></div></div>';
@@ -8421,7 +8483,7 @@ function solHojaTaxAct(s, h) {
   o += '<div class="sec"><h4>1 · Contribuyente (Taxpayer)</h4><div class="taxg">' +
     solCampo('First name · Primer nombre', solX(s, 'nombre')) + solCampo('Middle name · Segundo nombre', solX(s, 'segundo_nombre')) +
     solCampo('Last name · Apellido(s)', solX(s, 'apellidos')) + solCampo('Suffix · Sufijo', solX(s, 'sufijo')) +
-    (abierto ? solCampo('SSN / ITIN', solFmtSsn(x.ssn), String(x.ssn || '')) : solCandado('SSN / ITIN', s.ssn_ultimos4 ? '•••-••-' + s.ssn_ultimos4 + '  (toca «Ver datos protegidos»)' : '')) +
+    (abierto ? solCampo('SSN / ITIN', solFmtSsn(x.ssn), String(x.ssn || ''), true) : solCandado('SSN / ITIN', s.ssn_ultimos4 ? '•••-••-' + s.ssn_ultimos4 + '  (toca «Ver datos protegidos»)' : '')) +
     solCampo('Date of birth · Fecha de nacimiento', solFechaUS(solX(s, 'nacimiento'))) +
     solCampo('Occupation · Ocupación', solX(s, 'ocupacion')) +
     solCampo('Phone · Teléfono (10 dígitos)', fmtTel(solX(s, 'telefono')), solTel10(solX(s, 'telefono'))) +
@@ -8442,7 +8504,7 @@ function solHojaTaxAct(s, h) {
     else {
       const e = x.esposo, pn = e.apellidos != null ? { nombre: e.nombre, apellidos: e.apellidos } : solPartirNombre(e.nombre);
       o += '<div class="taxg">' + solCampo('First name · Primer nombre', pn.nombre) + solCampo('Middle name · Segundo nombre', e.nombre2 || '') +
-        solCampo('Last name · Apellido(s)', pn.apellidos) + solCampo('SSN / ITIN', solFmtSsn(e.ssn), String(e.ssn || '')) +
+        solCampo('Last name · Apellido(s)', pn.apellidos) + solCampo('SSN / ITIN', solFmtSsn(e.ssn), String(e.ssn || ''), true) +
         solCampo('Date of birth · Fecha de nacimiento', solFechaUS(e.nacimiento)) + solCampo('Occupation · Ocupación', e.ocupacion || '') + '</div>';
       if (e.apellidos == null && e.nombre) o += '<div class="muted" style="font-size:12px;font-weight:600">El cliente escribió el nombre junto («' + esc(e.nombre) + '»): revisa que el apellido esté bien separado.</div>';
     }
@@ -8456,7 +8518,7 @@ function solHojaTaxAct(s, h) {
     const pn = d.apellidos != null ? { nombre: d.nombre, apellidos: d.apellidos } : solPartirNombre(d.nombre);
     o += '<div class="cap-dep"><div class="cap-dep-t">Dependiente ' + (i + 1) + '</div><div class="taxg">' +
       solCampo('First name · Nombre', pn.nombre) + solCampo('Last name · Apellido(s)', pn.apellidos) +
-      solCampo('SSN / ITIN', solFmtSsn(d.ssn), String(d.ssn || '')) + solCampo('Date of birth · Fecha de nacimiento', solFechaUS(d.nacimiento)) +
+      solCampo('SSN / ITIN', solFmtSsn(d.ssn), String(d.ssn || ''), true) + solCampo('Date of birth · Fecha de nacimiento', solFechaUS(d.nacimiento)) +
       solCampo('Relationship · Parentesco', d.parentesco || '') + solCampo('Months in home · Meses que vivió contigo', d.meses || '') + '</div></div>';
   });
   o += '</div>';
@@ -8465,7 +8527,7 @@ function solHojaTaxAct(s, h) {
   if (!abierto) o += solCandado('Banco, ruta y cuenta');
   else if (!x.banco) o += '<div class="muted" style="font-weight:700;padding:8px 0">No puso datos de banco.</div>';
   else o += '<div class="taxg">' + solCampo('Bank · Banco', x.banco.banco || '') + solCampo('Account type · Tipo', x.banco.tipo ? (x.banco.tipo === 'savings' ? 'Savings' : 'Checking') : '') +
-    solCampo('Routing number · Ruta', x.banco.ruta || '') + solCampo('Account number · Cuenta', x.banco.cuenta || '') + '</div>';
+    solCampo('Routing number · Ruta', x.banco.ruta || '', undefined, true) + solCampo('Account number · Cuenta', x.banco.cuenta || '', undefined, true) + '</div>';
   o += '</div>';
 
   if (s.comentarios) o += '<div class="sec"><h4>Comentarios del cliente</h4><div class="row"><div><b style="white-space:pre-wrap">' + esc(s.comentarios) + '</b></div></div></div>';
@@ -8555,8 +8617,15 @@ $('solBody').addEventListener('click', async e => {
   else if (a === 'aimpuestos') solPasarImpuestos();
   else if (a === 'pedirseguro') solPedirSeguro();
   else if (a === 'ocultar') { solSens = null; clearTimeout(solTimer); renderSol(); }
-  else if (a === 'copiartodo') { try { await navigator.clipboard.writeText(solTextoTodo(s)); toast(solSens ? 'Copié todo (incluye SSN y banco: pégalo solo en TaxAct).' : 'Copié todo lo que no es protegido.'); } catch (x) { toast('No pude copiar.', true); } }
-  else if (a === 'copiar') { try { await navigator.clipboard.writeText(b.dataset.v); toast('Copiado.'); } catch (x) { toast('No pude copiar.', true); } }
+  else if (a === 'copiartodo') {
+    const txt = solTextoTodo(s);
+    if (solSens) await copiarSensible(txt, 'Copié todo (incluye SSN y banco; se borra del portapapeles en 30s).');
+    else await copiarTexto(txt, 'Copié todo lo que no es protegido.');
+  }
+  else if (a === 'copiar') {
+    if (b.dataset.sens === '1') await copiarSensible(b.dataset.v, 'Dato protegido copiado. Se borra del portapapeles en 30 segundos.');
+    else await copiarTexto(b.dataset.v, 'Copiado.');
+  }
   else if (a === 'vercl') { cerrarSol(); irA('clientes'); abrirPerfil(b.dataset.cid); }
   else if (a === 'crearcli') {
     const d = solDuplicados(s);
@@ -8619,14 +8688,10 @@ function solQR() {
   if (!url) { box.innerHTML = ''; return; }
   if (typeof qrcode === 'undefined') {
     box.innerHTML = '<div class="muted">Generando QR…</div>';
-    if (!window.__qrCargando) {
-      window.__qrCargando = true;
-      const sc = document.createElement('script');
-      sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
-      sc.onload = () => { window.__qrCargando = false; solQR(); };
-      sc.onerror = () => { window.__qrCargando = false; $('sqCanvas').innerHTML = '<div class="muted">No cargó el generador de QR (revisa internet). El enlace sí funciona.</div>'; };
-      document.head.appendChild(sc);
-    }
+    cargarLibQR(
+      () => solQR(),
+      () => { $('sqCanvas').innerHTML = '<div class="muted">No cargó el generador de QR (revisa internet). El enlace sí funciona.</div>'; }
+    );
     return;
   }
   const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
@@ -8692,7 +8757,12 @@ function gAbrir(i) {
   $('gBuscar').value = ''; gBuscarRender(); $('gBuscar').blur();
   r.ir();
 }
-$('gBuscar').addEventListener('input', () => { gSel = 0; gBuscarRender(); });
+let _gBuscarTimer = null;
+$('gBuscar').addEventListener('input', () => {
+  gSel = 0;
+  clearTimeout(_gBuscarTimer);
+  _gBuscarTimer = setTimeout(gBuscarRender, 130);
+});
 $('gBuscar').addEventListener('focus', gBuscarRender);
 $('gBuscar').addEventListener('keydown', e => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -9474,9 +9544,9 @@ async function borrarCaso() {
   if (t) await supabaseClient.from('tramites').delete().eq('id', t.id);
   cerrarCaso(); await Promise.all([cargarCasos(), cargarTramites()]); refrescarTodo(); toast('Carta eliminada.');
 }
-VIVO_CARGA.decl_casos = () => cargarCasos();
+VIVO_CARGA.decl_casos = cargarCasos;
 
-VIVO_CARGA.cortes_caja = () => cargarCortes();
+VIVO_CARGA.cortes_caja = cargarCortes;
 
 /* ---------- ARRANQUE ---------- */
 if (window.matchMedia('(max-width:860px)').matches) $('gBuscar').placeholder = 'Buscar cliente…';
