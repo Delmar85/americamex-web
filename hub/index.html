@@ -775,6 +775,7 @@ body.sin-red .app{padding-top:38px}
       <div class="navgrp hidden" id="navgrpNeg">Negocio</div>
       <button data-page="finanzas" id="navFinanzas" class="hidden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V7M17 16v-3"/></svg>Reportes</button>
       <button data-page="usuarios" id="navUsuarios" class="hidden"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1"/><path d="M19 8v6M16 11h6"/></svg>Usuarios</button>
+      <button data-page="wisp" id="navWisp" class="hidden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Plan WISP (IRS)</button>
       <div class="navgrp">Ecosistema</div>
       <button type="button" onclick="abrirAnalitica()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>Analítica AI<span class="badge" style="background:var(--red);color:#fff;padding:1px 6px;font-size:10px">AI</span></button>
       <button type="button" onclick="abrirAnalitica({ modo: 'pdf' })"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Firmar PDF (TaxAct)</button>
@@ -929,6 +930,17 @@ body.sin-red .app{padding-top:38px}
           <button class="btn-primary" onclick="abrirUsuarioNuevo()">+ Nuevo usuario</button>
         </div>
         <div id="usBody"></div>
+      </div>
+
+      <!-- PLAN WISP (SOLO ADMINISTRADORES · IRS PUB. 5708 / FTC SAFEGUARDS) -->
+      <div class="page" id="page-wisp">
+        <div class="toolbar">
+          <span class="muted" style="font-weight:600">🔒 Solo administradores · Plan Escrito de Seguridad de Información (WISP — IRS Pub. 5708 &amp; 16 CFR Part 314)</span>
+          <span class="spacer"></span>
+          <button class="btn" onclick="wispCopiarTexto()">📋 Copiar WISP</button>
+          <button class="btn-primary" onclick="wispImprimirPdf()">🖨️ Imprimir / Guardar PDF Oficial (IRS)</button>
+        </div>
+        <div id="wispBody"></div>
       </div>
       <div class="page" id="page-pobox">
         <div class="toolbar">
@@ -2256,6 +2268,7 @@ async function entrar(user) {
   $('navFinanzas').classList.toggle('hidden', rol !== 'dueno');
   $('navgrpNeg').classList.toggle('hidden', rol !== 'dueno');
   $('navUsuarios').classList.toggle('hidden', rol !== 'dueno');
+  if ($('navWisp')) $('navWisp').classList.toggle('hidden', rol !== 'dueno');
   $('loginScreen').classList.add('hidden');
   $('app').classList.remove('hidden');
   ponerFecha();
@@ -2336,9 +2349,14 @@ function ponerFecha() {
 }
 
 /* ---------- NAVEGACIÓN ---------- */
-const titulos = { dashboard:'Dashboard', clientes:'Clientes', tramites:'Trámites', citas:'Calendario', tareas:'Tareas', impuestos:'Impuestos', itin:'ITIN', pobox:'P.O. Boxes', usuarios:'Usuarios', solicitudes:'Solicitudes', finanzas:'Reportes' };
+const titulos = { dashboard:'Dashboard', clientes:'Clientes', tramites:'Trámites', citas:'Calendario', tareas:'Tareas', impuestos:'Impuestos', itin:'ITIN', pobox:'P.O. Boxes', usuarios:'Usuarios', wisp:'Plan WISP (IRS)', solicitudes:'Solicitudes', finanzas:'Reportes' };
 
 function irA(page) {
+  if (!page) return;
+  if ((page === 'wisp' || page === 'usuarios' || page === 'finanzas') && rol !== 'dueno') {
+    toast('Esta sección es solo para administradores.', true);
+    return;
+  }
   document.querySelectorAll('.page').forEach(p => p.classList.remove('show'));
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.page === page));
   $('page-' + page).classList.add('show');
@@ -2353,10 +2371,11 @@ function irA(page) {
   if (page === 'itin') renderItin();
   if (page === 'pobox') renderPobox();
   if (page === 'usuarios') renderUsuarios();
+  if (page === 'wisp') renderWisp();
   if (page === 'solicitudes') renderSolicitudes();
   if (page === 'finanzas') renderReportes();
 }
-document.querySelectorAll('#nav button').forEach(b => b.addEventListener('click', () => irA(b.dataset.page)));
+document.querySelectorAll('#nav button').forEach(b => b.addEventListener('click', () => { if (b.dataset.page) irA(b.dataset.page); }));
 
 /* ---------- DATOS ---------- */
 /* ---------- LECTURA COMPLETA (Supabase entrega máx. 1000 filas por llamada; aquí se pide por páginas) ---------- */
@@ -9623,6 +9642,272 @@ async function borrarCaso() {
 VIVO_CARGA.decl_casos = cargarCasos;
 
 VIVO_CARGA.cortes_caja = cargarCortes;
+
+/* =====================================================================
+   PLAN WISP (SOLO ADMINISTRADORES) · IRS Pub. 5708 / Pub. 4557 / FTC Safeguards Rule (16 CFR Part 314)
+   ===================================================================== */
+const WISP_KEY = 'amx_wisp_cfg_v1';
+const WISP_CHECKS = [
+  { id:'encyro', ok:true, cat:'Cifrado en tránsito y entrega', t:'Encyro Pro activo para intercambio cifrado de W-2, IDs, 1040 y firmas KBA remotas', d:'Cubierto con https://www.encyro.com/americamexmultiservices (TLS + AES-256).' },
+  { id:'intake', ok:true, cat:'Formulario seguro', t:'Formulario web con cifrado de SSN/banco, vista restringida (últimos 4) y purga automática en 48 h', d:'Cubierto por AmericaMex Hub (intake_envios + borrado automático al marcar «Ya capturé»).' },
+  { id:'rbac', ok:true, cat:'Control de acceso', t:'Cuentas individuales con roles (Administrador vs Asociado) en AmericaMex Hub', d:'Cubierto: cada miembro entra con su propio correo y contraseña; reportes/usuarios bloqueados a Admin.' },
+  { id:'ephemeral', ok:true, cat:'Analítica AI', t:'AmericaMex Analítica procesa PDFs, cartas y firmas QR de forma efímera (0 PII en disco)', d:'Cubierto: sesiones QR expiran en 30 min y los PDFs nunca se almacenan en servidor.' },
+  { id:'bitlocker', ok:false, cat:'Cifrado en reposo (PC oficina)', t:'BitLocker (Windows Pro) o FileVault (Mac) activado en todas las PCs con TaxAct Pro', d:'IMPORTANTE: Encyro cifra al enviar, pero el disco local donde corre TaxAct Pro también debe estar cifrado.' },
+  { id:'mfa', ok:false, cat:'Autenticación 2FA / MFA', t:'Verificación en 2 pasos (MFA) activa en TaxAct Pro, Encyro, Gmail/Correo e IRS e-Services', d:'Obligatorio bajo FTC Safeguards Rule (16 CFR §314.4(c)(5)) para cualquier sistema con datos de clientes.' },
+  { id:'sec6', ok:false, cat:'IRS Security Six', t:'Antivirus actualizado, Firewall activo, actualizaciones automáticas y bloqueo de pantalla (5 min)', d:'Verifica Windows Defender + Firewall ON + bloqueo automático por inactividad en cada estación.' },
+  { id:'wifi', ok:false, cat:'Red y Wi-Fi', t:'Wi-Fi privado con WPA2/WPA3 para la oficina separado del Wi-Fi de invitados/clientes', d:'Nunca compartas la contraseña del Wi-Fi donde corren las computadoras de TaxAct con visitantes.' },
+  { id:'backup', ok:false, cat:'Respaldos cifrados', t:'Respaldo periódico cifrado de archivos de TaxAct Pro (disco externo cifrado o nube cifrada)', d:'Protege contra ransomware o falla de disco duro.' },
+  { id:'fisico', ok:false, cat:'Seguridad física y papel', t:'Archivero con llave para documentos físicos + trituradora de corte cruzado (cross-cut)', d:'Aplica política de escritorio limpio (clean desk) y tritura copias innecesarias al finalizar.' },
+  { id:'staff', ok:false, cat:'Capacitación anual', t:'Capacitación anual del equipo sobre phishing, correos falsos del IRS y manejo de Encyro', d:'Documentar fecha de capacitación con todo el equipo antes de cada temporada de impuestos.' },
+  { id:'review', ok:false, cat:'Revisión anual firmada', t:'Plan WISP revisado, impreso/guardado en PDF y firmado por el Responsable de Seguridad', d:'Requerido anualmente al renovar el PTIN en irs.gov.' }
+];
+
+function wispHoyISO() { return new Date().toISOString().slice(0, 10); }
+function wispProximoAnio(iso) {
+  const d = new Date((iso || wispHoyISO()) + 'T12:00:00');
+  if (isNaN(d.getTime())) return '';
+  d.setFullYear(d.getFullYear() + 1);
+  return d.toISOString().slice(0, 10);
+}
+function wispCargar() {
+  const def = {
+    firmName: (negocio && negocio.nombre) || 'AmericaMex Tax & Multi-Services',
+    address: (negocio && negocio.direccion) || '516 E San Ysidro Blvd, San Ysidro, CA 92173',
+    phone: (negocio && negocio.telefono) || '(619) 800-6128',
+    coordinator: nombrePerfil || 'Delmar Alvarez',
+    backupCoord: 'Administrador de Respaldo / Socio',
+    creds: 'IRS CAA · CTEC Registered · California Immigration Consultant Bond',
+    lastReview: wispHoyISO(),
+    nextReview: wispProximoAnio(wispHoyISO()),
+    itContact: 'Soporte TI interno / Encyro Support',
+    checks: Object.fromEntries(WISP_CHECKS.map(c => [c.id, c.ok]))
+  };
+  try {
+    const raw = JSON.parse(localStorage.getItem(WISP_KEY) || 'null');
+    if (raw && typeof raw === 'object') {
+      return { ...def, ...raw, checks: { ...def.checks, ...(raw.checks || {}) } };
+    }
+  } catch (e) {}
+  return def;
+}
+function wispGuardarCfg(cfg) {
+  try { localStorage.setItem(WISP_KEY, JSON.stringify(cfg)); } catch (e) {}
+}
+
+function wispTextoOficial(cfg) {
+  const chk = id => (cfg.checks && cfg.checks[id] ? '[IMPLEMENTED]' : '[ACTION IN PROGRESS]');
+  return [
+    '================================================================================',
+    'WRITTEN INFORMATION SECURITY PLAN (WISP)',
+    cfg.firmName.toUpperCase(),
+    'Prepared in accordance with FTC Safeguards Rule (16 CFR Part 314),',
+    'Gramm-Leach-Bliley Act (GLBA), IRS Publication 4557, IRS Publication 5708,',
+    'and California Civil Code § 1798.82',
+    '================================================================================',
+    '',
+    '1. PRACTICE INFORMATION & QUALIFIED INDIVIDUAL',
+    '   Practice Name:          ' + cfg.firmName,
+    '   Office Address:         ' + cfg.address,
+    '   Telephone:              ' + cfg.phone,
+    '   Credentials / Scope:    ' + cfg.creds,
+    '   Qualified Individual:   ' + cfg.coordinator + ' (Information Security Coordinator)',
+    '   Backup Coordinator:     ' + cfg.backupCoord,
+    '   Effective / Reviewed:   ' + cfg.lastReview,
+    '   Next Scheduled Review:  ' + cfg.nextReview,
+    '',
+    '2. OBJECTIVE & SCOPE',
+    '   This Written Information Security Plan (WISP) establishes administrative,',
+    '   technical, and physical safeguards to protect Nonpublic Personal Information',
+    '   (NPI) and Federal Tax Information (FTI) — including Social Security Numbers,',
+    '   ITINs, dates of birth, bank routing/account numbers, W-2/1099 statements, tax',
+    '   returns, and identity documents — collected, processed, transmitted, stored,',
+    '   or disposed of by ' + cfg.firmName + ' and its authorized personnel.',
+    '',
+    '3. RISK ASSESSMENT & DATA INVENTORY',
+    '   We evaluate foreseeable internal and external risks across our data lifecycle:',
+    '   a) Tax Preparation Software (TaxAct Pro): Local workstations used to prepare',
+    '      and e-file federal (IRS) and California (FTB) tax returns.',
+    '   b) Encrypted Client Portal (Encyro Pro — encyro.com/americamexmultiservices):',
+    '      Used for encrypted transmission of tax documents, W-2/1099 uploads, copies',
+    '      of tax returns, and remote KBA electronic signatures where required.',
+    '   c) AmericaMex Hub CRM & Intake Portal (Supabase HTTPS/TLS): Stores operational',
+    '      client contact records and billing. Sensitive intake fields (full SSN, bank',
+    '      details, dependents) are encrypted in transit and at rest, masked to last-4',
+    '      digits in the UI, require audited reveal, auto-hide in 5 minutes, clear',
+    '      clipboard in 30 seconds, and auto-purge within 48 hours or upon capture.',
+    '   d) AmericaMex Analítica AI: Ephemeral in-memory processing for tax notice',
+    '      analysis, PDF stamping, and in-office QR e-signing (30-min ephemeral token,',
+    '      zero disk persistence of SSNs or client PDFs).',
+    '   e) Physical Paper Records: Temporary intake papers, copies of photo IDs, and',
+    '      signed authorizations kept strictly under physical lock and cross-cut shredded',
+    '      when no longer required.',
+    '',
+    '4. TECHNICAL SAFEGUARDS (IRS "SECURITY SIX" & FTC SAFEGUARDS RULE)',
+    '   - Encrypted Client Transfer (Encyro Pro TLS/AES-256):          ' + chk('encyro'),
+    '   - Encrypted Intake & 48-Hour Auto-Purge (AmericaMex Hub):      ' + chk('intake'),
+    '   - Individual Role-Based Access Control (Admin vs Staff):       ' + chk('rbac'),
+    '   - Ephemeral Zero-PII AI & QR Processing (Analítica AI):        ' + chk('ephemeral'),
+    '   - Full-Disk Encryption at Rest (BitLocker / FileVault on PCs): ' + chk('bitlocker'),
+    '   - Multi-Factor Authentication (MFA/2FA on TaxAct/Encyro/Mail): ' + chk('mfa'),
+    '   - Antivirus, Firewall, Auto-Patching & 5-Min Screen Lock:      ' + chk('sec6'),
+    '   - Segmented Office Wi-Fi (WPA2/WPA3) Separate from Guests:     ' + chk('wifi'),
+    '   - Encrypted Offsite / Local Backups of TaxAct Return Files:    ' + chk('backup'),
+    '   - Policy: Unencrypted email or plain SMS/WhatsApp is NEVER authorized for',
+    '     transmitting full SSNs, bank routing/account numbers, or complete tax returns.',
+    '',
+    '5. PHYSICAL & ADMINISTRATIVE SAFEGUARDS',
+    '   - Physical Security (Locked Cabinets + Cross-Cut Shredding):   ' + chk('fisico'),
+    '   - Clean Desk Policy: No taxpayer files left unattended on desks or printers.',
+    '   - Personnel Access & Offboarding: Unique user logins only; immediate access',
+    '     revocation in Hub, Encyro, email, and TaxAct upon employee separation.',
+    '   - Annual Staff Phishing & Data Security Training:              ' + chk('staff'),
+    '',
+    '6. THIRD-PARTY SERVICE PROVIDER OVERSIGHT',
+    '   All service providers handling or transmitting client data are reviewed for',
+    '   industry-standard encryption (TLS 1.2+/AES-256) and access controls:',
+    '   - TaxAct Professional (tax return preparation & IRS/FTB e-file)',
+    '   - Encyro Pro (encrypted client document exchange, email encryption & KBA e-sign)',
+    '   - Supabase (PostgreSQL CRM database, Auth, Row-Level Security & encrypted intake)',
+    '   - Vercel / Hostinger (HTTPS application hosting with server-side secrets)',
+    '   - Google Gemini API (ephemeral document/case analysis with zero local PII storage)',
+    '',
+    '7. DATA RETENTION & SECURE DISPOSAL',
+    '   - IRS Form 8879 & Tax Return Copies: Retained securely for at least 3 years',
+    '     (or longer as required by IRS / California FTB / CTEC rules).',
+    '   - Temporary Client Intake SSN / Bank Data: Purged immediately upon capture in',
+    '     TaxAct Pro or automatically purged after 48 hours.',
+    '   - Encyro Uploads: Downloaded to encrypted storage and cleared periodically.',
+    '   - Paper Disposal: Destroyed exclusively via cross-cut shredding.',
+    '',
+    '8. DATA THEFT & INCIDENT RESPONSE PLAN (IRS PUB. 4557 / FTC / CALIFORNIA)',
+    '   If unauthorized access, phishing compromise, lost device, or taxpayer data',
+    '   theft is suspected, the Qualified Individual executes the following steps:',
+    '   Step 1 (Immediate Containment): Disconnect affected device from network,',
+    '          revoke active sessions, rotate all passwords/MFA (TaxAct, Encyro, Hub,',
+    '          email, IRS e-Services), and preserve logs without wiping evidence.',
+    '   Step 2 (IRS Notification): Contact the local IRS Stakeholder Liaison immediately',
+    '          (California/San Diego area) to report suspected taxpayer data theft and',
+    '          request an EFIN/PTIN security check.',
+    '   Step 3 (State & Law Enforcement): Report to California Franchise Tax Board',
+    '          (FTB) Practitioner Hotline, local law enforcement (San Diego Police Dept),',
+    '          and FBI IC3 (ic3.gov) as applicable.',
+    '   Step 4 (FTC & California Breach Notice): If 500+ consumers are affected, file',
+    '          FTC Safeguards Rule notification within 30 days (16 CFR §314.4(j)) and',
+    '          comply with California Civil Code §1798.82 (notify affected residents and',
+    '          California Attorney General if >500 CA residents are affected).',
+    '   Step 5 (Client Notification & Remediation): Notify affected clients, advise',
+    '          IRS Identity Protection PIN (IP PIN) enrollment and credit freezes, and',
+    '          update this WISP to prevent recurrence.',
+    '',
+    '9. ANNUAL REVIEW & APPROVAL',
+    '   This WISP is reviewed and tested at least annually (and after any major',
+    '   software or staffing change) by the Qualified Individual.',
+    '',
+    '   Approved & Signed By: ________________________________   Date: ' + cfg.lastReview,
+    '   Name & Title:         ' + cfg.coordinator + ' — Qualified Individual, ' + cfg.firmName,
+    '================================================================================'
+  ].join('\n');
+}
+
+function renderWisp() {
+  if (rol !== 'dueno') { $('wispBody').innerHTML = '<div class="empty">Acceso restringido a administradores.</div>'; return; }
+  const cfg = wispCargar();
+  const doneCount = WISP_CHECKS.filter(c => cfg.checks[c.id]).length;
+  const pct = Math.round((doneCount / WISP_CHECKS.length) * 100);
+  const barCol = pct >= 85 ? 'var(--ok)' : (pct >= 50 ? '#D97706' : 'var(--red)');
+
+  let html = '<div class="two" style="margin-bottom:18px">' +
+    '<div class="card">' +
+      '<h2>Estado de cumplimiento IRS / FTC (WISP)</h2>' +
+      '<p class="muted" style="font-size:13px;margin-bottom:12px">Obligatorio por ley federal (<b>FTC Safeguards Rule 16 CFR Part 314</b> e <b>IRS Pub. 5708 / 4557</b>) para todos los preparadores con PTIN/EFIN/CAA. Encyro cubre el cifrado en tránsito, y aquí documentas todo tu plan completo.</p>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:13px;margin-bottom:6px"><span>Controles verificados</span><span style="color:' + barCol + '">' + doneCount + ' de ' + WISP_CHECKS.length + ' (' + pct + '%)</span></div>' +
+      '<div style="height:10px;border-radius:999px;background:#E3E7ED;overflow:hidden;margin-bottom:14px"><div style="height:100%;width:' + pct + '%;background:' + barCol + ';transition:width .3s"></div></div>' +
+      '<div class="dacts" style="margin:0">' +
+        '<button class="btn btn-sm" type="button" id="wispBtnHoy">✅ Marcar revisión anual hoy (' + esc(wispHoyISO()) + ')</button>' +
+        '<a class="btn btn-sm" href="https://www.irs.gov/pub/irs-pdf/p5708.pdf" target="_blank" rel="noopener">📄 IRS Pub. 5708</a>' +
+        '<a class="btn btn-sm" href="https://www.irs.gov/pub/irs-pdf/p4557.pdf" target="_blank" rel="noopener">📄 IRS Pub. 4557</a>' +
+      '</div>' +
+    '</div>' +
+    '<div class="card">' +
+      '<h2>Responsable y datos del plan</h2>' +
+      '<div class="f2">' +
+        '<div class="f"><label for="wCoord">Responsable (Qualified Individual)</label><input id="wCoord" value="' + esc(cfg.coordinator) + '"></div>' +
+        '<div class="f"><label for="wBackup">Responsable de respaldo</label><input id="wBackup" value="' + esc(cfg.backupCoord) + '"></div>' +
+      '</div>' +
+      '<div class="f2">' +
+        '<div class="f"><label for="wLast">Última revisión</label><input id="wLast" type="date" value="' + esc(cfg.lastReview) + '"></div>' +
+        '<div class="f"><label for="wNext">Próxima revisión anual</label><input id="wNext" type="date" value="' + esc(cfg.nextReview) + '"></div>' +
+      '</div>' +
+      '<div class="f" style="margin-bottom:0"><label for="wCreds">Credenciales / Alcance del despacho</label><input id="wCreds" value="' + esc(cfg.creds) + '"></div>' +
+    '</div>' +
+  '</div>';
+
+  html += '<div class="card" style="margin-bottom:18px"><h2>Checklist de Cumplimiento (Encyro · Hub · Analítica · Oficina física)</h2>' +
+    '<p class="muted" style="font-size:12.5px;margin-bottom:10px">Marca cada control conforme lo verifiques en tus computadoras y oficina. El documento WISP de abajo se actualiza automáticamente.</p>';
+  WISP_CHECKS.forEach(c => {
+    const on = !!cfg.checks[c.id];
+    html += '<label class="row" style="cursor:pointer;align-items:flex-start;gap:12px">' +
+      '<input type="checkbox" data-wchk="' + c.id + '"' + (on ? ' checked' : '') + ' style="width:18px;height:18px;margin-top:3px;accent-color:var(--ok);flex-shrink:0">' +
+      '<div style="flex:1"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="badge ' + (on ? 'b-ok' : 'b-wait') + '" style="font-size:11px">' + (on ? '✓ Listo' : 'Revisar') + '</span><span class="badge b-gray" style="font-size:11px">' + esc(c.cat) + '</span><b>' + esc(c.t) + '</b></div><small style="display:block;margin-top:3px">' + esc(c.d) + '</small></div>' +
+    '</label>';
+  });
+  html += '</div>';
+
+  html += '<div class="card">' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">' +
+      '<h2 style="margin:0">Documento Oficial WISP (listo para presentar al IRS / FTC)</h2>' +
+      '<div class="dacts" style="margin:0"><button class="btn btn-sm" type="button" onclick="wispCopiarTexto()">📋 Copiar texto</button><button class="btn-primary btn-sm" type="button" onclick="wispImprimirPdf()">🖨️ Imprimir / Guardar PDF</button></div>' +
+    '</div>' +
+    '<pre id="wispPre" style="white-space:pre-wrap;font:500 12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#F7F9FC;border:1px solid var(--line);border-radius:10px;padding:18px;color:var(--ink);overflow-x:auto">' + esc(wispTextoOficial(cfg)) + '</pre>' +
+  '</div>';
+
+  $('wispBody').innerHTML = html;
+
+  const guardar = () => {
+    const next = wispCargar();
+    next.coordinator = $('wCoord').value.trim() || next.coordinator;
+    next.backupCoord = $('wBackup').value.trim();
+    next.lastReview = $('wLast').value || wispHoyISO();
+    next.nextReview = $('wNext').value || wispProximoAnio(next.lastReview);
+    next.creds = $('wCreds').value.trim();
+    wispGuardarCfg(next);
+    if ($('wispPre')) $('wispPre').textContent = wispTextoOficial(next);
+  };
+  ['wCoord', 'wBackup', 'wLast', 'wNext', 'wCreds'].forEach(id => $(id).addEventListener('input', guardar));
+  $('wispBtnHoy').onclick = () => {
+    const next = wispCargar();
+    next.lastReview = wispHoyISO();
+    next.nextReview = wispProximoAnio(next.lastReview);
+    next.checks.review = true;
+    wispGuardarCfg(next);
+    renderWisp();
+    toast('Revisión anual del WISP actualizada a hoy (' + next.lastReview + ').');
+  };
+  $('wispBody').querySelectorAll('[data-wchk]').forEach(el => {
+    el.addEventListener('change', () => {
+      const next = wispCargar();
+      next.checks[el.dataset.wchk] = el.checked;
+      wispGuardarCfg(next);
+      renderWisp();
+    });
+  });
+}
+
+async function wispCopiarTexto() {
+  if (rol !== 'dueno') return;
+  await copiarTexto(wispTextoOficial(wispCargar()), 'Plan WISP oficial copiado al portapapeles.');
+}
+
+function wispImprimirPdf() {
+  if (rol !== 'dueno') return;
+  const cfg = wispCargar();
+  const txt = wispTextoOficial(cfg);
+  const w = window.open('', '_blank');
+  if (!w) { toast('Tu navegador bloqueó la ventana de impresión.', true); return; }
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>WISP — ' + esc(cfg.firmName) + '</title><style>body{font-family:Inter,Arial,sans-serif;color:#111;margin:28px 36px;line-height:1.5}header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0D2137;padding-bottom:12px;margin-bottom:18px}header img{height:38px}h1{font-size:18px;margin:0;color:#0D2137}small{color:#475569;font-size:11px}pre{white-space:pre-wrap;font:400 11px/1.55 Consolas,Menlo,monospace;margin:0}@media print{@page{size:letter;margin:14mm}}</style></head><body><header><img src="../logo.png" alt="AmericaMex" onerror="this.style.display=\'none\'"><div style="text-align:right"><h1>Written Information Security Plan (WISP)</h1><small>IRS Pub. 5708 / Pub. 4557 · FTC Safeguards Rule (16 CFR Part 314)</small></div></header><pre>' + esc(txt) + '</pre></body></html>');
+  w.document.close();
+  setTimeout(() => w.print(), 300);
+}
 
 /* ---------- ARRANQUE ---------- */
 if (window.matchMedia('(max-width:860px)').matches) $('gBuscar').placeholder = 'Buscar cliente…';
