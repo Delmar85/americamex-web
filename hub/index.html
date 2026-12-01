@@ -997,6 +997,15 @@ body.sin-red .app{padding-top:38px}
           <select class="filtro" id="solFiltro" onchange="renderSolicitudes()">
             <option value="nuevo">Nuevas (por capturar)</option><option value="capturado">Ya capturadas</option><option value="descartado">Descartadas</option><option value="todas">Todas</option>
           </select>
+          <select class="filtro" id="solTipoFiltro" onchange="renderSolicitudes()">
+            <option value="todos">Todos los trámites</option>
+            <option value="impuestos">🧾 Impuestos</option>
+            <option value="itin">🪪 ITIN</option>
+            <option value="renovacion">💳 Renovación Mica</option>
+            <option value="ciudadania">🇺🇸 Ciudadanía</option>
+            <option value="migracion">👨‍👩‍👧 Migración / Petición</option>
+            <option value="otro">📂 General / Otro</option>
+          </select>
           <span class="count" id="solContador"></span>
           <span class="spacer"></span>
           <button class="btn hidden" id="btnWebMsgs" onclick="abrirWebMsgs()">📩 Mensajes de la página</button>
@@ -1248,7 +1257,18 @@ body.sin-red .app{padding-top:38px}
     <h3>Formulario para clientes</h3>
     <div class="dsub" style="margin-bottom:12px">Mándalo por WhatsApp o enséñales el QR para que lo llenen en su celular. <b>Este enlace es el completo:</b> pide seguro social y banco, viajan cifrados y se borran cuando marcas «Ya capturé». El de la página web no los pide.</div>
     <div class="f"><label for="sqUrl">Enlace del formulario</label><input id="sqUrl" type="url" oninput="solQR()"></div>
-    <div class="f"><label for="sqLang">Idioma con el que abre</label><select id="sqLang" onchange="solQR()"><option value="es">Español</option><option value="en">English</option></select></div>
+    <div class="f2">
+      <div class="f"><label for="sqServ">Trámite preseleccionado</label><select id="sqServ" onchange="solQR()">
+        <option value="">Que el cliente elija</option>
+        <option value="impuestos">🧾 Impuestos (Taxes)</option>
+        <option value="itin">🪪 ITIN</option>
+        <option value="renovacion">💳 Renovación de Mica (I-90)</option>
+        <option value="ciudadania">🇺🇸 Ciudadanía (N-400)</option>
+        <option value="migracion">👨‍👩‍👧 Petición Familiar / SENTRI</option>
+        <option value="otro">📂 Trámite General</option>
+      </select></div>
+      <div class="f"><label for="sqLang">Idioma con el que abre</label><select id="sqLang" onchange="solQR()"><option value="es">Español</option><option value="en">English</option></select></div>
+    </div>
     <div id="sqCanvas" style="text-align:center;margin:10px 0"></div>
     <div class="dacts" style="justify-content:center">
       <button class="btn btn-sm" onclick="solCopiarLink()">📋 Copiar enlace</button>
@@ -8375,7 +8395,35 @@ let solicitudes = [];
 let solId = null;
 let solSens = null;       // datos sensibles abiertos (solo en memoria, se ocultan solos)
 let solTimer = null;
-const SOL_SERV = { impuestos: 'Impuestos', itin: 'ITIN', migracion: 'Migración', otro: 'Otro', seguro: '🔒 Datos protegidos' };
+const SOL_SERV = { impuestos: 'Impuestos', itin: 'ITIN', migracion: 'Migración', otro: 'General / Otro', seguro: '🔒 Datos protegidos' };
+
+function solMeta(s) {
+  const txt = String(s && s.comentarios || '');
+  const mTr = /\[TRAMITE:\s*([^\]]+)\]/i.exec(txt);
+  const mFm = /\[FORMAS:\s*([^\]]+)\]/i.exec(txt);
+  const mDd = /\[DUE_DILIGENCE:\s*([^\]]+)\]/i.exec(txt);
+  const tramite = mTr ? mTr[1].trim() : (SOL_SERV[s && s.servicio] || 'General');
+  const formas = mFm ? mFm[1].split(',').map(x => x.trim()).filter(Boolean) : [];
+  const dd = mDd ? mDd[1].split('·').map(x => x.trim()).filter(Boolean) : [];
+  const tiene1095 = formas.some(f => /1095/i.test(f));
+  const tiene1099 = formas.some(f => /1099|negocio/i.test(f));
+  let tipoClave = (s && s.servicio) || 'otro';
+  if (/renovaci[oó]n|i-90|mica/i.test(tramite)) tipoClave = 'renovacion';
+  else if (/ciudadan[ií]a|n-400/i.test(tramite)) tipoClave = 'ciudadania';
+  let precioSug = '';
+  if (s && s.servicio === 'itin') precioSug = 'Desde $275 (ITIN + 1040 CAA)';
+  else if (s && s.servicio === 'impuestos') {
+    if (tiene1099) precioSug = 'Desde $195+ (1099 / Negocio)';
+    else if (s.num_dependientes > 0) precioSug = 'Desde $165 (Con dependientes / EIC)';
+    else precioSug = 'Desde $135 (1040 W-2 base)';
+  }
+  const notaLimpia = txt
+    .replace(/\[TRAMITE:[^\]]+\]\n?/gi, '')
+    .replace(/\[FORMAS:[^\]]+\]\n?/gi, '')
+    .replace(/\[DUE_DILIGENCE:[^\]]+\]\n?/gi, '')
+    .trim();
+  return { tramite, formas, dd, tiene1095, tiene1099, tipoClave, precioSug, notaLimpia };
+}
 
 async function cargarSolicitudes() {
   try { await supabaseClient.rpc('intake_purgar'); } catch (e) { /* si falla, la función también valida la fecha */ }
@@ -8410,18 +8458,21 @@ function renderSolicitudes() {
   const q = normTexto($('solBuscar').value.trim());
   const dig = $('solBuscar').value.replace(/\D/g, '');
   const fl = $('solFiltro').value;
+  const flTipo = $('solTipoFiltro') ? $('solTipoFiltro').value : 'todos';
   const filas = solicitudes.filter(s => {
     if (fl !== 'todas' && s.estado !== fl) return false;
+    if (flTipo !== 'todos' && solMeta(s).tipoClave !== flTipo) return false;
     if (!q) return true;
-    return normTexto(solNombre(s)).includes(q) || normTexto(s.correo || '').includes(q) || (dig.length >= 4 && (String(s.telefono || '').replace(/\D/g, '').includes(dig) || s.ssn_ultimos4 === dig));
+    const m = solMeta(s);
+    return normTexto(solNombre(s)).includes(q) || normTexto(m.tramite).includes(q) || normTexto(s.correo || '').includes(q) || (dig.length >= 4 && (String(s.telefono || '').replace(/\D/g, '').includes(dig) || s.ssn_ultimos4 === dig));
   }).sort((a, b) => String(b.creado).localeCompare(String(a.creado)));
   $('solContador').textContent = filas.length + (filas.length === 1 ? ' solicitud' : ' solicitudes');
   body.innerHTML = filas.map(s => {
-    const h = solHoras(s), d = solDuplicados(s);
+    const h = solHoras(s), d = solDuplicados(s), m = solMeta(s);
     const estado = s.estado === 'nuevo' ? '<span class="badge b-wait">Por capturar</span>' : (s.estado === 'capturado' ? '<span class="badge b-ok">Capturada</span>' : '<span class="badge b-gray">Descartada</span>');
     return '<tr data-id="' + esc(s.id) + '"><td><b>' + esc(solNombre(s)) + '</b>' + (s.ssn_ultimos4 ? '<br><small class="muted">SSN •••-••-' + esc(s.ssn_ultimos4) + '</small>' : '') + ((d.cl.length || d.prev.length) && s.estado === 'nuevo' ? ' <span class="badge b-wait" style="padding:2px 8px;font-size:10.5px">¿Ya existe?</span>' : '') + '</td>' +
       '<td>' + esc(fmtTel(s.telefono) || '—') + (s.correo ? '<br><small class="muted">' + esc(s.correo) + '</small>' : '') + '</td>' +
-      '<td>' + esc(SOL_SERV[s.servicio] || '—') + (s.num_dependientes ? '<br><small class="muted">' + s.num_dependientes + ' dependiente(s)</small>' : '') + '</td>' +
+      '<td><b>' + esc(m.tramite) + '</b>' + (m.tiene1095 ? ' <span class="badge b-bad" style="font-size:10px;padding:1px 6px">⚠️ 1095-A</span>' : '') + (s.num_dependientes ? '<br><small class="muted">' + s.num_dependientes + ' dependiente(s)</small>' : '') + (m.formas.length ? '<br><small class="muted">' + esc(m.formas.slice(0, 3).join(' · ')) + (m.formas.length > 3 ? '…' : '') + '</small>' : '') + '</td>' +
       '<td>' + esc(fechaCorta(s.creado)) + '</td>' +
       '<td>' + (h ? '<span class="badge b-blue">🔒 ' + solTxtHoras(h) + '</span>' : (s.borrado_en ? '<span class="muted">Borrados</span>' : '<span class="muted">—</span>')) + '</td><td>' + estado + '</td></tr>';
   }).join('');
@@ -8552,9 +8603,22 @@ function solTextoTodo(s) {
 function renderSol() {
   const s = solDe(solId);
   if (!s) { cerrarSol(); return; }
-  const d = solDuplicados(s), h = solHoras(s);
+  const d = solDuplicados(s), h = solHoras(s), m = solMeta(s);
+  const waTel = waNumero(s.telefono);
   let html = '<div class="dhead"><div><h3>' + esc(solNombre(s)) + '</h3></div><div><span class="badge ' + (s.estado === 'nuevo' ? 'b-wait' : s.estado === 'capturado' ? 'b-ok' : 'b-gray') + '">' + (s.estado === 'nuevo' ? 'Por capturar' : s.estado === 'capturado' ? 'Capturada' : 'Descartada') + '</span></div></div>' +
-    '<div class="dsub">' + esc(SOL_SERV[s.servicio] || '') + '  ·  llegó ' + esc(fechaCorta(s.creado)) + (s.idioma === 'en' ? '  ·  English' : '') + '</div>';
+    '<div class="dsub"><b>' + esc(m.tramite) + '</b>  ·  llegó ' + esc(fechaCorta(s.creado)) + (s.idioma === 'en' ? '  ·  English' : '') + (m.precioSug ? '  ·  <span style="color:var(--ok);font-weight:700">' + esc(m.precioSug) + '</span>' : '') + '</div>';
+
+  // Resumen visual de Formas, Due Diligence y accesos rápidos (WhatsApp faltantes / Analítica AI)
+  html += '<div class="sec" style="background:#F4F7FB;border-radius:12px;padding:12px 14px;margin-bottom:14px">' +
+    '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px">' +
+    '<span class="badge b-blue">' + esc(m.tramite) + '</span>' +
+    m.formas.map(f => '<span class="badge ' + (/1095/i.test(f) ? 'b-bad' : 'b-gray') + '">' + (/1095/i.test(f) ? '⚠️ ' : '') + esc(f) + '</span>').join('') +
+    '</div>' +
+    (m.dd.length ? '<div style="font-size:12px;color:#1B6B3F;font-weight:600;margin-bottom:8px">✅ Respaldo IRS 8867: ' + esc(m.dd.join(' · ')) + '</div>' : '') +
+    '<div class="dacts" style="margin:0">' +
+    (waTel ? '<a class="btn btn-sm btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + waTel + '?text=' + encodeURIComponent('Hola ' + (solX(s, 'nombre') || '') + ', recibimos tu solicitud de ' + m.tramite + ' en AmericaMex. ' + (m.tiene1095 ? 'Recuerda subir tu Forma 1095-A de Covered California y tus demás documentos ' : 'Si te faltó alguna forma, súbela ') + 'aquí de forma segura: https://www.encyro.com/americamexmultiservices') + '">📲 Pedir hoja faltante (WhatsApp + Encyro)</a>' : '') +
+    '<button class="btn btn-sm" type="button" data-sol="analitica" style="border-color:var(--navy);color:var(--navy);background:#fff">📊 Abrir en Analítica AI</button>' +
+    '</div></div>';
   if (s.estado === 'nuevo' && (d.cl.length || d.prev.length)) {
     html += '<div class="it-nota">⚠️ <b>Ojo, puede que ya exista.</b> ' +
       (d.cl.length ? 'Clientes parecidos: ' + d.cl.map(c => '<a href="#" data-sol="vercl" data-cid="' + esc(c.id) + '"><b>' + esc(c.nombre) + '</b></a>' + (c.telefono ? ' (' + esc(fmtTel(c.telefono)) + ')' : '')).join(', ') + '. ' : '') +
@@ -8617,6 +8681,15 @@ $('solBody').addEventListener('click', async e => {
   else if (a === 'ver') solVer();
   else if (a === 'aimpuestos') solPasarImpuestos();
   else if (a === 'pedirseguro') solPedirSeguro();
+  else if (a === 'analitica') {
+    const m = solMeta(s);
+    abrirAnalitica({
+      cliente: solNombre(s),
+      tel: solX(s, 'telefono'),
+      correo: solX(s, 'correo'),
+      dir: solDirTxt(s)
+    });
+  }
   else if (a === 'ocultar') { solSens = null; clearTimeout(solTimer); renderSol(); }
   else if (a === 'copiartodo') {
     const txt = solTextoTodo(s);
@@ -8679,10 +8752,12 @@ function solUrlFinal() {
   // el enlace que manda la oficina es el COMPLETO (c=1): sí pide seguro social y banco, cifrados
   let u = base;
   const pon = (k, v) => { if (!new RegExp('[?&]' + k + '=').test(u)) u += (u.includes('?') ? '&' : '?') + k + '=' + v; };
-  pon('c', '1'); if ($('sqLang').value === 'en') pon('l', 'en');
+  pon('c', '1');
+  if ($('sqServ') && $('sqServ').value) pon('s', $('sqServ').value);
+  if ($('sqLang').value === 'en') pon('l', 'en');
   return u;
 }
-function abrirSolLink() { $('sqUrl').value = solUrlBase(); $('sqLang').value = 'es'; $('overlaySQR').classList.remove('hidden'); solQR(); }
+function abrirSolLink() { $('sqUrl').value = solUrlBase(); if ($('sqServ')) $('sqServ').value = ''; $('sqLang').value = 'es'; $('overlaySQR').classList.remove('hidden'); solQR(); }
 function cerrarSolLink() { $('overlaySQR').classList.add('hidden'); }
 function solQR() {
   const url = solUrlFinal(), box = $('sqCanvas');
