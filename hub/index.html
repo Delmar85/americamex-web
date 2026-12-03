@@ -740,6 +740,36 @@ body.sin-red .app{padding-top:38px}
   body.sin-red .app{padding-top:0}.sin-red-bar{position:sticky}
 }
 @media (prefers-reduced-motion:reduce){.page.show,.modal,.overlay,.toast{animation:none!important}}
+/* CONTROL DE COBROS & CANDADO ANTI-FUGA */
+.cob-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-radius:14px;border:1.5px solid #f5b4b4;background:#fff4f4;color:#8a1c1c;margin-bottom:14px}
+.cob-banner b{font-size:14px}
+.cob-banner small{display:block;color:#7f1d1d;margin-top:2px;font-weight:500}
+.cob-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media(max-width:860px){.cob-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cob-pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.cob-pill{border:1px solid var(--line);background:#fff;color:var(--ink-2);padding:7px 13px;border-radius:999px;font:700 12.5px/1.2 inherit;cursor:pointer;transition:.15s}
+.cob-pill:hover{border-color:var(--navy);color:var(--navy)}
+.cob-pill.on{background:var(--navy-d);border-color:var(--navy-d);color:#fff}
+.cob-pill.danger.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.cob-pill .cnt{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;font-size:11px;background:rgba(15,23,42,.08)}
+.cob-pill.on .cnt{background:rgba(255,255,255,.22);color:#fff}
+.cob-sec{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.cob-sec.crit{border-color:#f5b4b4}
+.cob-sec-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:#f8fafc}
+.cob-sec.crit .cob-sec-h{background:#fff1f1;border-bottom-color:#f5c2c2;color:#8a1c1c}
+.cob-sec-h h3{margin:0;font-size:14.5px;font-weight:800}
+.cob-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.cob-row:last-child{border-bottom:none}
+.cob-row:hover{background:#f8fafc}
+.cob-info{min-width:220px;flex:1;cursor:pointer}
+.cob-info b{display:block;font-size:14px;color:var(--ink)}
+.cob-info small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.cob-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px}
+.cob-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.cob-btn-pay{background:#15803d;border:1px solid #15803d;color:#fff;font-weight:800}
+.cob-btn-pay:hover{background:#166534;border-color:#166534;color:#fff}
+.imp-card.unpaid-sent{border-left:4px solid #dc2626;background:#fffafa}
+.imp-fuga-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;margin:0 0 12px;border-radius:12px;border:1.5px solid #f5b4b4;background:#fff3f3;color:#8a1c1c;font-size:13px}
 </style>
 </head>
 <body>
@@ -765,6 +795,7 @@ body.sin-red .app{padding-top:38px}
       <button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
       <button data-page="clientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Clientes</button>
       <button data-page="tramites"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg>Trámites</button>
+      <button data-page="cobros" id="navCobros"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 1.1-3 2.5 1.3 2 3 2.5 3 1.1 3 2.5-1.3 2.5-3 2.5-3-1.1-3-2.5M12 5v2M12 17v2"/></svg>Control de Cobros<span class="nbadge alert hidden" id="cobrosBadge"></span></button>
       <button data-page="citas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Calendario</button>
       <button data-page="tareas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>Tareas<span class="nbadge hidden" id="tareasBadge"></span></button>
       <div class="navgrp">Servicios</div>
@@ -908,17 +939,41 @@ body.sin-red .app{padding-top:38px}
           <select class="filtro" id="impAnio" onchange="impCambiarAnio()"></select>
           <select class="filtro" id="impPrep" onchange="renderImpuestos()"></select>
           <select class="filtro" id="impModo" onchange="renderImpuestos()"><option value="">Presencial y digital</option><option value="presencial">Solo presenciales</option><option value="digital">Solo digitales</option></select>
+          <select class="filtro" id="impCobro" onchange="renderImpuestos()">
+            <option value="">Todos los cobros</option>
+            <option value="fugas">🚨 Enviados/listos SIN pagar</option>
+            <option value="debe">🔴 Con saldo pendiente</option>
+            <option value="sin_precio">⚠️ Sin precio capturado</option>
+            <option value="pagado">✅ Pagados</option>
+          </select>
           <span class="count" id="impContador"></span>
           <span class="spacer"></span>
+          <button class="btn" onclick="irA('cobros')">💵 Control de cobros</button>
           <button class="btn" onclick="abrirArchivo()">🗄️ Archivo</button>
           <button class="btn" onclick="abrirCampana()">📣 Campaña de temporada</button>
           <button class="btn-primary" onclick="abrirImpNueva()">+ Nueva declaración</button>
         </div>
         <div class="imp-sum" id="impResumen"></div>
+        <div id="impFugasBanner"></div>
         <div id="impCasos"></div>
         <details class="imp-det" id="impDet"><summary>Estadísticas de la temporada (visitas, vueltas, tiempos)</summary><div id="impStats" class="imp-stats"></div></details>
         <div class="imp-board" id="impBoard"></div>
         <div class="empty hidden" id="impVacio"></div>
+      </div>
+
+      <!-- CONTROL DE COBROS (CERO FUGAS · IMPUESTOS Y TRÁMITES) -->
+      <div class="page" id="page-cobros">
+        <div class="toolbar">
+          <input class="search" id="cobBuscar" type="search" placeholder="Buscar cliente, teléfono o trámite…" oninput="renderCobros()">
+          <span class="count" id="cobContador"></span>
+          <span class="spacer"></span>
+          <button class="btn" onclick="abrirRapido('cobro')">⚡ Cobro rápido</button>
+          <button class="btn" onclick="abrirCorte()">🔐 Corte de caja</button>
+          <button class="btn-primary" onclick="cobrosImprimirLista()">🖨️ Imprimir lista de saldos</button>
+        </div>
+        <div class="cob-kpis" id="cobKpis"></div>
+        <div class="cob-pills" id="cobPills"></div>
+        <div id="cobBody"></div>
       </div>
 
       <!-- ITIN (REGISTRO) -->
@@ -2349,7 +2404,7 @@ function ponerFecha() {
 }
 
 /* ---------- NAVEGACIÓN ---------- */
-const titulos = { dashboard:'Dashboard', clientes:'Clientes', tramites:'Trámites', citas:'Calendario', tareas:'Tareas', impuestos:'Impuestos', itin:'ITIN', pobox:'P.O. Boxes', usuarios:'Usuarios', wisp:'Plan WISP (IRS)', solicitudes:'Solicitudes', finanzas:'Reportes' };
+const titulos = { dashboard:'Dashboard', clientes:'Clientes', tramites:'Trámites', cobros:'Control de Cobros', citas:'Calendario', tareas:'Tareas', impuestos:'Impuestos', itin:'ITIN', pobox:'P.O. Boxes', usuarios:'Usuarios', wisp:'Plan WISP (IRS)', solicitudes:'Solicitudes', finanzas:'Reportes' };
 
 function irA(page) {
   if (!page) return;
@@ -2364,6 +2419,7 @@ function irA(page) {
   document.title = titulos[page] + ' · AmericaMex Hub';
   if (page === 'clientes') { cerrarPerfil(); renderClientes(); }
   if (page === 'tramites') renderTramites();
+  if (page === 'cobros') renderCobros();
   if (page === 'dashboard') renderDashboard();
   if (page === 'citas') renderCalendario();
   if (page === 'tareas') renderTareas();
@@ -2444,6 +2500,8 @@ const tramiteActual = () => (tramites || []).find(x => String(x.id) === String(d
 
 function refrescarTodo() {
   renderTramites();
+  actualizarBadgeCobros();
+  if ($('page-cobros') && $('page-cobros').classList.contains('show')) renderCobros();
   if (perfilId != null) renderPerfil();
   renderDashboard();
   llenarEquipoUI();
@@ -2519,10 +2577,21 @@ function renderDashboard() {
     const totalPend = conf.reduce((s, x) => s + x.f.pendiente, 0);
     dashN.cobros = { n: conf.length };
     $st('lblSaldo').textContent = rol === 'dueno' && conf.length ? 'Con saldo · ' + money(totalPend) : 'Con saldo pendiente';
-    $('dashCobros').innerHTML = conf.length
-      ? (rol === 'dueno' ? '<div class="dt-tot">Total por cobrar: ' + money(totalPend) + '</div>' : '') + conf.slice(0, 6).map(x => '<div class="row click" data-tid="' + esc(x.t.id) + '"><div><b>' + esc(nombreTramite(x.t)) + '</b><small>' + esc(x.t.tipo || 'Trámite') + '</small></div>' + badgeCobro(x.f) + '</div>').join('') +
-        (conf.length > 6 ? '<div class="more">y ' + (conf.length - 6) + ' más en Trámites</div>' : '')
-      : '<div class="empty">Todo cobrado. No hay saldos pendientes. ✅</div>';
+    const fugasInfo = typeof resumenCobrosGlobal === 'function' ? resumenCobrosGlobal() : { fugasTax: [], sinPrecioTax: [] };
+    const alertaTaxHtml = (fugasInfo.fugasTax.length || fugasInfo.sinPrecioTax.length)
+      ? '<div class="cob-banner" style="margin:0 0 10px;padding:10px 12px"><div><b>🚨 Alerta de temporada de impuestos</b><small>' +
+        (fugasInfo.fugasTax.length ? fugasInfo.fugasTax.length + ' declaración(es) listas/enviadas SIN liquidar' : '') +
+        (fugasInfo.fugasTax.length && fugasInfo.sinPrecioTax.length ? ' · ' : '') +
+        (fugasInfo.sinPrecioTax.length ? fugasInfo.sinPrecioTax.length + ' declaración(es) sin precio capturado' : '') +
+        '</small></div><button class="btn btn-sm cob-btn-pay" type="button" onclick="irA(\'cobros\')">Ver y cobrar →</button></div>'
+      : '';
+    $('dashCobros').innerHTML = alertaTaxHtml + (conf.length
+      ? '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">' +
+        (rol === 'dueno' ? '<div class="dt-tot" style="margin:0">Total por cobrar: ' + money(totalPend) + '</div>' : '<span class="muted" style="font-size:12px">' + conf.length + ' trámites con saldo</span>') +
+        '<button class="btn btn-sm" type="button" onclick="irA(\'cobros\')">💵 Control de cobros →</button></div>' +
+        conf.slice(0, 6).map(x => '<div class="row click" data-tid="' + esc(x.t.id) + '"><div><b>' + esc(nombreTramite(x.t)) + '</b><small>' + esc(x.t.tipo || 'Trámite') + '</small></div>' + badgeCobro(x.f) + '</div>').join('') +
+        (conf.length > 6 ? '<div class="more" style="cursor:pointer" onclick="irA(\'cobros\')">Ver los ' + conf.length + ' saldos en Control de Cobros →</div>' : '')
+      : (alertaTaxHtml ? '' : '<div class="empty">Todo cobrado. No hay saldos pendientes. ✅</div>'));
   }
 
   // Compromisos
@@ -7082,15 +7151,33 @@ function impLlenarFiltros() {
 }
 function impCambiarAnio() { impAnio = $('impAnio').value; renderImpuestos(); }
 
+const IMP_ESTADOS_COBRO_CRITICO = ['listo_efile', 'enviado', 'enviado_correo', 'mandar_estatal', 'aceptado', 'archivado'];
+
 function impFiltradas() {
   const q = normTexto($('impBuscar').value);
   const anio = $('impAnio').value;
   const prep = $('impPrep').value;
+  const cobro = $('impCobro') ? $('impCobro').value : '';
   return (declaraciones || []).filter(d => {
     if (anio && anio !== 'todos' && String(d.anio) !== anio) return false;
     if (prep && (d.preparador || '').trim() !== prep) return false;
     const modo = $('impModo').value;
     if (modo && (impEsDigital(d) ? 'digital' : 'presencial') !== modo) return false;
+    if (cobro) {
+      const t = impTramite(d);
+      const f = t ? finanzas(t) : { k: 'sin_precio', gratis: false, pendiente: 0 };
+      if (cobro === 'fugas') {
+        const esCrit = IMP_ESTADOS_COBRO_CRITICO.includes(d.estado);
+        const faltaDinero = f.k === 'sin_pago' || f.k === 'parcial' || (f.k === 'sin_precio' && !f.gratis);
+        if (!esCrit || !faltaDinero) return false;
+      } else if (cobro === 'debe') {
+        if (f.k !== 'sin_pago' && f.k !== 'parcial') return false;
+      } else if (cobro === 'sin_precio') {
+        if (!(f.k === 'sin_precio' && !f.gratis)) return false;
+      } else if (cobro === 'pagado') {
+        if (f.k !== 'pagado') return false;
+      }
+    }
     if (q) {
       const c = impCliente(d);
       const txt = normTexto([c.nombre, c.telefono, d.preparador, d.archivero].join(' '));
@@ -7120,7 +7207,7 @@ function renderImpuestos() {
 
   // resumen del año / filtro
   const mapaT = new Map((tramites || []).map(t => [String(t.id), t]));
-  let cobrado = 0, porCobrar = 0, atoradas = 0, enProceso = 0, sinEst = 0;
+  let cobrado = 0, porCobrar = 0, atoradas = 0, enProceso = 0, sinEst = 0, sinPrecioImp = 0, fugasImp = 0;
   lista.forEach(d => {
     if (impFaltaEst(d)) sinEst++;
     const t = mapaT.get(String(d.tramite_id));
@@ -7128,6 +7215,10 @@ function renderImpuestos() {
       const f = finanzas(t);
       cobrado += f.pagado;
       if (f.k === 'sin_pago' || f.k === 'parcial') porCobrar += f.pendiente;
+      if (f.k === 'sin_precio' && !f.gratis) sinPrecioImp++;
+      if (IMP_ESTADOS_COBRO_CRITICO.includes(d.estado) && (f.k === 'sin_pago' || f.k === 'parcial' || (f.k === 'sin_precio' && !f.gratis))) fugasImp++;
+    } else if (d.estado !== 'archivado') {
+      sinPrecioImp++;
     }
     if (d.estado !== 'archivado' && d.estado !== 'aceptado') enProceso++;
     if (impNivel(d).n === 2) atoradas++;
@@ -7135,8 +7226,25 @@ function renderImpuestos() {
   $('impResumen').innerHTML =
     '<div class="mbox' + (sinEst ? ' m-yellow' : '') + '"><span>En proceso</span><b>' + enProceso + '</b><small>' + (sinEst ? '🏛 ' + sinEst + (sinEst === 1 ? ' falta mandar el estatal' : ' faltan de mandar el estatal') : 'sin aceptar todavía') + '</small></div>' +
     '<div class="mbox ' + (atoradas ? 'm-red' : '') + '"><span>Atoradas</span><b>' + atoradas + '</b><small>' + (atoradas ? 'llevan demasiado en su cuadro' : 'nada atorado') + '</small></div>' +
-    '<div class="mbox ' + (porCobrar > 0 ? 'm-yellow' : '') + '"><span>Por cobrar</span><b>' + money(porCobrar) + '</b><small>saldo de estas declaraciones</small></div>' +
+    '<div class="mbox ' + (porCobrar > 0 ? 'm-yellow' : '') + '" style="cursor:pointer" onclick="if($(\'impCobro\')){$(\'impCobro\').value=\'debe\';renderImpuestos();}"><span>Por cobrar</span><b>' + money(porCobrar) + '</b><small>' + (sinPrecioImp ? '⚠️ +' + sinPrecioImp + ' sin precio · clic para filtrar' : 'saldo de estas declaraciones') + '</small></div>' +
     '<div class="mbox m-green"><span>Cobrado</span><b>' + money(cobrado) + '</b><small>ya está en Reportes</small></div>';
+
+  if ($('impFugasBanner')) {
+    if (fugasImp > 0 || sinPrecioImp > 0) {
+      const parts = [];
+      if (fugasImp > 0) parts.push('<b>' + fugasImp + '</b> declaración(es) en <i>Listo e-file / Enviado / Aceptado / Archivo</i> sin liquidar');
+      if (sinPrecioImp > 0) parts.push('<b>' + sinPrecioImp + '</b> declaración(es) sin precio capturado');
+      $('impFugasBanner').innerHTML =
+        '<div class="imp-fuga-bar"><div>🚨 <b>Cuidado con los cobros:</b> ' + parts.join(' · ') + '</div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+        (fugasImp > 0 ? '<button type="button" class="btn btn-sm cob-btn-pay" onclick="$(\'impCobro\').value=\'fugas\';renderImpuestos()">Ver sin liquidar</button>' : '') +
+        (sinPrecioImp > 0 ? '<button type="button" class="btn btn-sm" onclick="$(\'impCobro\').value=\'sin_precio\';renderImpuestos()">Ver sin precio</button>' : '') +
+        ($('impCobro') && $('impCobro').value ? '<button type="button" class="btn btn-sm" onclick="$(\'impCobro\').value=\'\';renderImpuestos()">Ver todas</button>' : '') +
+        '</div></div>';
+    } else {
+      $('impFugasBanner').innerHTML = '';
+    }
+  }
 
   $('impModo').classList.toggle('hidden', !impTienePaso13());
   $('impDet').classList.toggle('hidden', !impTienePaso13());
@@ -7172,7 +7280,11 @@ function impCardHtml(d) {
   }
   if (d.estado === 'en_preparacion' && d.recoger_fecha) tags.push('<span class="badge b-blue">Recoge ' + esc(fechaDM(d.recoger_fecha)) + '</span>');
   if (d.estado !== 'archivado') tags.push('<span class="badge ' + (nv.n === 2 ? 'b-bad' : nv.n === 1 ? 'b-wait' : 'b-gray') + '">⏱ ' + impTxtDias(nv.dias) + '</span>');
-  if (t) tags.push(badgeCobro(finanzas(t)));
+  const fCob = t ? finanzas(t) : null;
+  const esCritImp = IMP_ESTADOS_COBRO_CRITICO.includes(d.estado);
+  const sinLiquidarCrit = !!(esCritImp && fCob && (fCob.k === 'sin_pago' || fCob.k === 'parcial' || (fCob.k === 'sin_precio' && !fCob.gratis)));
+  if (t) tags.push(badgeCobro(fCob));
+  if (sinLiquidarCrit) tags.push('<span class="badge b-bad">🚨 SIN LIQUIDAR</span>');
   { const bi = declItinBadge(d); if (bi) tags.push(bi); }
   if (casosAbiertosDe(d).length) tags.push('<span class="badge b-bad">📬 Carta del IRS</span>');
   if (d.estado === 'aceptado' && !d.confirmacion_impresa) tags.push('<span class="badge b-wait">🖨 Falta imprimir confirmación</span>');
@@ -7183,14 +7295,19 @@ function impCardHtml(d) {
   if ((d.estado === 'esperando_docs' || d.estado === 'esperando_firmas') && d.que_falta) extra = '<div class="falta">Falta: ' + esc(d.que_falta) + '</div>';
   if (d.estado === 'rechazado' && d.motivo_rechazo) extra = '<div class="motivo">' + esc(d.motivo_rechazo) + '</div>';
   const sig = impSig(d);
+  const cobBtn = (t && fCob && (fCob.k === 'sin_pago' || fCob.k === 'parcial'))
+    ? '<button class="btn btn-sm cob-btn-pay" data-imp-cob="' + t.id + '" title="Registrar pago directo">💵 Cobrar</button>'
+    : (t && fCob && fCob.k === 'sin_precio' && !fCob.gratis)
+      ? '<button class="btn btn-sm" data-imp-precio="' + t.id + '" title="Poner precio a esta declaración">💲 Precio</button>'
+      : '';
   const wa = c.telefono ? '<button class="btn btn-sm" data-imp-wa="' + d.id + '" title="Mandar WhatsApp" aria-label="Mandar WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg></button>' : '';
   const vis = impTienePaso13() && !impEsDigital(d) ? '<button class="btn btn-sm" data-imp-vis="' + d.id + '" title="Registrar visita">🚶＋</button>' : '';
   const nxt = (sig ? '<button class="btn btn-sm" data-imp-sig="' + d.id + '">' + (d.estado === 'rechazado' ? '↩ Corregido: a e-file' : d.estado === 'mandar_estatal' ? '🏛 Estatal enviado' : IMP_SIG_TXT[sig]) + '</button>' : '') +
     (['enviado', 'enviado_correo', 'aceptado'].includes(d.estado) ? '<button class="btn btn-sm btn-rech" data-imp-rech="' + d.id + '" title="El IRS o el estado lo rechazó">⛔ Rechazado</button>' : '');
-  return '<div class="imp-card' + (nv.n === 2 ? ' late' : nv.n === 1 ? ' warn' : '') + '" draggable="true" data-imp="' + d.id + '">' +
+  return '<div class="imp-card' + (sinLiquidarCrit ? ' unpaid-sent' : '') + (nv.n === 2 ? ' late' : nv.n === 1 ? ' warn' : '') + '" draggable="true" data-imp="' + d.id + '">' +
     '<b>' + esc(c.nombre || '—') + '</b><small>' + esc([d.anio, d.preparador ? 'Preparó ' + d.preparador : ''].filter(Boolean).join(' · ')) + '</small>' +
     extra + '<div class="tags">' + tags.join('') + '</div>' +
-    ((nxt || wa || vis) ? '<div class="qa">' + nxt + vis + wa + '</div>' : '') + '</div>';
+    ((nxt || cobBtn || wa || vis) ? '<div class="qa">' + cobBtn + nxt + vis + wa + '</div>' : '') + '</div>';
 }
 
 /* ----- clicks y arrastrar ----- */
@@ -7198,6 +7315,10 @@ function impCardHtml(d) {
   const board = document.getElementById('impBoard');
   board.addEventListener('click', e => {
     if (e.target.closest('[data-imp-arc]')) { abrirArchivo(); return; }
+    const cob = e.target.closest('[data-imp-cob]');
+    if (cob) { cobroRapidoTramite(Number(cob.dataset.impCob)); return; }
+    const prc = e.target.closest('[data-imp-precio]');
+    if (prc) { abrirModalT(Number(prc.dataset.impPrecio)); return; }
     const est = e.target.closest('[data-imp-est]');
     if (est) { impCambiarEstatal(est.dataset.impEst); return; }
     const sig = e.target.closest('[data-imp-sig]');
@@ -7268,6 +7389,34 @@ function impCardHtml(d) {
 async function moverDecl(id, nuevo, extra) {
   const d = impDe(id);
   if (!d || d.estado === nuevo || !impColsTodas().some(c => c.k === nuevo)) return false;
+
+  // CANDADO ANTI-FUGA DE COBROS (antes de mandar e-file, aceptar o archivar)
+  if (!extra && ['listo_efile', 'enviado', 'enviado_correo', 'aceptado', 'archivado'].includes(nuevo)) {
+    const tCob = impTramite(d);
+    if (tCob && pagos !== null) {
+      const fCob = finanzas(tCob);
+      const nomCli = impCliente(d).nombre || 'este cliente';
+      if (fCob.k === 'sin_precio' && !fCob.gratis) {
+        const seguirSinPrecio = confirm(
+          '⚠️ ALTO — ' + nomCli + ' (Impuestos ' + d.anio + ') NO TIENE PRECIO CAPTURADO.\n\n' +
+          '¿Seguro que quieres moverlo a «' + impNombreEstado(nuevo) + '» sin ponerle precio todavía?\n\n' +
+          '• Cancelar = Poner precio ahora (Recomendado)\n' +
+          '• Aceptar = Mover de todos modos sin precio'
+        );
+        if (!seguirSinPrecio) { abrirModalT(tCob.id); return false; }
+      } else if (fCob.k === 'sin_pago' || fCob.k === 'parcial') {
+        const seguirSinCobrar = confirm(
+          '🚨 ALTO — ' + nomCli + ' (Impuestos ' + d.anio + ') TODAVÍA DEBE ' + money(fCob.pendiente) + '.\n' +
+          '(Precio: ' + money(fCob.total) + ' · Pagado: ' + money(fCob.pagado) + ')\n\n' +
+          '¿Seguro que quieres moverlo a «' + impNombreEstado(nuevo) + '» sin liquidar primero?\n\n' +
+          '• Cancelar = Registrar cobro ahora (Recomendado)\n' +
+          '• Aceptar = Mover de todos modos con saldo pendiente'
+        );
+        if (!seguirSinCobrar) { cobroRapidoTramite(tCob.id); return false; }
+      }
+    }
+  }
+
   if (!extra && impPideModal(d, nuevo)) { abrirImpMove(id, nuevo); return false; }
   const payload = Object.assign({ estado: nuevo, actualizado_nombre: nombrePerfil }, extra || {});
   if (nuevo === 'enviado' && impVaPorCorreo(d) && !extra && !confirm('⚠️ ' + (impCliente(d).nombre || '') + ' lleva solicitud de ITIN.\n\nEsas declaraciones no van por e-file: se mandan POR CORREO con la W-7.\n\nAceptar = sí se mandó por e-file, dejarlo en «Enviado»\nCancelar = mejor lo pongo en «Por correo · con ITIN»')) { return moverDecl(id, 'enviado_correo'); }
@@ -9905,6 +10054,242 @@ function wispImprimirPdf() {
   const w = window.open('', '_blank');
   if (!w) { toast('Tu navegador bloqueó la ventana de impresión.', true); return; }
   w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>WISP — ' + esc(cfg.firmName) + '</title><style>body{font-family:Inter,Arial,sans-serif;color:#111;margin:28px 36px;line-height:1.5}header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0D2137;padding-bottom:12px;margin-bottom:18px}header img{height:38px}h1{font-size:18px;margin:0;color:#0D2137}small{color:#475569;font-size:11px}pre{white-space:pre-wrap;font:400 11px/1.55 Consolas,Menlo,monospace;margin:0}@media print{@page{size:letter;margin:14mm}}</style></head><body><header><img src="../logo.png" alt="AmericaMex" onerror="this.style.display=\'none\'"><div style="text-align:right"><h1>Written Information Security Plan (WISP)</h1><small>IRS Pub. 5708 / Pub. 4557 · FTC Safeguards Rule (16 CFR Part 314)</small></div></header><pre>' + esc(txt) + '</pre></body></html>');
+  w.document.close();
+  setTimeout(() => w.print(), 300);
+}
+
+/* =========================================================================
+   CONTROL DE COBROS (CERO FUGAS · IMPUESTOS Y TRÁMITES)
+   ========================================================================= */
+let cobFiltro = 'todos';
+
+function cobroRapidoTramite(tid) {
+  const t = (tramites || []).find(x => String(x.id) === String(tid));
+  if (!t) { toast('No encontré ese trámite.', true); return; }
+  detalleId = t.id;
+  abrirModalP();
+}
+
+function cobroWhatsApp(tid, declAnio) {
+  const t = (tramites || []).find(x => String(x.id) === String(tid));
+  if (!t) return;
+  const c = clientePorId(t.cliente_id) || {};
+  const tel = waNumero(c.telefono);
+  if (!tel) { toast('Este cliente no tiene teléfono registrado.', true); return; }
+  const f = finanzas(t);
+  const nom = String(c.nombre || '').trim().split(/\s+/)[0] || '';
+  const concepto = declAnio ? ('sus impuestos ' + declAnio) : (t.tipo || 'su trámite');
+  const L = [
+    'Hola ' + nom + ', le saluda AmericaMex Tax & Multi-Services.',
+    f.pendiente > 0
+      ? 'Le recordamos que tiene un saldo pendiente de ' + money(f.pendiente) + ' por ' + concepto + (f.pagado > 0 ? ' (Total: ' + money(f.total) + ', abonado: ' + money(f.pagado) + ').' : '.')
+      : 'Le escribimos respecto al pago de ' + concepto + '.'
+  ];
+  const n = negocio || {};
+  if (n.square_link || n.zelle_dato) {
+    L.push('', 'Puede liquidar fácilmente por:');
+    if (n.zelle_dato) L.push('🏦 Zelle: ' + n.zelle_dato + (n.zelle_nombre ? ' (a nombre de ' + n.zelle_nombre + ')' : ''));
+    if (n.square_link) L.push('💳 Tarjeta en línea: ' + n.square_link);
+  }
+  L.push('', 'También puede pasar a oficina (516 E San Ysidro Blvd). ¡Gracias!');
+  window.open('https://wa.me/' + tel + '?text=' + encodeURIComponent(L.join('\n')), '_blank', 'noopener');
+}
+
+function resumenCobrosGlobal() {
+  const mapaT = new Map((tramites || []).map(t => [String(t.id), t]));
+  const declPorTram = new Map();
+  (declaraciones || []).forEach(d => { if (d.tramite_id != null) declPorTram.set(String(d.tramite_id), d); });
+
+  const fugasTax = [];      // declaraciones en listo_efile/enviado/aceptado/archivado con saldo o sin precio
+  const sinPrecioTax = [];  // declaraciones en cualquier estado sin precio
+  const saldosTax = [];     // declaraciones con saldo pendiente (sin_pago o parcial)
+  const saldosOtros = [];   // trámites no-impuestos con saldo pendiente
+  const sinPrecioOtros = []; // trámites activos no-impuestos sin precio
+
+  (declaraciones || []).forEach(d => {
+    const t = mapaT.get(String(d.tramite_id));
+    if (!t || claveEstadoBase(t) === 'cancelado') return;
+    const f = finanzas(t);
+    const esCrit = IMP_ESTADOS_COBRO_CRITICO.includes(d.estado);
+    const sinP = f.k === 'sin_precio' && !f.gratis;
+    const debe = f.k === 'sin_pago' || f.k === 'parcial';
+    const item = { d, t, f, c: impCliente(d), esTax: true, esCrit, sinP, debe };
+    if (esCrit && (debe || sinP)) fugasTax.push(item);
+    if (sinP) sinPrecioTax.push(item);
+    if (debe) saldosTax.push(item);
+  });
+
+  (tramites || []).forEach(t => {
+    if (declPorTram.has(String(t.id))) return;
+    if (claveEstadoBase(t) === 'cancelado') return;
+    const f = finanzas(t);
+    const c = clientePorId(t.cliente_id) || {};
+    const debe = f.k === 'sin_pago' || f.k === 'parcial';
+    const sinP = f.k === 'sin_precio' && !f.gratis && esActivo(t);
+    const item = { d: null, t, f, c, esTax: false, esCrit: false, sinP, debe };
+    if (debe) saldosOtros.push(item);
+    else if (sinP) sinPrecioOtros.push(item);
+  });
+
+  const ordSaldo = (a, b) => (b.f.pendiente || 0) - (a.f.pendiente || 0);
+  fugasTax.sort(ordSaldo);
+  saldosTax.sort(ordSaldo);
+  saldosOtros.sort(ordSaldo);
+
+  const totalPorCobrar = r2(
+    saldosTax.reduce((s, x) => s + x.f.pendiente, 0) +
+    saldosOtros.reduce((s, x) => s + x.f.pendiente, 0)
+  );
+  const totalFugasUsd = r2(fugasTax.reduce((s, x) => s + (x.f.pendiente || 0), 0));
+
+  return { fugasTax, sinPrecioTax, saldosTax, saldosOtros, sinPrecioOtros, totalPorCobrar, totalFugasUsd };
+}
+
+function actualizarBadgeCobros() {
+  const el = $('cobrosBadge');
+  if (!el) return;
+  if (pagos === null) { el.classList.add('hidden'); return; }
+  const r = resumenCobrosGlobal();
+  const nAlert = r.fugasTax.length + r.sinPrecioTax.length;
+  const nTotal = r.saldosTax.length + r.saldosOtros.length + r.sinPrecioTax.length;
+  if (nAlert > 0) {
+    el.textContent = nAlert;
+    el.classList.remove('hidden');
+    el.classList.add('alert');
+    el.title = nAlert + ' alerta(s) de cobro en impuestos';
+  } else if (nTotal > 0) {
+    el.textContent = nTotal;
+    el.classList.remove('hidden');
+    el.classList.remove('alert');
+    el.title = nTotal + ' cobros pendientes';
+  } else {
+    el.classList.add('hidden');
+  }
+}
+
+function cobFilaHtml(x) {
+  const c = x.c || {};
+  const t = x.t;
+  const d = x.d;
+  const f = x.f;
+  const titulo = c.nombre || nombreTramite(t) || '—';
+  const sub = d
+    ? ('🧾 Impuestos ' + d.anio + ' · Estado: ' + impNombreEstado(d.estado) + (d.preparador ? ' · Preparó ' + d.preparador : ''))
+    : ('📋 ' + (t.tipo || 'Trámite') + (t.estado ? ' · ' + t.estado.replace('_', ' ') : ''));
+  const badges = [badgeCobro(f)];
+  if (x.esCrit && (x.debe || x.sinP)) badges.push('<span class="badge b-bad">🚨 ENVIADO / LISTO SIN LIQUIDAR</span>');
+  if (f.pagado > 0) badges.push('<span class="badge b-gray">Abonó ' + money(f.pagado) + ' de ' + money(f.total) + '</span>');
+  const openAttr = d ? ('onclick="abrirImpDetalle(' + d.id + ')"') : ('onclick="abrirDetalle(' + t.id + ')"');
+  const btnPay = x.debe
+    ? '<button type="button" class="btn btn-sm cob-btn-pay" onclick="cobroRapidoTramite(' + t.id + ')">💵 Cobrar ' + money(f.pendiente) + '</button>'
+    : '<button type="button" class="btn btn-sm" onclick="abrirModalT(' + t.id + ')">💲 Poner precio</button>';
+  const btnWa = c.telefono && x.debe
+    ? '<button type="button" class="btn btn-sm btn-wa-soft" onclick="cobroWhatsApp(' + t.id + ',' + (d ? d.anio : 'null') + ')">📲 WhatsApp</button>'
+    : '';
+  const btnVer = '<button type="button" class="btn btn-sm" ' + openAttr + '>Abrir</button>';
+  return '<div class="cob-row"><div class="cob-info" ' + openAttr + '><b>' + esc(titulo) + (c.telefono ? ' <span class="muted" style="font-weight:500;font-size:12px">· ' + esc(fmtTel(c.telefono)) + '</span>' : '') + '</b><small>' + esc(sub) + '</small><div class="cob-meta">' + badges.join('') + '</div></div><div class="cob-acts">' + btnPay + btnWa + btnVer + '</div></div>';
+}
+
+function renderCobros() {
+  const body = $('cobBody');
+  if (!body) return;
+  if (pagos === null) {
+    $('cobKpis').innerHTML = '';
+    $('cobPills').innerHTML = '';
+    body.innerHTML = '<div class="empty">Falta activar la tabla de pagos en Supabase.</div>';
+    return;
+  }
+  const r = resumenCobrosGlobal();
+  const cajaHoy = typeof cajaDelDia === 'function' ? cajaDelDia(hoyStr()) : { total: 0, nPagos: 0 };
+
+  $('cobKpis').innerHTML =
+    '<div class="mbox ' + (r.fugasTax.length ? 'm-red' : 'm-green') + '"><span>🚨 Fugas en Taxes</span><b>' + r.fugasTax.length + '</b><small>' + (r.fugasTax.length ? money(r.totalFugasUsd) + ' en enviados/listos' : 'Ninguna fuga detectada ✅') + '</small></div>' +
+    '<div class="mbox ' + (r.sinPrecioTax.length ? 'm-yellow' : '') + '"><span>⚠️ Taxes sin precio</span><b>' + r.sinPrecioTax.length + '</b><small>' + (r.sinPrecioTax.length ? 'Falta capturar monto' : 'Todos con precio ✅') + '</small></div>' +
+    '<div class="mbox ' + (r.totalPorCobrar > 0 ? 'm-yellow' : 'm-green') + '"><span>💵 Total por cobrar</span><b>' + money(r.totalPorCobrar) + '</b><small>' + (r.saldosTax.length + r.saldosOtros.length) + ' clientes con saldo</small></div>' +
+    '<div class="mbox m-green"><span>✅ Cobrado hoy</span><b>' + money(cajaHoy.total) + '</b><small>' + cajaHoy.nPagos + ' cobro(s) registrados hoy</small></div>';
+
+  const todosMap = new Map();
+  [...r.fugasTax, ...r.saldosTax, ...r.sinPrecioTax, ...r.saldosOtros, ...r.sinPrecioOtros].forEach(x => {
+    if (!todosMap.has(String(x.t.id))) todosMap.set(String(x.t.id), x);
+  });
+  const todos = [...todosMap.values()];
+
+  const pills = [
+    ['todos', 'Todos', todos.length, false],
+    ['fugas', '🚨 Fugas Taxes', r.fugasTax.length, true],
+    ['tax', '🧾 Solo Impuestos', new Set([...r.saldosTax, ...r.sinPrecioTax].map(x => x.t.id)).size, false],
+    ['otros', '📋 Otros Trámites', r.saldosOtros.length, false],
+    ['sin_precio', '⚠️ Sin Precio', r.sinPrecioTax.length + r.sinPrecioOtros.length, false],
+  ];
+  $('cobPills').innerHTML = pills.map(([k, lbl, n, danger]) =>
+    '<button type="button" class="cob-pill' + (danger ? ' danger' : '') + (cobFiltro === k ? ' on' : '') + '" onclick="cobFiltro=\'' + k + '\';renderCobros()">' + lbl + '<span class="cnt">' + n + '</span></button>'
+  ).join('');
+
+  const q = normTexto($('cobBuscar') ? $('cobBuscar').value : '');
+  const filtraQ = arr => !q ? arr : arr.filter(x => {
+    const c = x.c || {};
+    const txt = normTexto([c.nombre, c.telefono, x.t.tipo, x.d ? ('impuestos ' + x.d.anio + ' ' + (x.d.preparador || '')) : ''].join(' '));
+    return txt.includes(q);
+  });
+
+  const fugas = filtraQ(r.fugasTax);
+  const taxPend = filtraQ(r.saldosTax.filter(x => !x.esCrit));
+  const taxSinP = filtraQ(r.sinPrecioTax.filter(x => !x.esCrit));
+  const otrosPend = filtraQ(r.saldosOtros);
+  const otrosSinP = filtraQ(r.sinPrecioOtros);
+
+  let html = '';
+  let countShown = 0;
+
+  if ((cobFiltro === 'todos' || cobFiltro === 'fugas' || cobFiltro === 'tax') && fugas.length) {
+    countShown += fugas.length;
+    html += '<div class="cob-sec crit"><div class="cob-sec-h"><h3>🚨 PRIORIDAD MÁXIMA — Impuestos en Listo e-file / Enviado / Aceptado / Archivo SIN liquidar (' + fugas.length + ')</h3><span class="badge b-bad">' + money(fugas.reduce((s, x) => s + (x.f.pendiente || 0), 0)) + '</span></div>' +
+      fugas.map(cobFilaHtml).join('') + '</div>';
+  }
+
+  if ((cobFiltro === 'todos' || cobFiltro === 'tax') && taxPend.length) {
+    countShown += taxPend.length;
+    html += '<div class="cob-sec"><div class="cob-sec-h"><h3>🧾 Impuestos en proceso con saldo pendiente (' + taxPend.length + ')</h3><span class="badge b-wait">' + money(taxPend.reduce((s, x) => s + x.f.pendiente, 0)) + '</span></div>' +
+      taxPend.map(cobFilaHtml).join('') + '</div>';
+  }
+
+  if ((cobFiltro === 'todos' || cobFiltro === 'tax' || cobFiltro === 'sin_precio') && taxSinP.length) {
+    countShown += taxSinP.length;
+    html += '<div class="cob-sec"><div class="cob-sec-h"><h3>⚠️ Impuestos sin precio capturado todavía (' + taxSinP.length + ')</h3><span class="badge b-gray">Poner precio</span></div>' +
+      taxSinP.map(cobFilaHtml).join('') + '</div>';
+  }
+
+  if ((cobFiltro === 'todos' || cobFiltro === 'otros') && otrosPend.length) {
+    countShown += otrosPend.length;
+    html += '<div class="cob-sec"><div class="cob-sec-h"><h3>📋 Otros trámites con saldo pendiente — Migración, EDD, Traducciones, etc. (' + otrosPend.length + ')</h3><span class="badge b-wait">' + money(otrosPend.reduce((s, x) => s + x.f.pendiente, 0)) + '</span></div>' +
+      otrosPend.map(cobFilaHtml).join('') + '</div>';
+  }
+
+  if (cobFiltro === 'sin_precio' && otrosSinP.length) {
+    countShown += otrosSinP.length;
+    html += '<div class="cob-sec"><div class="cob-sec-h"><h3>⚠️ Otros trámites activos sin precio (' + otrosSinP.length + ')</h3></div>' +
+      otrosSinP.map(cobFilaHtml).join('') + '</div>';
+  }
+
+  $('cobContador').textContent = countShown + ' registro(s) mostrados';
+  body.innerHTML = html || '<div class="empty">✅ ¡Excelente! No hay cobros pendientes ni fugas en esta vista.</div>';
+}
+
+function cobrosImprimirLista() {
+  const r = resumenCobrosGlobal();
+  const filas = [
+    ...r.fugasTax.map(x => ({ ...x, cat: '🚨 TAX SIN LIQUIDAR' })),
+    ...r.saldosTax.filter(x => !x.esCrit).map(x => ({ ...x, cat: '🧾 Impuestos' })),
+    ...r.sinPrecioTax.filter(x => !x.esCrit).map(x => ({ ...x, cat: '⚠️ Tax sin precio' })),
+    ...r.saldosOtros.map(x => ({ ...x, cat: '📋 Trámite' })),
+  ];
+  const hoyTxt = new Date().toLocaleDateString('es-MX', { day: '2-digit', month: 'long', year: 'numeric' });
+  const rowsHtml = filas.length
+    ? filas.map(x => '<tr><td><b>' + esc((x.c && x.c.nombre) || nombreTramite(x.t)) + '</b><br><small>' + esc(fmtTel((x.c && x.c.telefono) || '')) + '</small></td><td>' + esc(x.cat) + '<br><small>' + esc(x.d ? ('Taxes ' + x.d.anio + ' · ' + impNombreEstado(x.d.estado)) : (x.t.tipo || 'Trámite')) + '</small></td><td style="text-align:right">' + (x.sinP ? 'Sin precio' : money(x.f.total)) + '</td><td style="text-align:right">' + money(x.f.pagado) + '</td><td style="text-align:right;font-weight:800;color:#b91c1c">' + (x.sinP ? 'PENDIENTE' : money(x.f.pendiente)) + '</td><td style="width:110px"></td></tr>').join('')
+    : '<tr><td colspan="6" style="text-align:center;padding:24px">No hay saldos pendientes ✅</td></tr>';
+  const w = window.open('', '_blank');
+  if (!w) { toast('Tu navegador bloqueó la ventana de impresión.', true); return; }
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Control de Cobros — AmericaMex</title><style>body{font-family:Arial,sans-serif;color:#111;margin:20px 24px;font-size:12px}h1{margin:0 0 4px;font-size:18px;color:#0D2137}.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0D2137;padding-bottom:10px;margin-bottom:14px}.sum{display:flex;gap:14px;margin-bottom:14px}.box{flex:1;border:1px solid #cbd5e1;border-radius:8px;padding:8px 12px}.box small{display:block;color:#64748b;font-size:10px;text-transform:uppercase}.box b{font-size:16px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:7px 8px;vertical-align:top}th{background:#f1f5f9;text-align:left;font-size:11px;text-transform:uppercase}small{color:#475569}@media print{@page{size:letter;margin:12mm}}</style></head><body><div class="top"><div><h1>Control de Cobros Pendientes — AmericaMex</h1><small>Fecha de corte: ' + esc(hoyTxt) + '</small></div><div><b>Total por cobrar: ' + money(r.totalPorCobrar) + '</b></div></div><div class="sum"><div class="box"><small>Fugas críticas Taxes</small><b>' + r.fugasTax.length + ' (' + money(r.totalFugasUsd) + ')</b></div><div class="box"><small>Taxes sin precio</small><b>' + r.sinPrecioTax.length + '</b></div><div class="box"><small>Total cuentas por cobrar</small><b>' + (r.saldosTax.length + r.saldosOtros.length) + '</b></div></div><table><thead><tr><th>Cliente / Teléfono</th><th>Concepto / Estado</th><th style="text-align:right">Precio</th><th style="text-align:right">Pagado</th><th style="text-align:right">Falta</th><th>Notas / Cobro</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></body></html>');
   w.document.close();
   setTimeout(() => w.print(), 300);
 }
