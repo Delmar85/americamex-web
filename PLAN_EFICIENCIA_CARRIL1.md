@@ -102,12 +102,14 @@ Entregar un HTML imprimible de **1 sola hoja carta** (`Guia_1_Pagina_Equipo_Amer
 | **ITIN (`W-7`) + Declaración** | **$225** | **$235** | *(No aplica — envío por correo)* |
 | **Corporación / S-Corp / Partnership** | **$800 – $1,050** | Igual | *(Pago directo)* |
 
-**Extras opcionales:**
-- **🛡️ Escudo IRS (12 meses de lectura/guía de cartas IRS/FTB por WhatsApp):** **+$39 / año**
+**Extras opcionales y trámites adicionales:**
+- **📅 Impuestos de año atrasado:** **+$25** por año atrasado
+- **🔑 Recuperación de IP PIN / Cuenta IRS (`ID.me`):** **$40** (verificación rápida) · **$60** (si requiere video llamada con agente de `ID.me`) *(gratis si el cliente lo consigue por su cuenta)*
 - **🏠 Propiedad en renta (`Schedule E`):** **+$85**
 - **🗺️ Estado adicional:** **+$50**
-- **📅 Impuestos de año atrasado:** **+$25** por año atrasado
 - **⚡ Prioridad 24 hrs:** **+$35**
+- **📬 Cartas / avisos del IRS o FTB y requerimientos fuera de la declaración:** Se cobran aparte según complejidad (desde **$35–$40** cartas sencillas).
 
+> **Cláusula estándar para el cliente:** El precio cubre únicamente la preparación y envío de la declaración acordada. Cualquier trámite, carta, corrección o gestión adicional fuera de la declaración se cotiza aparte según el requerimiento.
 > **Regla de transparencia (EFIN / IRS Pub. 1345):** En operaciones con **Refundo**, siempre mostrar y firmar el desglose exacto entre tarifa bancaria de Refundo (~$50–$60) y honorarios de oficina antes de transmitir.
 
