@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía de 1 Página — Equipo AmericaMex Tax & Multi-Services</title>
+<style>
+  :root{
+    --navy:#0D2137;--navy2:#1A3A5C;--red:#E53935;--green:#15803D;--green-bg:#ECFDF3;
+    --amber:#92400E;--amber-bg:#FFFBEB;--ink:#14202F;--muted:#475569;--line:#CBD5E1;--bg:#F1F5F9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:11.5px;line-height:1.35}
+  .toolbar{max-width:8.5in;margin:12px auto 0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 6px}
+  .toolbar small{color:var(--muted);font-weight:600}
+  .btn-print{background:var(--navy);color:#fff;border:none;border-radius:8px;padding:9px 16px;font:700 13px inherit;cursor:pointer;box-shadow:0 2px 6px rgba(13,33,55,.2)}
+  .btn-print:hover{background:var(--navy2)}
+
+  .sheet{
+    width:8.5in;min-height:10.6in;margin:10px auto 20px;background:#fff;
+    border-radius:10px;box-shadow:0 8px 28px rgba(13,33,55,.12);overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .hdr{
+    background:var(--navy);color:#fff;padding:12px 18px;border-bottom:4px solid var(--red);
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .hdr h1{font-size:17px;font-weight:800;letter-spacing:.01em}
+  .hdr p{font-size:11px;opacity:.88;margin-top:2px}
+  .hdr-badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:5px 10px;text-align:right;font-size:10.5px;line-height:1.35}
+  .hdr-badge b{display:block;font-size:11.5px;color:#FDE047}
+
+  .body{padding:12px 16px 12px;display:flex;flex-direction:column;gap:10px;flex:1}
+
+  .golden{
+    background:#EEF4FB;border:1.5px solid #B7CEE8;border-left:5px solid var(--navy);
+    border-radius:8px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .golden b{color:var(--navy);font-size:12px}
+  .tabs-3{display:flex;gap:6px;flex-wrap:wrap}
+  .tab-pill{background:#fff;border:1px solid #94B2D6;color:var(--navy);font-weight:700;font-size:10.5px;padding:3px 9px;border-radius:999px}
+
+  .sec-title{font-size:12px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.05em;display:flex;align-items:center;gap:6px;margin-bottom:6px}
+  .sec-title span{font-size:10.5px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0}
+
+  .routines{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .rcard{border:1.5px solid var(--line);border-top:4px solid var(--navy);border-radius:9px;padding:9px 10px;background:#fff}
+  .rcard.am{border-top-color:var(--green)}
+  .rcard.pm{border-top-color:var(--red)}
+  .rcard .time{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:#E2E8F0;color:var(--navy);margin-bottom:5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rcard.am .time{background:var(--green-bg);color:var(--green)}
+  .rcard.pm .time{background:#FEE2E2;color:#991B1B}
+  .rcard h3{font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:5px}
+  .rcard ol,.rcard ul{padding-left:15px;display:grid;gap:3.5px;font-size:11px}
+  .rcard li b{color:var(--ink)}
+
+  .queues{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .qbox{border:1px solid var(--line);border-radius:8px;padding:6px 7px;background:#F8FAFC;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .qbox.urg{background:#FEF2F2;border-color:#FECACA}
+  .qbox b{display:block;font-size:11px;color:var(--navy);margin-bottom:2px}
+  .qbox.urg b{color:#991B1B}
+  .qbox small{display:block;font-size:9.8px;color:var(--muted);line-height:1.25}
+
+  .rule-bar{
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  }
+  .mini-note{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:10.8px;background:#FFFBEB;border-color:#FDE68A;color:#78350F;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mini-note.green{background:var(--green-bg);border-color:#BBF7D0;color:#14532D}
+  .mini-note b{display:block;font-size:11px;margin-bottom:2px}
+
+  table{width:100%;border-collapse:collapse;font-size:10.5px}
+  th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+  th{background:var(--navy);color:#fff;font-size:10px;text-transform:uppercase;letter-spacing:.04em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  tr:nth-child(even) td{background:#F8FAFC;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cmd{font-family:Consolas,monospace;font-weight:800;font-size:11px;color:var(--navy);white-space:nowrap}
+
+  .foot{
+    margin-top:auto;padding:8px 16px;background:#F8FAFC;border-top:1.5px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted);font-weight:600;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .foot b{color:var(--navy)}
+
+  @media print{
+    @page{size:letter portrait;margin:6mm}
+    body{background:#fff}
+    .toolbar{display:none}
+    .sheet{width:100%;min-height:auto;margin:0;border-radius:0;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <small>Guía oficial de 1 hoja carta para laminar y pegar junto al monitor</small>
+    <button class="btn-print" onclick="window.print()">🖨️ Imprimir (1 hoja carta)</button>
+  </div>
+
+  <div class="sheet">
+    <header class="hdr">
+      <div>
+        <h1>AmericaMex Tax &amp; Multi-Services — Guía Rápida del Mostrador</h1>
+        <p>Rutina diaria a prueba de fallas · Carril 1 (Hub CRM + WhatsApp Business + Analítica AI)</p>
+      </div>
+      <div class="hdr-badge">
+        <b>REGLA DE ORO</b>
+        Solo 3 pestañas abiertas<br>+ TaxAct Pro en escritorio
+      </div>
+    </header>
+
+    <div class="body">
+      <!-- REGLA DE ORO -->
+      <div class="golden">
+        <div><b>🖥️ Tu escritorio diario (sin distracciones):</b> trabaja siempre con estas 3 pestañas fijas:</div>
+        <div class="tabs-3">
+          <span class="tab-pill">1. Hub CRM</span>
+          <span class="tab-pill">2. WhatsApp Business</span>
+          <span class="tab-pill">3. Analítica AI</span>
+        </div>
+      </div>
+
+      <!-- LAS 3 RUTINAS FIJAS -->
+      <div>
+        <div class="sec-title">⏱️ Las 3 Rutinas Fijas del Día <span>(mismo orden todos los días)</span></div>
+        <div class="routines">
+          <div class="rcard am">
+            <span class="time">🕙 10:00 AM · 10 MIN</span>
+            <h3>1. Vaciar «📲 Mensajes de Hoy»</h3>
+            <ol>
+              <li>Abrir <b>Hub → 📲 Mensajes de Hoy</b>.</li>
+              <li>De arriba hacia abajo, picar <b>📲 Mandar WhatsApp</b> (el texto ya sale lleno).</li>
+              <li>Al enviarlo en WhatsApp, picar <b>✔ Ya le escribí</b>.</li>
+              <li><b>Listo:</b> desaparece para todo el equipo (evita mensajes duplicados).</li>
+            </ol>
+          </div>
+          <div class="rcard">
+            <span class="time">☀️ DURANTE EL DÍA</span>
+            <h3>2. Atender Mostrador y Clientes</h3>
+            <ul>
+              <li><b>Cotizar / Requisitos:</b> abrir <b>Analítica AI → Solo Requisitos</b>.</li>
+              <li><b>Firmar 8879 / 8453:</b> botón <b>✍️ Firmar PDF</b>.</li>
+              <li><b>Escribir a 1 cliente:</b> entrar a su perfil → <b>📲 WhatsApp rápido</b> (6 plantillas).</li>
+              <li><b>Si paga:</b> registrar al momento en <b>💵 Cobrar</b> (o <b>⚡ Cobro rápido</b>).</li>
+            </ul>
+          </div>
+          <div class="rcard pm">
+            <span class="time">🕟 4:45 PM · 5 MIN</span>
+            <h3>3. Cierre Anti-Fugas y Caja</h3>
+            <ol>
+              <li>Abrir <b>💵 Control de Cobros</b>.</li>
+              <li>Verificar <b>0 fugas en Taxes</b> (nada en <i>Listo e-file / Enviado</i> sin precio o sin cobro).</li>
+              <li>Abrir <b>🔐 Corte de caja</b> y cuadrar efectivo / Zelle / tarjeta.</li>
+              <li>Revisar si quedó algún mensaje urgente sin mandar.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAS 5 COLAS AUTOMATICAS -->
+      <div>
+        <div class="sec-title">📲 Cómo se llena sola «Mensajes de Hoy» <span>(orden de prioridad automático)</span></div>
+        <div class="queues">
+          <div class="qbox urg">
+            <b>1. 🚨 Cobros</b>
+            <small>Taxes enviados/listos sin liquidar y saldos (inserta Zelle + Square)</small>
+          </div>
+          <div class="qbox">
+            <b>2. ✍️ Firmas</b>
+            <small>Declaraciones en <i>Esperando firmas</i> con ≥ 1 día</small>
+          </div>
+          <div class="qbox">
+            <b>3. 📄 Faltan Docs</b>
+            <small><i>Esperando docs</i> con ≥ 2 días (inserta lo que falta)</small>
+          </div>
+          <div class="qbox">
+            <b>4. 📅 Citas</b>
+            <small>Citas programadas para <b>hoy o mañana</b></small>
+          </div>
+          <div class="qbox">
+            <b>5. 📲 Seguimientos</b>
+            <small>Recordatorios manuales de hoy o atrasados</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- REGLAS ANTI-DUPLICADOS Y ANTI-FUGAS -->
+      <div class="rule-bar">
+        <div class="mini-note green">
+          <b>✔ Regla Anti-Duplicados (Equipo de 2–3 personas)</b>
+          Siempre presiona <b>«✔ Ya le escribí»</b> justo después de mandar el WhatsApp. El cliente sale de la cola por <b>3 días</b> (<b>24 h</b> en citas) para todas las computadoras.
+        </div>
+        <div class="mini-note">
+          <b>🔒 Regla Anti-Fugas en Taxes</b>
+          Nunca pasar una declaración a <i>Listo e-file</i> o <i>Enviado</i> sin precio capturado. En <b>Refundo</b>, siempre firmar desglose de tarifa bancaria + honorarios antes de enviar.
+        </div>
+      </div>
+
+      <!-- PLAN B MANUAL: 6 RESPUESTAS RAPIDAS -->
+      <div>
+        <div class="sec-title">🛟 Plan B Manual — 6 Respuestas Rápidas en WhatsApp Business <span>(si se cae internet, el Hub o contestas desde el celular)</span></div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:82px">Atajo</th>
+              <th style="width:128px">Cuándo usarlo</th>
+              <th>Texto base (escribir el atajo en WhatsApp Business y completar lo que va entre [corchetes])</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cmd">/docs</td>
+              <td><b>Pedir faltantes</b></td>
+              <td>Hola 👋, le saluda AmericaMex Tax. Para avanzar con su trámite solo nos falta: <b>[escribir doc]</b>. Puede enviarlo por aquí o traerlo a oficina. ¡Gracias!</td>
+            </tr>
+            <tr>
+              <td class="cmd">/firma</td>
+              <td><b>Avisar firma lista</b></td>
+              <td>Hola 👋, ya está listo su trámite/declaración en AmericaMex Tax. Solo falta su firma para enviarlo. Estamos en 516 E San Ysidro Blvd (Lun–Jue 10am–5pm). ¿Cuándo pasa o prefiere firmar en línea?</td>
+            </tr>
+            <tr>
+              <td class="cmd">/pago</td>
+              <td><b>Cobrar saldo</b></td>
+              <td>Hola 👋, le recordamos su saldo pendiente de <b>$[monto]</b> en AmericaMex Tax. Puede pagar por Zelle (<b>[tu Zelle]</b>), con tarjeta en línea (<b>[tu Square]</b>) o en oficina. ¡Gracias!</td>
+            </tr>
+            <tr>
+              <td class="cmd">/cita</td>
+              <td><b>Confirmar cita</b></td>
+              <td>Hola 👋, le confirmamos su cita en AmericaMex Tax (516 E San Ysidro Blvd) el día <b>[día]</b> a las <b>[hora]</b>. Por favor confírmenos con un «Sí» si nos acompaña.</td>
+            </tr>
+            <tr>
+              <td class="cmd">/listo</td>
+              <td><b>Entregar + Reseña 5★</b></td>
+              <td>¡Buenas noticias! 🎉 Su trámite/declaración ya quedó listo/aceptado. Muchas gracias por su confianza. Si le gustó el trato, nos ayuda muchísimo con una reseña de 5★ aquí: <b>https://www.google.com/search?q=americamex#lrd=0x80d9494e3ddb2005:0xde5fc8cbf0d502c3,3,,,,</b></td>
+            </tr>
+            <tr>
+              <td class="cmd">/ubicacion</td>
+              <td><b>Dirección y horario</b></td>
+              <td>📍 AmericaMex Tax &amp; Multi-Services · 516 E San Ysidro Blvd, San Ysidro, CA 92173 · Tel: (619) 800-6128 · Horario: Lun–Jue 10:00am–5:00pm.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <span><b>AmericaMex Tax &amp; Multi-Services</b> · 516 E San Ysidro Blvd, San Ysidro, CA 92173 · Tel: (619) 800-6128</span>
+      <span>Horario: Lun–Jue 10:00am–5:00pm · Hub v34</span>
+    </footer>
+  </div>
+</body>
+</html>

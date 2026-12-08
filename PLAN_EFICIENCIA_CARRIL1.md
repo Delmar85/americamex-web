@@ -66,7 +66,7 @@ Cargar estas **6 Respuestas Rápidas** directamente dentro de **WhatsApp Busines
 | `/firma` | Avisar firma lista | *"Hola 👋, ya está listo su trámite/declaración en AmericaMex Tax. Solo falta su firma para enviarlo. Estamos en 516 E San Ysidro Blvd (Lun–Jue 10am–5pm). ¿Cuándo pasa o prefiere firmar en línea?"* |
 | `/pago` | Cobrar saldo | *"Hola 👋, le recordamos su saldo pendiente de $[monto] en AmericaMex Tax. Puede pagar por Zelle ([tu Zelle]), con tarjeta en línea ([tu Square]) o en oficina. ¡Gracias!"* |
 | `/cita` | Confirmar cita | *"Hola 👋, le confirmamos su cita en AmericaMex Tax (516 E San Ysidro Blvd) el día [día] a las [hora]. Por favor confírmenos con un 'Sí' si nos acompaña."* |
-| `/listo` | Entregar + Reseña | *"¡Buenas noticias! 🎉 Su trámite/declaración ya quedó listo/aceptado. Muchas gracias por su confianza. Si le gustó el trato, nos ayuda muchísimo con una reseña de 5★ aquí: [link Google Maps]"* |
+| `/listo` | Entregar + Reseña | *"¡Buenas noticias! 🎉 Su trámite/declaración ya quedó listo/aceptado. Muchas gracias por su confianza. Si le gustó el trato, nos ayuda muchísimo con una reseña de 5★ aquí: https://www.google.com/search?q=americamex#lrd=0x80d9494e3ddb2005:0xde5fc8cbf0d502c3,3,,,,"* |
 | `/ubicacion` | Dirección y horario | *"📍 AmericaMex Tax & Multi-Services · 516 E San Ysidro Blvd, San Ysidro, CA 92173 · Tel: (619) 800-6128 · Horario: Lun–Jue 10:00am–5:00pm."* |
 
 ---
@@ -82,10 +82,10 @@ Entregar un HTML imprimible de **1 sola hoja carta** (`Guia_1_Pagina_Equipo_Amer
 
 ## 5. Checklist de Ejecución y Verificación
 
-- [ ] Confirmar con Delmar: tiempos de cola (2d docs / 1d firmas / 3d enfriamiento) y link de reseñas de Google Maps.
-- [ ] Implementar `#page-mensajes` (`📲 Mensajes de Hoy`) + anti-duplicados compartido + botón `📲 WhatsApp rápido` en `hub/index.html`.
-- [ ] Validar sintaxis JS de `hub/index.html` con `vm.Script` (0 errores).
-- [ ] Generar `Guia_1_Pagina_Equipo_AmericaMex.html` (1 hoja carta lista para `Ctrl + P`).
+- [x] Confirmar con Delmar: tiempos de cola (2d docs / 1d firmas / 3d enfriamiento) y link de reseñas de Google Maps *(configurado por defecto en `hub/index.html` y editable en ⚙️ Ajustes)*.
+- [x] Implementar `#page-mensajes` (`📲 Mensajes de Hoy`) + anti-duplicados compartido + botón `📲 WhatsApp rápido` en `hub/index.html`.
+- [x] Validar sintaxis JS de `hub/index.html` (0 errores).
+- [x] Generar `Guia_1_Pagina_Equipo_AmericaMex.html` (1 hoja carta lista para `Ctrl + P`).
 - [ ] Hacer `git commit` + `git push origin main` y verificar `HTTP 200` en `https://delmar85.github.io/americamex-web/hub/`.
 
 ---
