@@ -770,6 +770,35 @@ body.sin-red .app{padding-top:38px}
 .cob-btn-pay:hover{background:#166534;border-color:#166534;color:#fff}
 .imp-card.unpaid-sent{border-left:4px solid #dc2626;background:#fffafa}
 .imp-fuga-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;margin:0 0 12px;border-radius:12px;border:1.5px solid #f5b4b4;background:#fff3f3;color:#8a1c1c;font-size:13px}
+/* MENSAJES DE HOY + WHATSAPP RÁPIDO (PROYECTO #1 · CARRIL 1) */
+.msg-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.msg-row:last-child{border-bottom:none}
+.msg-row:hover{background:#f8fafc}
+.msg-row.sent{opacity:.78;background:#f8fbf9}
+.msg-main{min-width:260px;flex:1}
+.msg-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.msg-head b{font-size:14.5px;color:var(--ink);cursor:pointer}
+.msg-head b:hover{color:var(--navy);text-decoration:underline}
+.msg-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+.msg-preview{margin-top:8px;padding:9px 11px;border-radius:10px;background:#f4f7fb;border:1px solid #dde6f2;font-size:12.5px;line-height:1.45;color:#1e293b;white-space:pre-wrap;word-break:break-word}
+.msg-acts{display:flex;flex-direction:column;gap:6px;min-width:190px;align-items:stretch}
+.msg-acts-sub{display:flex;gap:6px}
+.msg-acts-sub .btn{flex:1;justify-content:center}
+.msg-btn-wa{background:#16a34a;border:1px solid #15803d;color:#fff;font-weight:800;justify-content:center}
+.msg-btn-wa:hover{background:#15803d;border-color:#166534;color:#fff}
+.msg-btn-done{background:var(--navy-d);border:1px solid var(--navy-d);color:#fff;font-weight:700;justify-content:center}
+.msg-btn-done:hover{background:var(--navy);color:#fff}
+.msg-sec-hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:11px 16px;border-bottom:1px solid var(--line);background:#f8fafc}
+.msg-sec-hdr h3{margin:0;font-size:14px;font-weight:800;color:var(--navy-d)}
+.msg-sec.crit .msg-sec-hdr{background:#fff1f1;border-bottom-color:#f5c2c2;color:#8a1c1c}
+.msg-sec.crit .msg-sec-hdr h3{color:#8a1c1c}
+.msg-sec.ok .msg-sec-hdr{background:#ecfdf3;border-bottom-color:#bbf7d0;color:#166534}
+.msg-sec.ok .msg-sec-hdr h3{color:#166534}
+.waq-chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}
+.waq-chip{border:1px solid var(--line2);background:#fff;color:var(--ink);padding:7px 12px;border-radius:999px;font:700 12.5px/1.2 inherit;cursor:pointer;transition:.15s}
+.waq-chip:hover{border-color:var(--navy);color:var(--navy)}
+.waq-chip.on{background:var(--navy-d);border-color:var(--navy-d);color:#fff}
+@media(max-width:720px){.msg-acts{width:100%;min-width:0}}
 </style>
 </head>
 <body>
@@ -793,6 +822,7 @@ body.sin-red .app{padding-top:38px}
     <div class="logo-box"><img src="../logo.png" alt="AmericaMex Multi-Services" onerror="this.parentNode.innerHTML='<span class=logo-fallback>AmericaMex</span>'"></div>
     <nav class="nav" id="nav">
       <button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
+      <button data-page="mensajes" id="navMensajes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>Mensajes de Hoy<span class="nbadge alert hidden" id="mensajesBadge"></span></button>
       <button data-page="clientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Clientes</button>
       <button data-page="tramites"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg>Trámites</button>
       <button data-page="cobros" id="navCobros"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 1.1-3 2.5 1.3 2 3 2.5 3 1.1 3 2.5-1.3 2.5-3 2.5-3-1.1-3-2.5M12 5v2M12 17v2"/></svg>Control de Cobros<span class="nbadge alert hidden" id="cobrosBadge"></span></button>
@@ -813,7 +843,7 @@ body.sin-red .app{padding-top:38px}
       <button type="button" onclick="window.open('../index.html','_blank','noopener')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Página Web</button>
     </nav>
     <div class="side-foot">
-      <div class="ver" id="hubVer">AmericaMex Hub · v33</div>
+      <div class="ver" id="hubVer">AmericaMex Hub · v34</div>
       <div class="user-row">
         <div class="avatar" id="userInitial">D</div>
         <div class="who"><b id="userName">Usuario</b><span id="userRol" class="rol-tag">Asociado</span></div>
@@ -844,7 +874,8 @@ body.sin-red .app{padding-top:38px}
             <button class="btn" onclick="abrirAnalitica()" style="background:var(--navy-d);border-color:var(--navy-d);color:#fff">📊 Analítica AI <small style="color:#CBD5E1;opacity:1">cotizar / IRS / migración</small></button>
             <button class="btn" onclick="abrirRapido('deposito')">💵 Depósito <small>anticipo</small></button>
             <button class="btn" onclick="abrirRapido('consulta')">💬 Consulta <small>alguien pregunta</small></button>
-            <button class="btn btn-wa-soft" onclick="abrirSeguimiento()">📲 Seguimiento <small>recordar escribirle</small></button>
+            <button class="btn btn-wa-soft" onclick="irA('mensajes')">📲 Mensajes de Hoy <small id="dashMsgSub">cola automática</small></button>
+            <button class="btn btn-wa-soft" onclick="abrirSeguimiento()">📲 + Seguimiento <small>recordar escribirle</small></button>
             <button class="btn" onclick="abrirCorte()">🔐 Corte de caja <small>al cerrar</small></button>
           </div>
         </div>
@@ -974,6 +1005,22 @@ body.sin-red .app{padding-top:38px}
         <div class="cob-kpis" id="cobKpis"></div>
         <div class="cob-pills" id="cobPills"></div>
         <div id="cobBody"></div>
+      </div>
+
+      <!-- MENSAJES DE HOY (BANDEJA DE SALIDA WHATSAPP · PROYECTO #1) -->
+      <div class="page" id="page-mensajes">
+        <div class="toolbar">
+          <input class="search" id="msgBuscar" type="search" placeholder="Buscar cliente, teléfono, trámite o qué falta…" oninput="renderMensajes()">
+          <span class="count" id="msgContador"></span>
+          <span class="spacer"></span>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;margin:0"><input type="checkbox" id="msgVerEnviados" onchange="renderMensajes()" style="width:auto;margin:0"> Ver enviados hoy</label>
+          <button class="btn" onclick="abrirMsgConfig()">⚙️ Ajustes / Google 5★</button>
+          <button class="btn btn-wa-soft" onclick="abrirSeguimiento()">📲 + Seguimiento</button>
+          <button class="btn" onclick="window.open('../Guia_1_Pagina_Equipo_AmericaMex.html','_blank','noopener')">🖨️ Guía 1 pág.</button>
+        </div>
+        <div class="cob-kpis" id="msgKpis"></div>
+        <div class="cob-pills" id="msgPills"></div>
+        <div id="msgBody"></div>
       </div>
 
       <!-- ITIN (REGISTRO) -->
@@ -1883,6 +1930,55 @@ body.sin-red .app{padding-top:38px}
   </div>
 </div>
 
+<!-- MODAL WHATSAPP RÁPIDO (6 PLANTILLAS UNIFICADAS) -->
+<div class="overlay z45 hidden" id="overlayWAQ" onclick="if(event.target===this)cerrarWaRapido()">
+  <div class="modal" style="max-width:560px" role="dialog" aria-modal="true" aria-labelledby="waqTitulo">
+    <h3 id="waqTitulo">📲 WhatsApp rápido</h3>
+    <div class="dsub" id="waqSub" style="margin-bottom:10px">Elige una plantilla lista, ajusta si necesitas y manda en 1 clic.</div>
+    <div class="waq-chips" id="waqChips"></div>
+    <div class="f">
+      <label for="waqTel">Teléfono del cliente</label>
+      <input id="waqTel" type="tel" placeholder="(619) 555-0123">
+    </div>
+    <div class="f">
+      <label for="waqMsg">Mensaje (puedes editarlo antes de mandar)</label>
+      <textarea id="waqMsg" style="min-height:130px;line-height:1.5"></textarea>
+    </div>
+    <div class="dacts" style="justify-content:flex-start;margin-top:8px">
+      <button type="button" class="btn msg-btn-wa" onclick="waqEnviar(false)">📲 Abrir en WhatsApp</button>
+      <button type="button" class="btn msg-btn-done" onclick="waqEnviar(true)">✔ Mandar y registrar envío</button>
+      <button type="button" class="btn" onclick="waqCopiar()">📋 Copiar</button>
+    </div>
+    <div class="acts"><button type="button" class="btn" onclick="cerrarWaRapido()">Cerrar</button></div>
+  </div>
+</div>
+
+<!-- MODAL AJUSTES MENSAJES DE HOY (GOOGLE MAPS + TIEMPOS) -->
+<div class="overlay z45 hidden" id="overlayMSGCFG" onclick="if(event.target===this)cerrarMsgConfig()">
+  <div class="modal" style="max-width:500px" role="dialog" aria-modal="true" aria-labelledby="msgCfgTitulo">
+    <h3 id="msgCfgTitulo">⚙️ Ajustes de Mensajes de Hoy</h3>
+    <div class="dsub" style="margin-bottom:12px">Se guardan en este navegador. No requiere cambios en Supabase.</div>
+    <div class="f">
+      <label for="mcGoogleMaps">Link de reseñas Google Maps 5★ (para plantilla «Listo + Reseña»)</label>
+      <input id="mcGoogleMaps" type="url" placeholder="https://g.page/r/.../review">
+      <small class="qhelp">Si lo dejas vacío, la plantilla pedirá reseña buscando «AmericaMex Tax» en Google.</small>
+    </div>
+    <div class="f2">
+      <div class="f"><label for="mcDiasDocs">Avisar docs después de (días)</label><input id="mcDiasDocs" type="number" min="0" max="30"></div>
+      <div class="f"><label for="mcDiasFirmas">Avisar firmas después de (días)</label><input id="mcDiasFirmas" type="number" min="0" max="30"></div>
+    </div>
+    <div class="f2">
+      <div class="f"><label for="mcCoolDias">Enfriamiento general (días)</label><input id="mcCoolDias" type="number" min="1" max="14"></div>
+      <div class="f"><label for="mcCoolCitasH">Enfriamiento citas (horas)</label><input id="mcCoolCitasH" type="number" min="4" max="72"></div>
+    </div>
+    <div class="acts">
+      <button type="button" class="btn left" onclick="msgCfgReset()">Restaurar valores</button>
+      <button type="button" class="btn" onclick="cerrarMsgConfig()">Cancelar</button>
+      <button type="button" class="btn-primary" onclick="guardarMsgConfig()">Guardar</button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL ACCESO -->
 <div class="overlay hidden" id="overlayX" onclick="if(event.target===this)cerrarModalX()">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalXTitulo">
@@ -2340,6 +2436,7 @@ async function entrar(user) {
   if (solicitudes === null) toast('Falta correr el SQL del paso 15 (solicitudes) y desplegar la función intake.', true);
   if (documentos === null || negocio === null) toast('Falta correr el SQL del paso 11 en Supabase (recibos e invoices).', true);
   renderSolicitudes();
+  actualizarBadgeMensajes();
   $('btnAjustes').classList.toggle('hidden', rol !== 'dueno');
   llenarTiposList();
   renderDashboard();
@@ -2404,7 +2501,7 @@ function ponerFecha() {
 }
 
 /* ---------- NAVEGACIÓN ---------- */
-const titulos = { dashboard:'Dashboard', clientes:'Clientes', tramites:'Trámites', cobros:'Control de Cobros', citas:'Calendario', tareas:'Tareas', impuestos:'Impuestos', itin:'ITIN', pobox:'P.O. Boxes', usuarios:'Usuarios', wisp:'Plan WISP (IRS)', solicitudes:'Solicitudes', finanzas:'Reportes' };
+const titulos = { dashboard:'Dashboard', mensajes:'Mensajes de Hoy', clientes:'Clientes', tramites:'Trámites', cobros:'Control de Cobros', citas:'Calendario', tareas:'Tareas', impuestos:'Impuestos', itin:'ITIN', pobox:'P.O. Boxes', usuarios:'Usuarios', wisp:'Plan WISP (IRS)', solicitudes:'Solicitudes', finanzas:'Reportes' };
 
 function irA(page) {
   if (!page) return;
@@ -2420,6 +2517,7 @@ function irA(page) {
   if (page === 'clientes') { cerrarPerfil(); renderClientes(); }
   if (page === 'tramites') renderTramites();
   if (page === 'cobros') renderCobros();
+  if (page === 'mensajes') renderMensajes();
   if (page === 'dashboard') renderDashboard();
   if (page === 'citas') renderCalendario();
   if (page === 'tareas') renderTareas();
@@ -2501,7 +2599,9 @@ const tramiteActual = () => (tramites || []).find(x => String(x.id) === String(d
 function refrescarTodo() {
   renderTramites();
   actualizarBadgeCobros();
+  actualizarBadgeMensajes();
   if ($('page-cobros') && $('page-cobros').classList.contains('show')) renderCobros();
+  if ($('page-mensajes') && $('page-mensajes').classList.contains('show')) renderMensajes();
   if (perfilId != null) renderPerfil();
   renderDashboard();
   llenarEquipoUI();
@@ -2756,7 +2856,8 @@ function renderPerfil() {
     '<div style="flex:1;min-width:200px"><h2>' + esc(c.nombre) + '</h2><p>' + esc([fmtTel(c.telefono), c.correo].filter(Boolean).join('  ·  ') || 'Sin datos de contacto') + '</p></div>' +
     (waNumero(c.telefono) ? '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + waNumero(c.telefono) + '?text=' + encodeURIComponent('Hola ' + (String(c.nombre || '').trim().split(/\s+/)[0] || '') + ', le escribe AmericaMex Tax.') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp</a>' +
       '<a class="btn" href="tel:+' + waNumero(c.telefono) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Llamar</a>' : '') +
-    '<button class="btn btn-wa-soft" id="btnSegCli">📲 Seguimiento</button>' +
+    '<button class="btn msg-btn-wa" id="btnWaRapidoCli" style="padding:8px 13px">📲 WhatsApp rápido</button>' +
+    '<button class="btn btn-wa-soft" id="btnSegCli">📅 + Seguimiento</button>' +
     '<button class="btn" id="btnAnaliticaCli" style="border-color:#1A3A5C;color:#1A3A5C;background:#EBF1F7">📊 Analítica AI</button>' +
     '<button class="btn" id="btnFirmarPdfCli" style="border-color:#1B6B3F;color:#1B6B3F;background:#E3F3EA">✍️ Firmar PDF</button>' +
     '<button class="btn" id="btnEditar">Editar</button>' +
@@ -2767,6 +2868,7 @@ function renderPerfil() {
 
   $('btnVolver').onclick = cerrarPerfil;
   $('btnEditar').onclick = () => abrirModal(c.id);
+  $('btnWaRapidoCli').onclick = () => abrirWaRapido(c.id);
   $('btnSegCli').onclick = () => abrirSeguimiento({ clienteId: c.id });
   $('btnAnaliticaCli').onclick = () => abrirAnalitica({ cliente: c.nombre, tel: c.telefono, correo: c.correo, dir: c.direccion });
   $('btnFirmarPdfCli').onclick = () => abrirAnalitica({ cliente: c.nombre, tel: c.telefono, modo: 'pdf' });
@@ -3078,7 +3180,7 @@ function cerrarModal() { $('overlay').classList.add('hidden'); }
 
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  const orden = [['overlayUN', cerrarUsuarioNuevo], ['overlayCMP', cerrarCampana], ['overlayAUD', cerrarBitacora], ['overlayPBR', cerrarPbRenovar], ['overlayPBF', cerrarPbForm], ['overlayPB', cerrarPb], ['overlaySG', cerrarSeguimiento], ['overlayR', cerrarReembolso], ['overlayQ', cerrarRapido], ['overlayNEG', cerrarNegocio], ['overlayIV', cerrarInvoiceForm], ['overlayDOC', cerrarDocumento], ['overlayGFF', cerrarFijoForm], ['overlayGA', cerrarGastoForm], ['overlayGF', cerrarFijos], ['overlayTR', cerrarTareaForm], ['overlayX', cerrarModalX], ['overlayA', cerrarModalA], ['overlayP', cerrarModalP], ['overlayT', cerrarModalT], ['overlayAP', cerrarAplicar], ['overlayDP', cerrarDepForm], ['overlayCF', cerrarCitaForm], ['overlayC', cerrarCita], ['overlayD', cerrarDetalle], ['overlay', cerrarModal], ['overlayIVS', cerrarVisita], ['overlayIMV', cerrarImpMove], ['overlayIMN', cerrarImpNueva], ['overlayIMP', cerrarImpDetalle], ['overlayITC', cerrarCarta], ['overlayITN', cerrarItinNuevo], ['overlayITF', cerrarItinFicha], ['overlaySQR', cerrarSolLink], ['overlaySOL', cerrarSol]];
+  const orden = [['overlayMSGCFG', cerrarMsgConfig], ['overlayWAQ', cerrarWaRapido], ['overlayUN', cerrarUsuarioNuevo], ['overlayCMP', cerrarCampana], ['overlayAUD', cerrarBitacora], ['overlayPBR', cerrarPbRenovar], ['overlayPBF', cerrarPbForm], ['overlayPB', cerrarPb], ['overlaySG', cerrarSeguimiento], ['overlayR', cerrarReembolso], ['overlayQ', cerrarRapido], ['overlayNEG', cerrarNegocio], ['overlayIV', cerrarInvoiceForm], ['overlayDOC', cerrarDocumento], ['overlayGFF', cerrarFijoForm], ['overlayGA', cerrarGastoForm], ['overlayGF', cerrarFijos], ['overlayTR', cerrarTareaForm], ['overlayX', cerrarModalX], ['overlayA', cerrarModalA], ['overlayP', cerrarModalP], ['overlayT', cerrarModalT], ['overlayAP', cerrarAplicar], ['overlayDP', cerrarDepForm], ['overlayCF', cerrarCitaForm], ['overlayC', cerrarCita], ['overlayD', cerrarDetalle], ['overlay', cerrarModal], ['overlayIVS', cerrarVisita], ['overlayIMV', cerrarImpMove], ['overlayIMN', cerrarImpNueva], ['overlayIMP', cerrarImpDetalle], ['overlayITC', cerrarCarta], ['overlayITN', cerrarItinNuevo], ['overlayITF', cerrarItinFicha], ['overlaySQR', cerrarSolLink], ['overlaySOL', cerrarSol]];
   for (const [id, fn] of orden) {
     if (!$(id).classList.contains('hidden')) { fn(); break; }
   }
@@ -5722,6 +5824,7 @@ function renderTareas() {
   const q = $('buscarTarea').value.trim().toLowerCase();
   const per = $('filtroTareaPersona').value, vista = $('filtroTareaEstado').value;
   const filtradas = tareas.filter(t => {
+    if (typeof esWaLog === 'function' && esWaLog(t)) return false;
     const a = String(t.asignado_a || '').trim();
     if (per === '__sin') { if (a) return false; }
     else if (per && a.toLowerCase() !== per.toLowerCase()) return false;
@@ -10292,6 +10395,630 @@ function cobrosImprimirLista() {
   w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Control de Cobros — AmericaMex</title><style>body{font-family:Arial,sans-serif;color:#111;margin:20px 24px;font-size:12px}h1{margin:0 0 4px;font-size:18px;color:#0D2137}.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0D2137;padding-bottom:10px;margin-bottom:14px}.sum{display:flex;gap:14px;margin-bottom:14px}.box{flex:1;border:1px solid #cbd5e1;border-radius:8px;padding:8px 12px}.box small{display:block;color:#64748b;font-size:10px;text-transform:uppercase}.box b{font-size:16px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:7px 8px;vertical-align:top}th{background:#f1f5f9;text-align:left;font-size:11px;text-transform:uppercase}small{color:#475569}@media print{@page{size:letter;margin:12mm}}</style></head><body><div class="top"><div><h1>Control de Cobros Pendientes — AmericaMex</h1><small>Fecha de corte: ' + esc(hoyTxt) + '</small></div><div><b>Total por cobrar: ' + money(r.totalPorCobrar) + '</b></div></div><div class="sum"><div class="box"><small>Fugas críticas Taxes</small><b>' + r.fugasTax.length + ' (' + money(r.totalFugasUsd) + ')</b></div><div class="box"><small>Taxes sin precio</small><b>' + r.sinPrecioTax.length + '</b></div><div class="box"><small>Total cuentas por cobrar</small><b>' + (r.saldosTax.length + r.saldosOtros.length) + '</b></div></div><table><thead><tr><th>Cliente / Teléfono</th><th>Concepto / Estado</th><th style="text-align:right">Precio</th><th style="text-align:right">Pagado</th><th style="text-align:right">Falta</th><th>Notas / Cobro</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></body></html>');
   w.document.close();
   setTimeout(() => w.print(), 300);
+}
+
+/* =========================================================================
+   PROYECTO #1 (CARRIL 1) · BANDEJA DE SALIDA "📲 MENSAJES DE HOY"
+   + ANTI-DUPLICADOS COMPARTIDO (SIN SQL NUEVO) + WHATSAPP RÁPIDO (6 PLANTILLAS)
+   ========================================================================= */
+const MSG_CFG_KEY = 'amx_msg_cfg_v1';
+const MSG_LOG_KEY = 'amx_wa_log_v1';
+const MSG_CFG_DEF = { googleMaps: 'https://www.google.com/search?q=americamex#lrd=0x80d9494e3ddb2005:0xde5fc8cbf0d502c3,3,,,,', diasDocs: 2, diasFirmas: 1, coolDias: 3, coolCitasH: 24 };
+let msgFiltro = 'todos';
+let msgItemsCache = [];
+let waqState = { clienteId: null, plantilla: 'docs' };
+
+function msgCfg() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(MSG_CFG_KEY) || '{}');
+    return {
+      googleMaps: (raw.googleMaps !== undefined ? String(raw.googleMaps) : MSG_CFG_DEF.googleMaps).trim(),
+      diasDocs: Number.isFinite(Number(raw.diasDocs)) ? Math.max(0, Number(raw.diasDocs)) : MSG_CFG_DEF.diasDocs,
+      diasFirmas: Number.isFinite(Number(raw.diasFirmas)) ? Math.max(0, Number(raw.diasFirmas)) : MSG_CFG_DEF.diasFirmas,
+      coolDias: Number.isFinite(Number(raw.coolDias)) ? Math.max(1, Number(raw.coolDias)) : MSG_CFG_DEF.coolDias,
+      coolCitasH: Number.isFinite(Number(raw.coolCitasH)) ? Math.max(4, Number(raw.coolCitasH)) : MSG_CFG_DEF.coolCitasH
+    };
+  } catch (e) { return { ...MSG_CFG_DEF }; }
+}
+function abrirMsgConfig() {
+  const c = msgCfg();
+  $('mcGoogleMaps').value = c.googleMaps;
+  $('mcDiasDocs').value = c.diasDocs;
+  $('mcDiasFirmas').value = c.diasFirmas;
+  $('mcCoolDias').value = c.coolDias;
+  $('mcCoolCitasH').value = c.coolCitasH;
+  $('overlayMSGCFG').classList.remove('hidden');
+}
+function cerrarMsgConfig() { $('overlayMSGCFG').classList.add('hidden'); }
+function guardarMsgConfig() {
+  const cfg = {
+    googleMaps: $('mcGoogleMaps').value.trim(),
+    diasDocs: Math.max(0, parseInt($('mcDiasDocs').value, 10) || 0),
+    diasFirmas: Math.max(0, parseInt($('mcDiasFirmas').value, 10) || 0),
+    coolDias: Math.max(1, parseInt($('mcCoolDias').value, 10) || 3),
+    coolCitasH: Math.max(4, parseInt($('mcCoolCitasH').value, 10) || 24)
+  };
+  try { localStorage.setItem(MSG_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+  cerrarMsgConfig();
+  actualizarBadgeMensajes();
+  renderMensajes();
+  toast('Ajustes guardados ✓');
+}
+function msgCfgReset() {
+  try { localStorage.removeItem(MSG_CFG_KEY); } catch (e) {}
+  abrirMsgConfig();
+  actualizarBadgeMensajes();
+  renderMensajes();
+  toast('Valores restaurados.');
+}
+
+function esWaLog(t) {
+  if (!t) return false;
+  return String(t.descripcion || '').includes('[wa-log:') || String(t.titulo || '').startsWith('✔ WA ·');
+}
+function msgLeerLogLocal() {
+  try { return JSON.parse(localStorage.getItem(MSG_LOG_KEY) || '{}') || {}; } catch (e) { return {}; }
+}
+function msgGuardarLogLocal(map) {
+  try {
+    const limite = Date.now() - 15 * 86400000;
+    const limpio = {};
+    Object.keys(map || {}).forEach(k => { if (map[k] && Number(map[k].ts) > limite) limpio[k] = map[k]; });
+    localStorage.setItem(MSG_LOG_KEY, JSON.stringify(limpio));
+  } catch (e) {}
+}
+
+function msgIndiceEnviados() {
+  const porKey = new Map();
+  const hoy = hoyStr();
+  const hoyList = [];
+
+  const registrar = (key, rec) => {
+    if (!key) return;
+    const prev = porKey.get(key);
+    if (!prev || rec.ts > prev.ts) porKey.set(key, rec);
+  };
+
+  // 1) Registros compartidos en Supabase (tabla tareas, cero SQL nuevo)
+  (tareas || []).forEach(t => {
+    if (!esWaLog(t)) return;
+    const desc = String(t.descripcion || '');
+    const m = desc.match(/\[wa-log:([^|\]]+)(?:\|(\d+))?\]/);
+    if (!m) return;
+    const key = m[1];
+    const coolH = m[2] ? Number(m[2]) : null;
+    const tsStr = t.fecha_hecha || t.updated_at || t.created_at || t.fecha_limite;
+    const ts = tsStr ? new Date(tsStr).getTime() : 0;
+    const rec = { key, coolH, ts, por: t.hecha_por || t.asignado_a || t.creado_nombre || 'Equipo', tareaId: t.id, titulo: t.titulo || '', clienteId: t.cliente_id };
+    registrar(key, rec);
+  });
+
+  // 2) Respaldo instantáneo local (evita parpadeo antes del refresco)
+  const loc = msgLeerLogLocal();
+  Object.keys(loc).forEach(k => {
+    const x = loc[k];
+    if (x && x.ts) registrar(k, { key: k, coolH: x.coolH || null, ts: Number(x.ts), por: x.por || nombrePerfil || 'Equipo', tareaId: x.tareaId || null, titulo: x.titulo || '', clienteId: x.clienteId || null });
+  });
+
+  porKey.forEach(rec => {
+    if (rec.ts && claveDia(new Date(rec.ts)) === hoy) hoyList.push(rec);
+  });
+  hoyList.sort((a, b) => b.ts - a.ts);
+
+  return {
+    porKey,
+    hoyList,
+    activo(key, coolH) {
+      const rec = porKey.get(key);
+      if (!rec || !rec.ts) return null;
+      const ms = (coolH || rec.coolH || 72) * 3600000;
+      return (Date.now() - rec.ts) < ms ? rec : null;
+    }
+  };
+}
+
+function msgDiasDesde(fechaStr) {
+  if (!fechaStr) return 0;
+  const t = new Date(fechaStr).getTime();
+  if (!Number.isFinite(t)) return 0;
+  return Math.max(0, Math.floor((Date.now() - t) / 86400000));
+}
+
+function msgLineasPago() {
+  const n = negocio || {};
+  const out = [];
+  if (n.zelle_dato) out.push('🏦 Zelle: ' + n.zelle_dato + (n.zelle_nombre ? ' (a nombre de ' + n.zelle_nombre + ')' : ''));
+  if (n.square_link) out.push('💳 Tarjeta en línea: ' + n.square_link);
+  return out;
+}
+
+function msgDirOficina() {
+  const n = negocio || {};
+  return n.direccion || '516 E San Ysidro Blvd, San Ysidro, CA 92173';
+}
+
+/* ----- Plantillas unificadas (6) para Mensajes de Hoy y WhatsApp rápido ----- */
+const WA_PLANTILLAS = [
+  ['docs',  '📄 Faltan documentos'],
+  ['firma', '✍️ Listo para firmar'],
+  ['pago',  '💵 Recordatorio de saldo'],
+  ['cita',  '📅 Recordatorio de cita'],
+  ['listo', '✅ Listo + Reseña 5★'],
+  ['edd',   '🔁 EDD / Seguimiento']
+];
+
+function waGenerarTexto(tipo, ctx) {
+  const o = ctx || {};
+  const nomCompleto = String(o.nombre || '').trim();
+  const nom = nomCompleto ? nomCompleto.split(/\s+/)[0] : '';
+  const saludo = nom ? ('Hola ' + nom + ' 👋,') : 'Hola 👋,';
+  const dir = msgDirOficina();
+  const cfg = msgCfg();
+
+  if (tipo === 'docs') {
+    const falta = String(o.queFalta || '').trim();
+    const concepto = o.anio ? ('sus impuestos ' + o.anio) : (o.concepto || 'su trámite');
+    return saludo + ' le saluda AmericaMex Tax & Multi-Services.\n\n' +
+      (falta
+        ? 'Para avanzar con ' + concepto + ' solo nos falta: ' + falta + '.'
+        : 'Para avanzar con ' + concepto + ' solo nos faltan algunos documentos pendientes.') +
+      '\n\nPuede enviarlos por este medio o traerlos a oficina (' + dir + '). ¡Gracias!';
+  }
+  if (tipo === 'firma') {
+    const concepto = o.anio ? ('su declaración de impuestos ' + o.anio) : (o.concepto || 'su trámite');
+    return saludo + ' ya está lista ' + concepto + ' en AmericaMex Tax.\n\n' +
+      'Solo falta su firma para enviarla. Estamos en ' + dir + ' (Lun–Jue 10:00am–5:00pm).\n\n' +
+      '¿Cuándo gusta pasar o prefiere que le mandemos el enlace para firmar en línea?';
+  }
+  if (tipo === 'pago') {
+    const concepto = o.anio ? ('sus impuestos ' + o.anio) : (o.concepto || 'su trámite');
+    const L = [saludo + ' le saluda AmericaMex Tax & Multi-Services.'];
+    if (o.pendiente > 0) {
+      L.push('', 'Le recordamos que tiene un saldo pendiente de ' + money(o.pendiente) + ' por ' + concepto + (o.pagado > 0 ? ' (Total: ' + money(o.total) + ', abonado: ' + money(o.pagado) + ').' : '.'));
+    } else {
+      L.push('', 'Le recordamos el pago pendiente por ' + concepto + '.');
+    }
+    const lp = msgLineasPago();
+    if (lp.length) L.push('', 'Puede liquidar fácilmente por:', ...lp);
+    L.push('', 'También puede pasar a oficina (' + dir + '). ¡Gracias!');
+    return L.join('\n');
+  }
+  if (tipo === 'cita') {
+    const cuando = o.cuando || '[día] a las [hora]';
+    const motivo = o.motivo ? (' (' + o.motivo + ')') : '';
+    return saludo + ' le confirmamos su cita en AmericaMex Tax & Multi-Services' + motivo + ' para ' + cuando + '.\n\n' +
+      '📍 Dirección: ' + dir + '\n' +
+      'Por favor confírmenos con un «Sí» si nos acompaña. ¡Lo esperamos!';
+  }
+  if (tipo === 'listo') {
+    const concepto = o.anio ? ('su declaración de impuestos ' + o.anio) : (o.concepto || 'su trámite');
+    const rev = cfg.googleMaps
+      ? ('Si le gustó nuestro servicio, nos ayuda muchísimo con una reseña de 5★ aquí:\n⭐ ' + cfg.googleMaps)
+      : 'Si le gustó nuestro servicio, nos ayuda muchísimo dejándonos una reseña de 5★ en Google buscando «AmericaMex Tax».';
+    return '¡Buenas noticias' + (nom ? ', ' + nom : '') + '! 🎉 ' + concepto.charAt(0).toUpperCase() + concepto.slice(1) + ' ya quedó listo/aceptado en AmericaMex Tax.\n\n' +
+      'Muchas gracias por su confianza. ' + rev;
+  }
+  // edd / seguimiento general
+  return saludo + ' le saluda AmericaMex Tax & Multi-Services.\n\n' +
+    'Le damos seguimiento a su trámite / certificación de EDD. ¿Tuvo oportunidad de revisar o necesita que le apoyemos con el siguiente paso?\n\n' +
+    'Quedamos al pendiente aquí por WhatsApp o al (619) 800-6128.';
+}
+
+/* ----- Construcción de las 5 Colas Automáticas ----- */
+function msgConstruirCola() {
+  const cfg = msgCfg();
+  const coolGenH = cfg.coolDias * 24;
+  const idx = msgIndiceEnviados();
+  const hoy = hoyStr();
+  const manana = claveDia(sumarDias(inicioDia(new Date()), 1));
+  const raw = [];
+
+  // COLA 1: 🚨 Cobros urgentes / saldos
+  if (pagos !== null) {
+    const r = resumenCobrosGlobal();
+    const vistosT = new Set();
+    const agregarCobro = (x, urgente) => {
+      if (!x || !x.t || vistosT.has(String(x.t.id))) return;
+      if (!x.debe) return;
+      vistosT.add(String(x.t.id));
+      const c = x.c || {};
+      const nombre = c.nombre || nombreTramite(x.t) || 'Cliente';
+      const concepto = x.d ? ('Impuestos ' + x.d.anio + ' (' + impNombreEstado(x.d.estado) + ')') : (x.t.tipo || 'Trámite');
+      const key = 'cobro:t:' + x.t.id;
+      const msg = waGenerarTexto('pago', {
+        nombre, anio: x.d ? x.d.anio : null, concepto: x.t.tipo || 'su trámite',
+        pendiente: x.f.pendiente, total: x.f.total, pagado: x.f.pagado
+      });
+      raw.push({
+        key, cola: 'cobro', prio: urgente ? 10 : 15, urgente: !!urgente,
+        coolH: coolGenH, clienteId: c.id != null ? c.id : x.t.cliente_id, tramiteId: x.t.id, declId: x.d ? x.d.id : null,
+        nombre, tel: c.telefono || '',
+        etiqueta: urgente ? '🚨 Cobro urgente' : '💵 Saldo pendiente',
+        detalle: concepto + ' · Debe ' + money(x.f.pendiente) + (x.f.pagado > 0 ? ' (abonó ' + money(x.f.pagado) + ')' : ''),
+        monto: x.f.pendiente || 0,
+        msg,
+        abrirTipo: x.d ? 'imp' : 'tram', abrirId: x.d ? x.d.id : x.t.id
+      });
+    };
+    r.fugasTax.forEach(x => agregarCobro(x, true));
+    r.saldosTax.forEach(x => agregarCobro(x, false));
+    r.saldosOtros.forEach(x => agregarCobro(x, false));
+  }
+
+  // COLA 2: ✍️ Listos para firma (>= diasFirmas)
+  (declaraciones || []).forEach(d => {
+    if (d.estado !== 'esperando_firmas') return;
+    const dias = msgDiasDesde(d.estado_desde || d.updated_at || d.created_at);
+    if (dias < cfg.diasFirmas) return;
+    const c = impCliente(d) || {};
+    const key = 'firma:d:' + d.id;
+    raw.push({
+      key, cola: 'firma', prio: 20, urgente: dias >= 4,
+      coolH: coolGenH, clienteId: d.cliente_id, tramiteId: d.tramite_id, declId: d.id,
+      nombre: c.nombre || 'Cliente', tel: c.telefono || '',
+      etiqueta: '✍️ Listo para firma',
+      detalle: 'Impuestos ' + d.anio + ' · Esperando firma hace ' + dias + (dias === 1 ? ' día' : ' días') + (d.preparador ? ' · Preparó ' + d.preparador : ''),
+      msg: waGenerarTexto('firma', { nombre: c.nombre, anio: d.anio }),
+      abrirTipo: 'imp', abrirId: d.id
+    });
+  });
+
+  // COLA 3: 📄 Faltan documentos (>= diasDocs)
+  (declaraciones || []).forEach(d => {
+    if (d.estado !== 'esperando_docs') return;
+    const dias = msgDiasDesde(d.estado_desde || d.updated_at || d.created_at);
+    if (dias < cfg.diasDocs) return;
+    const c = impCliente(d) || {};
+    const key = 'docs:d:' + d.id;
+    const falta = String(d.que_falta || '').trim();
+    raw.push({
+      key, cola: 'docs', prio: 30, urgente: dias >= 7,
+      coolH: coolGenH, clienteId: d.cliente_id, tramiteId: d.tramite_id, declId: d.id,
+      nombre: c.nombre || 'Cliente', tel: c.telefono || '',
+      etiqueta: '📄 Faltan docs',
+      detalle: 'Impuestos ' + d.anio + ' · Hace ' + dias + ' días' + (falta ? ' · Falta: ' + falta : ''),
+      msg: waGenerarTexto('docs', { nombre: c.nombre, anio: d.anio, queFalta: falta }),
+      abrirTipo: 'imp', abrirId: d.id
+    });
+  });
+
+  // COLA 4: 📅 Recordatorio de citas (hoy o mañana)
+  (citas || []).forEach(ci => {
+    if (!['programada', 'confirmada'].includes(ci.estado)) return;
+    const fDia = String(ci.inicio || '').slice(0, 10);
+    if (fDia !== hoy && fDia !== manana) return;
+    const ini = new Date(ci.inicio);
+    const c = ci.cliente_id != null ? (clientePorId(ci.cliente_id) || {}) : {};
+    const nombre = nombreCita(ci);
+    const tel = c.telefono || ci.telefono_contacto || '';
+    const esHoy = fDia === hoy;
+    const cuando = (esHoy ? 'HOY ' : 'MAÑANA ') + diaLargo(ini) + ' a las ' + horaFmt(ini);
+    const key = 'cita:c:' + ci.id + ':' + fDia;
+    raw.push({
+      key, cola: 'cita', prio: esHoy ? 38 : 40, urgente: esHoy,
+      coolH: cfg.coolCitasH, clienteId: ci.cliente_id, tramiteId: ci.tramite_id || null, citaId: ci.id,
+      nombre, tel,
+      etiqueta: esHoy ? '📅 Cita HOY' : '📅 Cita mañana',
+      detalle: (esHoy ? 'Hoy ' : 'Mañana ') + horaFmt(ini) + (ci.titulo ? ' · ' + ci.titulo : '') + (ci.asignado_a ? ' · con ' + ci.asignado_a : ''),
+      msg: waGenerarTexto('cita', { nombre, cuando, motivo: ci.titulo || '' }),
+      abrirTipo: 'cita', abrirId: ci.id
+    });
+  });
+
+  // COLA 5: 📲 Seguimientos manuales (hoy o atrasados)
+  (tareas || []).forEach(ta => {
+    if (!esSeg(ta) || esWaLog(ta) || ta.estado === 'hecha') return;
+    const fLim = ta.fecha_limite ? String(ta.fecha_limite).slice(0, 10) : hoy;
+    if (fLim > hoy) return;
+    const p = segPartes(ta);
+    const atrasado = fLim < hoy;
+    const key = 'seg:ta:' + ta.id;
+    raw.push({
+      key, cola: 'seg', prio: atrasado ? 45 : 50, urgente: atrasado,
+      coolH: 24, clienteId: ta.cliente_id, tramiteId: ta.tramite_id, tareaId: ta.id,
+      nombre: p.nombre || 'Cliente', tel: p.tel || '',
+      etiqueta: atrasado ? '📲 Seguimiento atrasado' : '📲 Seguimiento hoy',
+      detalle: (p.tipo ? p.tipo + ' · ' : '') + (atrasado ? 'Venció ' + fechaDM(ta.fecha_limite) : 'Programado para hoy') + (ta.asignado_a ? ' · ' + ta.asignado_a : ''),
+      msg: p.msg || ('Hola ' + (p.nombre || '') + ', le escribe AmericaMex Tax.'),
+      abrirTipo: ta.cliente_id != null ? 'cli' : 'tarea', abrirId: ta.cliente_id != null ? ta.cliente_id : ta.id
+    });
+  });
+
+  raw.sort((a, b) => a.prio - b.prio || (b.monto || 0) - (a.monto || 0) || String(a.nombre).localeCompare(String(b.nombre), 'es'));
+
+  const pendientes = [];
+  const enfriados = [];
+  raw.forEach(item => {
+    const log = idx.activo(item.key, item.coolH);
+    if (log) { item._enviado = log; enfriados.push(item); }
+    else pendientes.push(item);
+  });
+
+  return { pendientes, enfriados, enviadosHoy: idx.hoyList, cfg };
+}
+
+function actualizarBadgeMensajes() {
+  const el = $('mensajesBadge');
+  const sub = $('dashMsgSub');
+  if (!el && !sub) return;
+  const { pendientes } = msgConstruirCola();
+  const n = pendientes.length;
+  const hayUrg = pendientes.some(x => x.urgente);
+  if (el) {
+    if (n > 0) {
+      el.textContent = n;
+      el.classList.remove('hidden');
+      el.classList.toggle('alert', hayUrg);
+      el.title = n + ' mensaje(s) pendiente(s) hoy';
+    } else {
+      el.classList.add('hidden');
+    }
+  }
+  if (sub) sub.textContent = n > 0 ? (n + (n === 1 ? ' pendiente hoy' : ' pendientes hoy')) : 'al día ✅';
+}
+
+function msgAbrirItem(idx) {
+  const it = msgItemsCache[idx];
+  if (!it) return;
+  if (it.abrirTipo === 'imp') abrirImpDetalle(it.abrirId);
+  else if (it.abrirTipo === 'tram') abrirDetalle(it.abrirId);
+  else if (it.abrirTipo === 'cita') abrirCita(it.abrirId);
+  else if (it.abrirTipo === 'cli') { irA('clientes'); abrirPerfil(it.abrirId); }
+  else if (it.abrirTipo === 'tarea') abrirTareaForm(it.abrirId);
+}
+
+function msgEnviarWa(idx) {
+  const it = msgItemsCache[idx];
+  if (!it) return;
+  const num = waNumero(it.tel);
+  window.open('https://wa.me/' + (num || '') + '?text=' + encodeURIComponent(it.msg), '_blank', 'noopener');
+  if (!num) toast('Sin teléfono guardado: selecciona el contacto en WhatsApp.');
+}
+
+async function msgCopiar(idx) {
+  const it = msgItemsCache[idx];
+  if (!it) return;
+  try { await navigator.clipboard.writeText(it.msg); toast('Mensaje copiado 📋'); }
+  catch (e) { toast('No pude copiar el texto.', true); }
+}
+
+async function msgRegistrarLogCompartido(item) {
+  const ahora = new Date().toISOString();
+  const loc = msgLeerLogLocal();
+  loc[item.key] = { ts: Date.now(), coolH: item.coolH || 72, por: nombrePerfil || 'Equipo', titulo: item.nombre + ' · ' + item.etiqueta, clienteId: item.clienteId || null };
+  msgGuardarLogLocal(loc);
+
+  if (tareas === null) return;
+  if (item.cola === 'seg' && item.tareaId != null) {
+    const r = await supabaseClient.from('tareas').update({ estado: 'hecha', fecha_hecha: ahora, hecha_por: nombrePerfil, updated_at: ahora }).eq('id', item.tareaId).select();
+    if (r.error) throw r.error;
+    return;
+  }
+  const payload = {
+    titulo: '✔ WA · ' + item.nombre + ' · ' + item.etiqueta,
+    descripcion: '[wa-log:' + item.key + '|' + (item.coolH || 72) + ']\n' + String(item.msg || '').slice(0, 600),
+    asignado_a: nombrePerfil || null,
+    fecha_limite: hoyStr(),
+    prioridad: 'baja',
+    estado: 'hecha',
+    fecha_hecha: ahora,
+    hecha_por: nombrePerfil || 'Equipo',
+    cliente_id: item.clienteId != null ? Number(item.clienteId) : null,
+    tramite_id: item.tramiteId != null ? Number(item.tramiteId) : null,
+    creado_nombre: nombrePerfil || 'Equipo'
+  };
+  const r = await supabaseClient.from('tareas').insert([payload]).select();
+  if (r.error) throw r.error;
+}
+
+async function msgMarcarEnviado(idx, btn) {
+  const it = msgItemsCache[idx];
+  if (!it) return;
+  if (btn) { btn.disabled = true; btn.textContent = 'Guardando…'; }
+  try {
+    await msgRegistrarLogCompartido(it);
+    await cargarTareas();
+    refrescarTodo();
+    toast('✔ Registrado para todo el equipo (' + it.nombre + ').');
+  } catch (e) {
+    toast('Guardado localmente (error de sincronización: ' + e.message + ')', true);
+    actualizarBadgeMensajes();
+    renderMensajes();
+  }
+}
+
+async function msgDeshacerEnviado(key, tareaId) {
+  const loc = msgLeerLogLocal();
+  delete loc[key];
+  msgGuardarLogLocal(loc);
+  if (tareaId && tareas !== null) {
+    try {
+      await supabaseClient.from('tareas').update({ descripcion: '[wa-undo] ' + hoyStr() }).eq('id', Number(tareaId));
+      await cargarTareas();
+    } catch (e) {}
+  }
+  refrescarTodo();
+  toast('Regresado a la cola de hoy.');
+}
+
+function msgFilaHtml(it, idx) {
+  const sinTel = !waNumero(it.tel);
+  const badgeCls = it.cola === 'cobro' ? (it.urgente ? 'b-bad' : 'b-wait') : (it.cola === 'firma' ? 'b-blue' : (it.cola === 'docs' ? 'b-wait' : (it.cola === 'cita' ? 'b-ok' : 'b-gray')));
+  return '<div class="msg-row">' +
+    '<div class="msg-main">' +
+      '<div class="msg-head">' +
+        '<b onclick="msgAbrirItem(' + idx + ')">' + esc(it.nombre) + '</b>' +
+        '<span class="badge ' + badgeCls + '">' + esc(it.etiqueta) + '</span>' +
+        (it.tel ? '<span class="muted" style="font-size:12px;font-weight:600">📞 ' + esc(fmtTel(it.tel)) + '</span>' : '<span class="badge b-gray">Sin teléfono</span>') +
+      '</div>' +
+      '<div class="msg-sub">' + esc(it.detalle) + '</div>' +
+      '<div class="msg-preview">' + esc(it.msg) + '</div>' +
+    '</div>' +
+    '<div class="msg-acts">' +
+      '<button type="button" class="btn btn-sm msg-btn-wa" onclick="msgEnviarWa(' + idx + ')">' + (sinTel ? '📲 Abrir WhatsApp' : '📲 Mandar WhatsApp') + '</button>' +
+      '<button type="button" class="btn btn-sm msg-btn-done" onclick="msgMarcarEnviado(' + idx + ',this)">✔ Ya le escribí</button>' +
+      '<div class="msg-acts-sub">' +
+        '<button type="button" class="btn btn-sm" onclick="msgCopiar(' + idx + ')">📋 Copiar</button>' +
+        '<button type="button" class="btn btn-sm" onclick="msgAbrirItem(' + idx + ')">Abrir</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function renderMensajes() {
+  const body = $('msgBody');
+  if (!body) return;
+  const { pendientes, enviadosHoy, cfg } = msgConstruirCola();
+  const cCobro = pendientes.filter(x => x.cola === 'cobro');
+  const cFirma = pendientes.filter(x => x.cola === 'firma');
+  const cDocs  = pendientes.filter(x => x.cola === 'docs');
+  const cCita  = pendientes.filter(x => x.cola === 'cita');
+  const cSeg   = pendientes.filter(x => x.cola === 'seg');
+  const totalCobroUsd = r2(cCobro.reduce((s, x) => s + (x.monto || 0), 0));
+
+  $('msgKpis').innerHTML =
+    '<div class="mbox ' + (pendientes.length ? 'm-yellow' : 'm-green') + '"><span>📲 Pendientes hoy</span><b>' + pendientes.length + '</b><small>' + (pendientes.length ? 'Ordenados por prioridad' : '¡Cola vacía! Todo al día ✅') + '</small></div>' +
+    '<div class="mbox ' + (cCobro.length ? 'm-red' : 'm-green') + '"><span>🚨 Cobros / Saldos</span><b>' + cCobro.length + '</b><small>' + (cCobro.length ? money(totalCobroUsd) + ' por recordar' : 'Sin saldos en cola ✅') + '</small></div>' +
+    '<div class="mbox ' + ((cFirma.length + cDocs.length) ? 'm-yellow' : '') + '"><span>✍️ Firmas y 📄 Docs</span><b>' + (cFirma.length + cDocs.length) + '</b><small>' + cFirma.length + ' firmas · ' + cDocs.length + ' faltan docs</small></div>' +
+    '<div class="mbox m-green"><span>✅ Enviados hoy</span><b>' + enviadosHoy.length + '</b><small>Sincronizado para todo el equipo</small></div>';
+
+  const pills = [
+    ['todos', 'Todos', pendientes.length, false],
+    ['cobro', '🚨 Cobros', cCobro.length, true],
+    ['firma', '✍️ Firmas', cFirma.length, false],
+    ['docs',  '📄 Faltan docs', cDocs.length, false],
+    ['cita',  '📅 Citas', cCita.length, false],
+    ['seg',   '📲 Seguimientos', cSeg.length, false]
+  ];
+  $('msgPills').innerHTML = pills.map(([k, lbl, n, danger]) =>
+    '<button type="button" class="cob-pill' + (danger ? ' danger' : '') + (msgFiltro === k ? ' on' : '') + '" onclick="msgFiltro=\'' + k + '\';renderMensajes()">' + lbl + '<span class="cnt">' + n + '</span></button>'
+  ).join('');
+
+  const q = normTexto($('msgBuscar') ? $('msgBuscar').value : '');
+  const filtraQ = arr => !q ? arr : arr.filter(x => normTexto([x.nombre, x.tel, x.etiqueta, x.detalle, x.msg].join(' ')).includes(q));
+
+  msgItemsCache = [];
+  const pushIdx = it => { const i = msgItemsCache.length; msgItemsCache.push(it); return i; };
+
+  const secciones = [
+    ['cobro', '🚨 1. Cobros urgentes y saldos pendientes', 'crit', filtraQ(cCobro), 'Enfriamiento: ' + cfg.coolDias + ' días'],
+    ['firma', '✍️ 2. Declaraciones listas para firma (≥ ' + cfg.diasFirmas + ' día)', '', filtraQ(cFirma), 'Enfriamiento: ' + cfg.coolDias + ' días'],
+    ['docs',  '📄 3. Faltan documentos (≥ ' + cfg.diasDocs + ' días)', '', filtraQ(cDocs), 'Enfriamiento: ' + cfg.coolDias + ' días'],
+    ['cita',  '📅 4. Recordatorio de citas (hoy y mañana)', '', filtraQ(cCita), 'Enfriamiento: ' + cfg.coolCitasH + ' h'],
+    ['seg',   '📲 5. Seguimientos manuales (hoy y atrasados)', '', filtraQ(cSeg), 'Se marcan como hechos al enviar']
+  ];
+
+  let html = '';
+  let mostrados = 0;
+  secciones.forEach(([k, titulo, cls, lista, nota]) => {
+    if (msgFiltro !== 'todos' && msgFiltro !== k) return;
+    if (!lista.length) return;
+    mostrados += lista.length;
+    html += '<div class="cob-sec msg-sec ' + cls + '"><div class="msg-sec-hdr"><h3>' + esc(titulo) + ' (' + lista.length + ')</h3><span class="badge b-gray">' + esc(nota) + '</span></div>' +
+      lista.map(it => msgFilaHtml(it, pushIdx(it))).join('') + '</div>';
+  });
+
+  if (!mostrados) {
+    html = '<div class="card empty">✅ ¡Excelente! No hay mensajes pendientes en esta vista.<br><small class="muted">Cuando haya saldos, firmas, docs pendientes, citas o seguimientos aparecerán aquí automáticamente.</small></div>';
+  }
+
+  const verEnv = $('msgVerEnviados') && $('msgVerEnviados').checked;
+  if (verEnv && enviadosHoy.length) {
+    html += '<div class="cob-sec msg-sec ok" style="margin-top:16px"><div class="msg-sec-hdr"><h3>✅ Enviados hoy por el equipo (' + enviadosHoy.length + ')</h3><span class="badge b-ok">Anti-duplicados activo</span></div>' +
+      enviadosHoy.map(rec =>
+        '<div class="msg-row sent"><div class="msg-main"><div class="msg-head"><b>' + esc((rec.titulo || rec.key).replace(/^✔ WA ·\s*/, '')) + '</b><span class="badge b-ok">✔ Enviado por ' + esc(rec.por) + '</span></div>' +
+        '<div class="msg-sub">Hoy a las ' + esc(horaFmt(new Date(rec.ts))) + '</div></div>' +
+        '<div class="msg-acts" style="min-width:120px"><button type="button" class="btn btn-sm" onclick="msgDeshacerEnviado(\'' + esc(rec.key) + '\',' + (rec.tareaId ? Number(rec.tareaId) : 'null') + ')">↩ Deshacer</button></div></div>'
+      ).join('') + '</div>';
+  }
+
+  $('msgContador').textContent = mostrados + (mostrados === 1 ? ' mensaje pendiente' : ' mensajes pendientes');
+  body.innerHTML = html;
+}
+
+/* ----- WhatsApp rápido (6 plantillas desde Perfil del Cliente) ----- */
+function waqContextoCliente(cid) {
+  const c = clientePorId(cid) || {};
+  const res = c.id != null ? resumenCliente(c) : { pendiente: 0, precio: 0, pagado: 0, fins: [] };
+  const decls = (declaraciones || []).filter(d => String(d.cliente_id) === String(cid)).sort((a, b) => b.anio - a.anio);
+  const dDocs = decls.find(d => d.estado === 'esperando_docs');
+  const dUlt = decls[0] || null;
+  const hoy = hoyStr();
+  const proxCita = (citas || []).filter(ci => String(ci.cliente_id) === String(cid) && ['programada', 'confirmada'].includes(ci.estado) && String(ci.inicio || '').slice(0, 10) >= hoy).sort((a, b) => String(a.inicio).localeCompare(String(b.inicio)))[0] || null;
+  let cuando = '';
+  if (proxCita) {
+    const ini = new Date(proxCita.inicio);
+    cuando = diaLargo(ini) + ' a las ' + horaFmt(ini);
+  }
+  const tramPend = (res.fins || []).find(x => x.f.pendiente > 0);
+  return {
+    c,
+    nombre: c.nombre || '',
+    anio: dDocs ? dDocs.anio : (dUlt ? dUlt.anio : null),
+    queFalta: dDocs ? (dDocs.que_falta || '') : '',
+    concepto: tramPend ? (tramPend.t.tipo || 'su trámite') : (dUlt ? ('sus impuestos ' + dUlt.anio) : 'su trámite'),
+    pendiente: res.pendiente || 0,
+    total: res.precio || 0,
+    pagado: res.pagado || 0,
+    cuando,
+    motivo: proxCita ? (proxCita.titulo || '') : ''
+  };
+}
+
+function abrirWaRapido(cid, plantillaIni) {
+  const c = clientePorId(cid);
+  if (!c) return;
+  const ctx = waqContextoCliente(cid);
+  const defPlant = plantillaIni || (ctx.pendiente > 0 ? 'pago' : (ctx.queFalta ? 'docs' : (ctx.cuando ? 'cita' : 'docs')));
+  waqState = { clienteId: c.id, plantilla: defPlant };
+  $('waqTitulo').textContent = '📲 WhatsApp rápido · ' + (c.nombre || '');
+  $('waqSub').textContent = 'Elige cualquiera de las 6 plantillas unificadas y envía en 1 clic sin crear tareas extra.';
+  $('waqTel').value = fmtTel(c.telefono || '');
+  waqPintarChips();
+  $('waqMsg').value = waGenerarTexto(waqState.plantilla, ctx);
+  $('overlayWAQ').classList.remove('hidden');
+  $('waqMsg').focus();
+}
+function cerrarWaRapido() { $('overlayWAQ').classList.add('hidden'); }
+function waqPintarChips() {
+  $('waqChips').innerHTML = WA_PLANTILLAS.map(([k, lbl]) =>
+    '<button type="button" class="waq-chip' + (waqState.plantilla === k ? ' on' : '') + '" onclick="waqElegirPlantilla(\'' + k + '\')">' + lbl + '</button>'
+  ).join('');
+}
+function waqElegirPlantilla(k) {
+  waqState.plantilla = k;
+  waqPintarChips();
+  $('waqMsg').value = waGenerarTexto(k, waqContextoCliente(waqState.clienteId));
+}
+async function waqCopiar() {
+  const msg = $('waqMsg').value.trim();
+  if (!msg) return;
+  try { await navigator.clipboard.writeText(msg); toast('Mensaje copiado 📋'); }
+  catch (e) { toast('No pude copiar.', true); }
+}
+async function waqEnviar(registrar) {
+  const msg = $('waqMsg').value.trim();
+  if (!msg) { toast('Escribe un mensaje.', true); return; }
+  const c = clientePorId(waqState.clienteId) || {};
+  const num = waNumero($('waqTel').value || c.telefono);
+  window.open('https://wa.me/' + (num || '') + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  if (!num) toast('Sin teléfono: elige el contacto en WhatsApp.');
+  if (registrar) {
+    const lbl = (WA_PLANTILLAS.find(x => x[0] === waqState.plantilla) || ['', 'WhatsApp'])[1];
+    try {
+      await msgRegistrarLogCompartido({
+        key: 'waq:c:' + (c.id || 'x') + ':' + waqState.plantilla + ':' + hoyStr(),
+        cola: 'waq', coolH: 24, clienteId: c.id || null, tramiteId: null,
+        nombre: c.nombre || 'Cliente', etiqueta: lbl, msg
+      });
+      await cargarTareas();
+      refrescarTodo();
+      cerrarWaRapido();
+      toast('✔ Envío registrado para el equipo.');
+    } catch (e) {
+      toast('WhatsApp abierto (no pude registrar en nube: ' + e.message + ')', true);
+    }
+  }
 }
 
 /* ---------- ARRANQUE ---------- */
