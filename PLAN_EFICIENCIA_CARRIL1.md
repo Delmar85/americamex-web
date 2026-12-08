@@ -87,3 +87,27 @@ Entregar un HTML imprimible de **1 sola hoja carta** (`Guia_1_Pagina_Equipo_Amer
 - [ ] Validar sintaxis JS de `hub/index.html` con `vm.Script` (0 errores).
 - [ ] Generar `Guia_1_Pagina_Equipo_AmericaMex.html` (1 hoja carta lista para `Ctrl + P`).
 - [ ] Hacer `git commit` + `git push origin main` y verificar `HTTP 200` en `https://delmar85.github.io/americamex-web/hub/`.
+
+---
+
+## 6. Menú Oficial de Precios — Temporada 1 (Escalón Suave · Digital vs. Presencial vs. Refundo)
+
+*(Referencia oficial acordada para oficina, mostrador y futura actualización de Analítica AI — después de cerrar Proyecto #1).*
+
+| Servicio | **Digital Express** *(WhatsApp + Video 90s · Pago hoy)* | **Presencial** *(Escritorio · Pago hoy)* | **De tu Reembolso con Refundo** *(Total todo incluido: prep + banco)* |
+| :--- | :---: | :---: | :---: |
+| **W-2 sencillo** *(1–2 W-2)* | **$125** | **$145** | **$235 – $245** |
+| **W-2 Familia / Créditos** *(EIC, CTC, CalEITC, 1095-A, Casa)* | **$150** | **$175** | **$265 – $275** |
+| **1099 / Uber / Contratista** *(Schedule C)* | **$185** *(rango $175–$195)* | **$215** | **$295 – $315** |
+| **ITIN (`W-7`) + Declaración** | **$225** | **$235** | *(No aplica — envío por correo)* |
+| **Corporación / S-Corp / Partnership** | **$800 – $1,050** | Igual | *(Pago directo)* |
+
+**Extras opcionales:**
+- **🛡️ Escudo IRS (12 meses de lectura/guía de cartas IRS/FTB por WhatsApp):** **+$39 / año**
+- **🏠 Propiedad en renta (`Schedule E`):** **+$85**
+- **🗺️ Estado adicional:** **+$50**
+- **📅 Impuestos de año atrasado:** **+$25** por año atrasado
+- **⚡ Prioridad 24 hrs:** **+$35**
+
+> **Regla de transparencia (EFIN / IRS Pub. 1345):** En operaciones con **Refundo**, siempre mostrar y firmar el desglose exacto entre tarifa bancaria de Refundo (~$50–$60) y honorarios de oficina antes de transmitir.
+
