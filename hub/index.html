@@ -7740,7 +7740,7 @@ function impWhatsApp(id) {
     en_preparacion: 'Hola ' + nom + ', ya recibimos sus documentos de impuestos ' + a + '. ' + (d.recoger_fecha ? 'Su declaración estará lista para el ' + fechaDM(d.recoger_fecha) + '.' : 'Le avisamos en cuanto esté lista.'),
     listo_efile: 'Hola ' + nom + ', ya tenemos todo para sus impuestos ' + a + '. En breve los enviamos al IRS y le avisamos.',
     enviado: 'Hola ' + nom + ', su declaración de impuestos ' + a + ' ya fue enviada al IRS. En cuanto la acepten le avisamos.',
-    aceptado: 'Hola ' + nom + ', buenas noticias: el IRS aceptó su declaración de impuestos ' + a + '. 🎉',
+    aceptado: 'Hola ' + nom + ', buenas noticias: el IRS aceptó su declaración de impuestos ' + a + '. 🎉 Si le gustó nuestra atención, nos ayuda muchísimo con una reseña de 5★ aquí: ' + (typeof msgCfg === 'function' && msgCfg().googleMaps ? msgCfg().googleMaps : 'https://g.page/r/CcMC1fDLyF_eEBM/review'),
     archivado: 'Hola ' + nom + ', le escribe AmericaMex Tax sobre sus impuestos ' + a + '.',
     rechazado: 'Hola ' + nom + ', hubo un detalle con el envío de sus impuestos ' + a + (d.motivo_rechazo ? ' (' + d.motivo_rechazo + ')' : '') + '. Ya lo estamos corrigiendo, le aviso cualquier cosa que necesitemos de usted.'
   }[d.estado] || '';
@@ -10403,7 +10403,7 @@ function cobrosImprimirLista() {
    ========================================================================= */
 const MSG_CFG_KEY = 'amx_msg_cfg_v1';
 const MSG_LOG_KEY = 'amx_wa_log_v1';
-const MSG_CFG_DEF = { googleMaps: 'https://www.google.com/search?q=americamex#lrd=0x80d9494e3ddb2005:0xde5fc8cbf0d502c3,3,,,,', diasDocs: 2, diasFirmas: 1, coolDias: 3, coolCitasH: 24 };
+const MSG_CFG_DEF = { googleMaps: 'https://g.page/r/CcMC1fDLyF_eEBM/review', diasDocs: 2, diasFirmas: 1, coolDias: 3, coolCitasH: 24 };
 let msgFiltro = 'todos';
 let msgItemsCache = [];
 let waqState = { clienteId: null, plantilla: 'docs' };
@@ -10411,8 +10411,10 @@ let waqState = { clienteId: null, plantilla: 'docs' };
 function msgCfg() {
   try {
     const raw = JSON.parse(localStorage.getItem(MSG_CFG_KEY) || '{}');
+    const savedGm = raw.googleMaps !== undefined ? String(raw.googleMaps).trim() : '';
+    const gm = (!savedGm || /#lrd=0x80d9494e3ddb2005/i.test(savedGm)) ? MSG_CFG_DEF.googleMaps : savedGm;
     return {
-      googleMaps: (raw.googleMaps !== undefined ? String(raw.googleMaps) : MSG_CFG_DEF.googleMaps).trim(),
+      googleMaps: gm,
       diasDocs: Number.isFinite(Number(raw.diasDocs)) ? Math.max(0, Number(raw.diasDocs)) : MSG_CFG_DEF.diasDocs,
       diasFirmas: Number.isFinite(Number(raw.diasFirmas)) ? Math.max(0, Number(raw.diasFirmas)) : MSG_CFG_DEF.diasFirmas,
       coolDias: Number.isFinite(Number(raw.coolDias)) ? Math.max(1, Number(raw.coolDias)) : MSG_CFG_DEF.coolDias,
