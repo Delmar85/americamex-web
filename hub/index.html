@@ -1015,6 +1015,7 @@ body.sin-red .app{padding-top:38px}
           <span class="spacer"></span>
           <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;margin:0"><input type="checkbox" id="msgVerEnviados" onchange="renderMensajes()" style="width:auto;margin:0"> Ver enviados hoy</label>
           <button class="btn" onclick="abrirMsgConfig()">⚙️ Ajustes / Google 5★</button>
+          <button class="btn" onclick="abrirSeguimiento({ plantilla: 'estimado' })">🧮 Estimado ($40)</button>
           <button class="btn btn-wa-soft" onclick="abrirSeguimiento()">📲 + Seguimiento</button>
           <button class="btn" onclick="window.open('../Guia_1_Pagina_Equipo_AmericaMex.html','_blank','noopener')">🖨️ Guía 1 pág.</button>
         </div>
@@ -4589,8 +4590,8 @@ function exportarPobox() {
    primera línea es «📞 número».
    ===================================================================== */
 const SEG_PLANT = [
-  ['docs', '📄 Documentos'], ['pago', '💵 Pago pendiente'], ['cuestionario', '📝 Cuestionario'],
-  ['cita', '📅 Cita'], ['saludo', '👋 Seguimiento'], ['otro', '✏️ Otro']
+  ['docs', '📄 Documentos'], ['pago', '💵 Pago pendiente'], ['estimado', '🧮 Estimado ($40)'],
+  ['cuestionario', '📝 Cuestionario'], ['cita', '📅 Cita'], ['saludo', '👋 Seguimiento'], ['otro', '✏️ Otro']
 ];
 const SEG_CUANDO = [['0', 'Hoy'], ['1', 'Mañana'], ['2', 'En 2 días'], ['3', 'En 3 días'], ['7', 'En 1 semana']];
 let segPlant = 'docs', segCtx = {}, segMapa = new Map(), segEnviados = new Set();
@@ -4619,6 +4620,21 @@ function segMensaje() {
     if (n.square_link) L.push('💳 Con tarjeta: ' + n.square_link);
     if (n.zelle_dato) L.push('🏦 Zelle: ' + n.zelle_dato + (n.zelle_nombre ? ' (a nombre de ' + n.zelle_nombre + ')' : ''));
     L.push('', 'Si ya pagaste, ignora este mensaje. ¡Gracias!');
+    return L.join('\n');
+  }
+  if (segPlant === 'estimado') {
+    const n = negocioSnap();
+    const L = [
+      'Hola' + (nombre ? ' ' + nombre : '') + ' 👋, con gusto revisamos tus documentos y te damos el cálculo real y exacto de tu reembolso o saldo antes de enviar nada al IRS.',
+      '',
+      'Para preparar el cálculo en sistema pedimos un depósito de $40 (por Zelle o tarjeta):',
+      '✅ Si haces tus taxes con nosotros, esos $40 se descuentan completos de tu total (no pagas nada extra).',
+      '✅ Si decides no presentarlos, cubren el tiempo de preparación y revisión profesional.'
+    ];
+    if (n.square_link || n.zelle_dato) L.push('', 'Puedes apartar tu revisión por:');
+    if (n.zelle_dato) L.push('🏦 Zelle: ' + n.zelle_dato + (n.zelle_nombre ? ' (a nombre de ' + n.zelle_nombre + ')' : ''));
+    if (n.square_link) L.push('💳 Tarjeta: ' + n.square_link);
+    L.push('', 'En cuanto quede, mándame captura y tus documentos completos para darte tu resultado. ¡Gracias!');
     return L.join('\n');
   }
   if (segPlant === 'cuestionario') return hola + ' Para avanzar con tu trámite, llena este cuestionario desde tu celular (son 5 minutos): ' + solUrlBase();
