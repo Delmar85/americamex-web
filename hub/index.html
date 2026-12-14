@@ -10541,12 +10541,13 @@ function msgDirOficina() {
 
 /* ----- Plantillas unificadas (6) para Mensajes de Hoy y WhatsApp rápido ----- */
 const WA_PLANTILLAS = [
-  ['docs',  '📄 Faltan documentos'],
-  ['firma', '✍️ Listo para firmar'],
-  ['pago',  '💵 Recordatorio de saldo'],
-  ['cita',  '📅 Recordatorio de cita'],
-  ['listo', '✅ Listo + Reseña 5★'],
-  ['edd',   '🔁 EDD / Seguimiento']
+  ['docs',     '📄 Faltan documentos'],
+  ['firma',    '✍️ Listo para firmar'],
+  ['pago',     '💵 Recordatorio de saldo'],
+  ['estimado', '🧮 Estimado ($40)'],
+  ['cita',     '📅 Recordatorio de cita'],
+  ['listo',    '✅ Listo + Reseña 5★'],
+  ['edd',      '🔁 EDD / Seguimiento']
 ];
 
 function waGenerarTexto(tipo, ctx) {
@@ -10583,6 +10584,19 @@ function waGenerarTexto(tipo, ctx) {
     const lp = msgLineasPago();
     if (lp.length) L.push('', 'Puede liquidar fácilmente por:', ...lp);
     L.push('', 'También puede pasar a oficina (' + dir + '). ¡Gracias!');
+    return L.join('\n');
+  }
+  if (tipo === 'estimado') {
+    const L = [
+      saludo + ' con gusto revisamos sus documentos y le damos el cálculo real y exacto de su reembolso o saldo antes de enviar nada al IRS.',
+      '',
+      'Para preparar el cálculo en sistema pedimos un depósito de $40 (por Zelle o tarjeta):',
+      '✅ Si presenta sus impuestos con nosotros, esos $40 se descuentan completos de su total (no paga nada extra).',
+      '✅ Si decide no presentarlos, cubren el tiempo de preparación y revisión profesional.'
+    ];
+    const lp = msgLineasPago();
+    if (lp.length) L.push('', 'Puede apartar su revisión por:', ...lp);
+    L.push('', 'En cuanto quede, mándenos captura y sus documentos completos para darle su resultado. ¡Gracias!');
     return L.join('\n');
   }
   if (tipo === 'cita') {
