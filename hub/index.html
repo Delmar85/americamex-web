@@ -799,6 +799,19 @@ body.sin-red .app{padding-top:38px}
 .waq-chip:hover{border-color:var(--navy);color:var(--navy)}
 .waq-chip.on{background:var(--navy-d);border-color:var(--navy-d);color:#fff}
 @media(max-width:720px){.msg-acts{width:100%;min-width:0}}
+/* CAPTURA RÁPIDA 1-CLIC PARA TAXACT PRO */
+.tax-turbo{position:sticky;top:-1px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;margin:0 0 12px;border-radius:12px;border:1.5px solid #15803d;background:#ecfdf5;box-shadow:0 4px 12px rgba(15,23,42,.08)}
+.tax-turbo-info{display:flex;flex-direction:column;gap:2px;min-width:190px}
+.tax-turbo-info b{font-size:13px;color:#065f46}
+.tax-turbo-info small{font-size:11.5px;color:#047857;font-weight:600}
+.tax-turbo-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tax-turbo-next{background:#15803d;border:1px solid #15803d;color:#fff;font-weight:800;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13px}
+.tax-turbo-next:hover{background:#166534}
+.row.cap.copiable{cursor:pointer;transition:.12s}
+.row.cap.copiable:hover{background:#eff6ff;border-color:#93c5fd}
+.row.cap.done{background:#ecfdf5;border-color:#86efac}
+.row.cap.done small{color:#047857}
+.row.cap.done .btn[data-sol="copiar"]{background:#15803d;border-color:#15803d;color:#fff}
 </style>
 </head>
 <body>
@@ -8769,13 +8782,16 @@ function renderSolicitudes() {
 $('solTbody').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) abrirSol(tr.dataset.id); });
 
 /* ----- ficha ----- */
+let solCopiados = new Set();
+let solCamposOrden = [];
+
 function abrirSol(id) {
   if (!solDe(id)) return;
-  solId = id; solSens = null; clearTimeout(solTimer);
+  solId = id; solSens = null; solCopiados = new Set(); solCamposOrden = []; clearTimeout(solTimer);
   $('overlaySOL').classList.remove('hidden');
   renderSol();
 }
-function cerrarSol() { solId = null; solSens = null; clearTimeout(solTimer); $('overlaySOL').classList.add('hidden'); }
+function cerrarSol() { solId = null; solSens = null; solCopiados = new Set(); solCamposOrden = []; clearTimeout(solTimer); $('overlaySOL').classList.add('hidden'); }
 function solCopiable(label, val) {
   if (!val) return '';
   return '<div class="row"><div><small>' + esc(label) + '</small><b class="it-numtxt" style="font-size:17px">' + esc(val) + '</b></div><button class="btn btn-sm" data-sol="copiar" data-v="' + esc(val) + '">📋</button></div>';
@@ -8801,23 +8817,37 @@ const solTel10 = v => String(v || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/
 function solCampo(label, ver, copiar, sensible) {
   const v = ver == null ? '' : String(ver);
   const c = copiar === undefined ? v : (copiar == null ? '' : String(copiar));
-  return '<div class="row cap"><div><small>' + esc(label) + '</small>' + (v ? '<b>' + esc(v) + '</b>' : '<b class="vacio">— no lo llenó</b>') + '</div>' +
-    (v && c ? '<button class="btn btn-sm" data-sol="copiar" data-v="' + esc(c) + '"' + (sensible ? ' data-sens="1"' : '') + ' title="Copiar">📋</button>' : '') + '</div>';
+  const tiene = !!(v && c);
+  let key = '';
+  let isDone = false;
+  if (tiene) {
+    key = 'c' + solCamposOrden.length;
+    solCamposOrden.push({ key, label, val: c, show: v, sensible: !!sensible });
+    isDone = solCopiados.has(key);
+  }
+  return '<div class="row cap' + (tiene ? ' copiable' : '') + (isDone ? ' done' : '') + '"' + (tiene ? ' data-sol="copiar" data-k="' + key + '" data-v="' + esc(c) + '"' + (sensible ? ' data-sens="1"' : '') + ' title="Clic en cualquier parte para copiar a TaxAct"' : '') + '><div><small>' + esc(label) + '</small>' + (v ? '<b>' + esc(v) + '</b>' : '<b class="vacio">— no lo llenó</b>') + '</div>' +
+    (tiene ? '<button type="button" class="btn btn-sm" data-sol="copiar" data-k="' + key + '" data-v="' + esc(c) + '"' + (sensible ? ' data-sens="1"' : '') + ' title="Copiar">' + (isDone ? '✓ Listo' : '📋 Copiar') + '</button>' : '') + '</div>';
 }
 function solCandado(label, txt) {
   return '<div class="row cap"><div><small>' + esc(label) + '</small><b class="vacio">🔒 ' + esc(txt || 'Toca «Ver datos protegidos»') + '</b></div></div>';
 }
 function solHojaTaxAct(s, h) {
+  solCamposOrden = [];
   const x = solSens;
   const abierto = !!x;
+  let head = '';
+  head += '<div class="cap-bar">';
+  if (!abierto && h) head += '<button class="btn-primary" data-sol="ver">🔓 Ver datos protegidos <small>SSN, cónyuge, dependientes y banco</small></button>';
+  else if (abierto) head += '<button class="btn" data-sol="ocultar">🙈 Ocultar</button>';
+  else head += '<span class="muted" style="font-weight:700">🔒 Los datos protegidos ya se borraron' + (s.borrado_en ? ' (' + esc(fechaCorta(s.borrado_en)) + ')' : '') + '.</span>';
+  head += '<button class="btn" data-sol="copiartodo">📋 Copiar ficha completa</button>';
+  const m8867 = solMeta(s);
+  if (m8867.dd && m8867.dd.length) head += '<button class="btn" data-sol="copiar8867">✅ Copiar notas 8867</button>';
+  head += '</div>';
+  if (abierto) head += '<div class="muted" style="font-size:12px;font-weight:600;margin:-4px 0 8px">Se ocultan solos en 5 minutos. Cada vez que se abren queda registrado.' + (h ? ' (Todo ' + solTxtHoras(h) + '.)' : '') + '</div>';
+  if (!('segundo_nombre' in s) && !(x && x.extra)) head += '<div class="hint">Falta correr el <b>SQL del paso 19</b> en Supabase: por eso no salen el segundo nombre ni la dirección.</div>';
+
   let o = '';
-  o += '<div class="cap-bar">';
-  if (!abierto && h) o += '<button class="btn-primary" data-sol="ver">🔓 Ver datos protegidos <small>SSN, cónyuge, dependientes y banco</small></button>';
-  else if (abierto) o += '<button class="btn" data-sol="ocultar">🙈 Ocultar</button>';
-  else o += '<span class="muted" style="font-weight:700">🔒 Los datos protegidos ya se borraron' + (s.borrado_en ? ' (' + esc(fechaCorta(s.borrado_en)) + ')' : '') + '.</span>';
-  o += '<button class="btn" data-sol="copiartodo">📋 Copiar todo</button></div>';
-  if (abierto) o += '<div class="muted" style="font-size:12px;font-weight:600;margin:-4px 0 8px">Se ocultan solos en 5 minutos. Cada vez que se abren queda registrado.' + (h ? ' (Todo ' + solTxtHoras(h) + '.)' : '') + '</div>';
-  if (!('segundo_nombre' in s) && !(x && x.extra)) o += '<div class="hint">Falta correr el <b>SQL del paso 19</b> en Supabase: por eso no salen el segundo nombre ni la dirección.</div>';
 
   o += '<div class="sec"><h4>1 · Contribuyente (Taxpayer)</h4><div class="taxg">' +
     solCampo('First name · Primer nombre', solX(s, 'nombre')) + solCampo('Middle name · Segundo nombre', solX(s, 'segundo_nombre')) +
@@ -8870,7 +8900,26 @@ function solHojaTaxAct(s, h) {
   o += '</div>';
 
   if (s.comentarios) o += '<div class="sec"><h4>Comentarios del cliente</h4><div class="row"><div><b style="white-space:pre-wrap">' + esc(s.comentarios) + '</b></div></div></div>';
-  return o;
+
+  // Barra Sticky "Captura Rápida 1-Clic para TaxAct Pro"
+  const totalCap = solCamposOrden.length;
+  const hechosCap = solCamposOrden.filter(f => solCopiados.has(f.key)).length;
+  const sigCap = solCamposOrden.find(f => !solCopiados.has(f.key));
+  let turbo = '';
+  if (totalCap > 0) {
+    const lblCorto = sigCap ? sigCap.label.split('·')[0].trim() : '';
+    const valCorto = sigCap ? (sigCap.sensible ? '🔒 ' + lblCorto : (sigCap.show.length > 22 ? sigCap.show.slice(0, 22) + '…' : sigCap.show)) : '';
+    turbo = '<div class="tax-turbo">' +
+      '<div class="tax-turbo-info"><b>⚡ Captura 1-Clic para TaxAct Pro (' + hechosCap + '/' + totalCap + ')</b>' +
+      '<small>' + (sigCap ? 'Toca el botón verde o cualquier renglón → Ctrl+V en TaxAct' : '🎉 ¡Todos los campos visibles ya fueron copiados!') + '</small></div>' +
+      '<div class="tax-turbo-acts">' +
+      (sigCap
+        ? '<button type="button" class="tax-turbo-next" data-sol="copiarsig">⚡ Copiar siguiente: ' + esc(lblCorto) + ' (' + esc(valCorto) + ') →</button>'
+        : '') +
+      (hechosCap > 0 ? '<button type="button" class="btn btn-sm" data-sol="resetcap" title="Limpiar palomitas">🔄 Reiniciar</button>' : '') +
+      '</div></div>';
+  }
+  return head + turbo + o;
 }
 function solTextoTodo(s) {
   const x = solSens, L = [];
@@ -8930,7 +8979,9 @@ function renderSol() {
   html += '<div class="acts">' + (rol === 'dueno' ? '<button class="btn btn-danger left" data-sol="borrar">Eliminar</button>' : '') +
     (s.estado === 'nuevo' ? '<a class="btn" href="https://www.encyro.com/my" target="_blank" rel="noopener">Abrir Encyro</a><button class="btn" data-sol="descartar">Descartar</button><button class="btn-primary" data-sol="capturado">✔ Ya capturé (borrar sensibles)</button>' : '') +
     '<button class="btn" data-sol="cerrar">Cerrar</button></div>';
+  const prevScroll = $('solBody').scrollTop;
   $('solBody').innerHTML = html;
+  $('solBody').scrollTop = prevScroll;
 }
 
 async function solVer() {
@@ -8983,9 +9034,29 @@ $('solBody').addEventListener('click', async e => {
     if (solSens) await copiarSensible(txt, 'Copié todo (incluye SSN y banco; se borra del portapapeles en 30s).');
     else await copiarTexto(txt, 'Copié todo lo que no es protegido.');
   }
+  else if (a === 'copiar8867') {
+    const m = solMeta(s);
+    const nota8867 = 'IRS Form 8867 Due Diligence — ' + solNombre(s) + ' (' + fechaCorta(s.creado) + '):\n• ' + (m.dd || []).join('\n• ');
+    await copiarTexto(nota8867, 'Notas 8867 copiadas para pegar en TaxAct ✅');
+  }
+  else if (a === 'copiarsig') {
+    const sig = solCamposOrden.find(f => !solCopiados.has(f.key));
+    if (!sig) { toast('Ya copiaste todos los campos visibles ✅'); return; }
+    solCopiados.add(sig.key);
+    if (sig.sensible) await copiarSensible(sig.val, '🔒 ' + sig.label.split('·')[0].trim() + ' copiado (se borra en 30s). Pega con Ctrl+V en TaxAct.');
+    else await copiarTexto(sig.val, '✓ ' + sig.label.split('·')[0].trim() + ' copiado → Ctrl+V en TaxAct');
+    renderSol();
+  }
+  else if (a === 'resetcap') {
+    solCopiados = new Set();
+    renderSol();
+    toast('Marcas de captura reiniciadas.');
+  }
   else if (a === 'copiar') {
-    if (b.dataset.sens === '1') await copiarSensible(b.dataset.v, 'Dato protegido copiado. Se borra del portapapeles en 30 segundos.');
-    else await copiarTexto(b.dataset.v, 'Copiado.');
+    if (b.dataset.k) solCopiados.add(b.dataset.k);
+    if (b.dataset.sens === '1') await copiarSensible(b.dataset.v, '🔒 Dato protegido copiado (se borra en 30s). Pega con Ctrl+V en TaxAct.');
+    else await copiarTexto(b.dataset.v, '✓ Copiado → Ctrl+V en TaxAct');
+    if (b.dataset.k) renderSol();
   }
   else if (a === 'vercl') { cerrarSol(); irA('clientes'); abrirPerfil(b.dataset.cid); }
   else if (a === 'crearcli') {
@@ -9028,7 +9099,7 @@ $('solBody').addEventListener('click', async e => {
 /* ----- enlace y QR ----- */
 function solUrlBase() {
   let g = null; try { g = localStorage.getItem('formUrl'); } catch (e) { g = null; }
-  if (g) return g;
+  if (g && !/delmar85\.github\.io\/americamex-web/i.test(g)) return g;
   const u = location.href.split('#')[0].split('?')[0];
   return /index\.html$/i.test(u) ? u.replace(/index\.html$/i, 'formulario.html') : (u.endsWith('/') ? u + 'formulario.html' : u.replace(/[^/]*$/, 'formulario.html'));
 }
