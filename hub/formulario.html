@@ -78,29 +78,34 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
 .btn.ok{background:var(--ok);box-shadow:0 10px 22px -12px rgba(21,128,61,.9)}
 .btn.wa{background:var(--wa);box-shadow:0 10px 22px -12px rgba(30,142,78,.9)}
 .btn.ghost{background:#F8FAFC;color:var(--navy-d);border:1.5px solid var(--line);box-shadow:none;font-size:14.5px;padding:13px}
-.btn.mini{flex:0 0 auto;padding:8px 12px;font-size:12.5px;border-radius:10px;box-shadow:none}
 .btn:disabled{opacity:.6}
 .err{background:#FDECEA;color:#A31515;border-radius:13px;padding:12px 14px;font-weight:700;font-size:14.5px;margin-bottom:12px;display:none}
 .note{background:#EEF3FA;color:#3D5573;border-radius:13px;padding:12px 14px;font-size:13.5px;font-weight:600;margin-top:14px;line-height:1.5}
 .note.am{background:#FFF6DC;color:#6B5200}
-.note.ok{background:var(--ok-bg);color:#14532D;border:1.5px solid #86EFAC}
-.docs{list-style:none;margin:10px 0 0;padding:0}
-.docs li{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#F4F7FB;border-radius:12px;margin-bottom:7px;font-weight:600;font-size:14px;cursor:pointer;border:1.5px solid transparent;transition:all .15s}
-.docs li.req{background:#FFF7E0;border-color:#F5C869;color:#6B4A00}
-.docs li.ok{background:#E6F6EC;border-color:#8AD4A7;color:#145A32;text-decoration:line-through}
-.docs li input{width:20px;height:20px;flex:none;-webkit-appearance:auto;appearance:auto;padding:0;accent-color:var(--ok)}
+.docs-mini{list-style:none;margin:0 0 14px;padding:0}
+.docs-mini li{display:flex;align-items:center;gap:8px;padding:8px 11px;background:#F4F7FB;border-radius:11px;margin-bottom:6px;font-weight:600;font-size:13.5px;color:#273B53}
+.docs-mini li.req{background:#FFF7E0;border:1.5px solid #F5C869;color:#6B4A00}
+.dropzone{border:2px dashed #2563EB;background:#EFF6FF;border-radius:18px;padding:22px 16px;text-align:center;cursor:pointer;transition:all .15s}
+.dropzone:hover,.dropzone.drag{background:#DBEAFE;border-color:var(--navy-d)}
+.dropzone .ic{font-size:38px;line-height:1;margin-bottom:6px}
+.dropzone b{display:block;font-size:16px;color:var(--navy-d)}
+.dropzone small{display:block;margin-top:4px;font-size:12.5px;color:#3D5573;font-weight:600}
+.up-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.up-btns button{border:1.5px solid var(--navy);background:#fff;color:var(--navy-d);border-radius:13px;padding:12px 10px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.up-btns button.cam{background:var(--navy);color:#fff}
+.file-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.file-item{position:relative;border:1.5px solid #D3DCE6;border-radius:13px;overflow:hidden;background:#F8FAFC;display:flex;flex-direction:column}
+.file-thumb{height:92px;background:#E2E8F0;display:grid;place-items:center;overflow:hidden;font-size:28px;color:#475569}
+.file-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.file-meta{padding:7px 9px;font-size:11.5px}
+.file-meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.file-meta span{color:var(--muted);font-weight:600}
+.file-del{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;border:none;background:rgba(15,23,42,.75);color:#fff;font:800 13px sans-serif;cursor:pointer;display:grid;place-items:center}
+.up-prog{display:none;margin-top:14px;background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:13px;padding:12px 14px;font-size:13.5px;font-weight:700;color:var(--navy-d)}
+.up-prog-bar{height:8px;background:#DBEAFE;border-radius:8px;overflow:hidden;margin-top:8px}
+.up-prog-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1A3A5C,#15803D);transition:width .25s}
 .fin{text-align:center}
-.fin .big{font-size:52px;line-height:1;margin-bottom:6px}
-.quien-row{display:flex;align-items:center;gap:8px;background:#EAF1FA;border:1.5px dashed #9FB1C7;border-radius:13px;padding:10px 12px;margin:10px 0 12px}
-.quien-row b{flex:1;font-weight:800;color:var(--navy-d);font-size:16px;text-align:left;word-break:break-word}
-.pasos2{counter-reset:p;list-style:none;padding:0;margin:14px 0 0;text-align:left}
-.pasos2>li{counter-increment:p;position:relative;padding:0 0 18px 44px}
-.pasos2>li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font:800 15px Montserrat,system-ui,sans-serif;display:grid;place-items:center}
-.pasos2>li b{display:block;font-size:15.5px;margin-bottom:6px}
-.pasos2 .btn{width:100%}
-.enc-back-banner{display:none;margin:12px 0;padding:13px 14px;border-radius:14px;background:#ECFDF5;border:2px solid #16A34A;color:#14532D;font-weight:700;font-size:14px;text-align:center;animation:pulso 1.8s infinite}
-@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.35)}50%{box-shadow:0 0 0 8px rgba(22,163,74,0)}}
-.done-check{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#16A34A,#15803D);color:#fff;font-size:38px;display:grid;place-items:center;margin:4px auto 14px;box-shadow:0 12px 26px -10px rgba(21,128,61,.75);animation:pop .35s ease-out}
+.done-check{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#16A34A,#15803D);color:#fff;font-size:40px;display:grid;place-items:center;margin:4px auto 14px;box-shadow:0 12px 26px -10px rgba(21,128,61,.75);animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 .folio-box{background:#F4F7FB;border:1.5px solid #D3DCE6;border-radius:15px;padding:14px;margin:16px 0;text-align:left;font-size:13.5px}
 .folio-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #E2E8F0}
@@ -114,10 +119,8 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
 .link-skip:hover{color:var(--navy-d)}
 .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
 .pie{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;margin-top:16px}
-.aviso{background:#E3F3E7;color:#1B5E2C;border-radius:14px;padding:14px;font-weight:700;margin-bottom:12px;display:none}
-.aviso .btn{margin-top:10px;width:100%}
 .badge-serv{display:inline-flex;align-items:center;gap:6px;background:#EAF1FA;color:var(--navy-d);border-radius:999px;padding:4px 12px;font:700 12px Inter,system-ui,sans-serif;margin-bottom:10px}
-@media (prefers-reduced-motion:reduce){.paso.on,.done-check,.enc-back-banner{animation:none}.bar i{transition:none}}
+@media (prefers-reduced-motion:reduce){.paso.on,.done-check{animation:none}.bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -134,8 +137,6 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
 </header>
 
 <div class="wrap">
-  <div class="aviso" id="yaEnviado"><span data-t="ya"></span><button type="button" class="btn navy" id="yaDocs" data-t="subir"></button><button type="button" class="btn sec" id="yaOtro" data-t="otroForm"></button></div>
-
   <div class="card" id="form">
     <div class="err" id="err" role="alert"></div>
 
@@ -152,7 +153,7 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
       </div>
     </div>
 
-    <!-- 1 · nombre y contacto (limpio y corto) -->
+    <!-- 1 · nombre y contacto -->
     <div class="paso" data-p="tu">
       <div class="badge-serv" id="badgeServ"></div>
       <h2 data-t="q1"></h2><p class="s" data-t="q1s"></p>
@@ -176,7 +177,7 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
       </div>
     </div>
 
-    <!-- 2 · datos fiscales rápidos (solo impuestos/ITIN) -->
+    <!-- 2 · fecha de nacimiento, ocupación y SSN cifrado (impuestos/ITIN) -->
     <div class="paso" data-p="taxinfo">
       <h2 data-t="q1b"></h2><p class="s" data-t="q1bs"></p>
       <label data-t="nac"></label><input id="nacimiento" type="date" autocomplete="bday">
@@ -185,7 +186,7 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
       <label class="chk"><input type="checkbox" id="itinYo"><span data-t="itinYo"></span></label>
     </div>
 
-    <!-- 3 · ¿qué formas / situaciones tuviste este año? (estilo TurboTax) -->
+    <!-- 3 · ¿qué formas / situaciones tuviste este año? -->
     <div class="paso" data-p="formas">
       <h2 data-t="qf"></h2><p class="s" data-t="qfs"></p>
       <div class="chips" id="taxChips">
@@ -217,7 +218,7 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
       </div>
     </div>
 
-    <!-- 5 · estado civil y cónyuge (limpio, solo muestra esposo/a si es casado) -->
+    <!-- 5 · estado civil y cónyuge -->
     <div class="paso" data-p="civil">
       <h2 data-t="q3a"></h2><p class="s" data-t="q3as"></p>
       <div class="seg" id="civil">
@@ -241,7 +242,7 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
       </div>
     </div>
 
-    <!-- 6 · hijos / dependientes (pregunta grande Sí/No estilo TurboTax) -->
+    <!-- 6 · hijos / dependientes -->
     <div class="paso" data-p="fam">
       <h2 data-t="q3b"></h2><p class="s" data-t="q3bs"></p>
       <div class="yn" id="ynDeps">
@@ -262,7 +263,7 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
       <label style="margin-top:18px"><span data-t="coment"></span> <span class="op" data-t="opc"></span></label><textarea id="coment" rows="2"></textarea>
     </div>
 
-    <!-- 7 · depósito directo (solo en enlace de oficina c=1) -->
+    <!-- 7 · depósito directo -->
     <div class="paso" data-p="banco">
       <h2 data-t="s5"></h2><p class="s" data-t="s5s"></p>
       <div class="yn" id="ynBanco">
@@ -279,7 +280,35 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
       </div>
     </div>
 
-    <!-- modo seguro: solo lo delicado, cuando la oficina lo pide -->
+    <!-- 8 · SUBIDA DIRECTA CIFRADA DE DOCUMENTOS (SIN SALIR DE AMERICAMEX!) -->
+    <div class="paso" data-p="docs">
+      <h2 data-t="qdocs"></h2><p class="s" data-t="qdocss"></p>
+      <ul class="docs-mini" id="docsSugeridos"></ul>
+
+      <input type="file" id="inpFiles" accept="image/*,application/pdf" multiple style="display:none">
+      <input type="file" id="inpCam" accept="image/*" capture="environment" style="display:none">
+
+      <div class="dropzone" id="dropzone">
+        <div class="ic">📷</div>
+        <b data-t="dzTitle"></b>
+        <small data-t="dzSub"></small>
+      </div>
+      <div class="up-btns">
+        <button type="button" class="cam" id="btnCam" data-t="btnCam"></button>
+        <button type="button" id="btnPick" data-t="btnPick"></button>
+      </div>
+
+      <div class="file-grid" id="fileGrid"></div>
+
+      <div class="up-prog" id="upProg">
+        <span id="upProgTxt">Subiendo…</span>
+        <div class="up-prog-bar"><i id="upProgBar"></i></div>
+      </div>
+
+      <p class="s" style="margin:12px 0 0;font-size:12.5px;text-align:center" data-t="docsOpcional"></p>
+    </div>
+
+    <!-- modo seguro: solo lo delicado -->
     <div class="paso" data-p="seguro">
       <h2 data-t="qs"></h2><p class="s" data-t="qss"></p>
       <label data-t="nombreC"></label><input id="segNombre" autocomplete="name">
@@ -295,46 +324,21 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
 
     <input class="hp" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="nav" id="nav"><button type="button" class="btn atras" id="atras" aria-label="Atrás">←</button><button type="button" class="btn" id="sig"></button></div>
-    <div class="note am" id="notaSsn" data-t="noSsn"></div>
+    <div class="note am" id="notaSsn" data-t="priv"></div>
   </div>
 
-  <!-- PASO DE DOCUMENTOS (ENCYRO + REGRESO GUIADO A CONFIRMACIÓN) -->
-  <div class="card fin" id="gracias" style="display:none">
-    <div class="big">📎</div>
-    <h2 data-t="gracias"></h2><p class="s" data-t="gracias2" id="gr2"></p>
-
-    <div class="enc-back-banner" id="encBackBanner">
-      <span data-t="encVolvio"></span>
-    </div>
-
-    <ol class="pasos2" id="pasos2">
-      <li>
-        <b data-t="p2a"></b>
-        <p class="s" style="margin:0 0 6px;font-size:12.5px" data-t="p2a_sub"></p>
-        <ul class="docs" id="docsLista"></ul>
-      </li>
-      <li>
-        <b data-t="p2b"></b>
-        <div class="quien-row"><b id="quien"></b><button type="button" class="btn navy mini" id="btnCopyName" data-t="copiarNom"></button></div>
-        <button type="button" class="btn navy" id="btnDocs" data-t="subir"></button>
-        <p class="s" style="margin:8px 0 0;font-size:12.5px" data-t="encTip"></p>
-      </li>
-      <li>
-        <b data-t="p2c"></b>
-        <button type="button" class="btn ok" id="btnTerminar" data-t="btnListoDocs"></button>
-      </li>
-    </ol>
-
-    <button type="button" class="link-skip" id="btnSinDocs" data-t="sinDocs"></button>
-  </div>
-
-  <!-- PANTALLA FINAL OFICIAL AMERICAMEX (CONFIRMACIÓN COMPLETA) -->
+  <!-- PANTALLA FINAL OFICIAL AMERICAMEX (AUTOMÁTICA AL TERMINAR) -->
   <div class="card fin" id="completado" style="display:none">
     <div class="done-check" aria-hidden="true">✓</div>
     <h2 id="doneTitle"></h2>
     <p class="s" id="doneSub" style="margin-bottom:10px"></p>
 
     <div class="folio-box" id="doneSummary"></div>
+
+    <div class="note am" id="doneEncyroFallback" style="display:none;text-align:left;margin-bottom:14px">
+      <span id="doneFallbackTxt"></span>
+      <a class="btn navy" style="margin-top:10px" href="https://www.encyro.com/americamexmultiservices" target="_blank" rel="noopener" data-t="fallbackEncBtn"></a>
+    </div>
 
     <div class="next-steps">
       <b class="t" data-t="queSigueT"></b>
@@ -356,8 +360,9 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
 </div>
 
 <script>
-const FN_URL = 'https://kwebidsoeyfgwtyhoeni.supabase.co/functions/v1/intake';
-const ENCYRO_URL = 'https://www.encyro.com/americamexmultiservices';
+const SB_URL = 'https://kwebidsoeyfgwtyhoeni.supabase.co';
+const FN_URL = SB_URL + '/functions/v1/intake';
+const STORAGE_BUCKET = 'intake-docs';
 const WA_OFICINA = '16194964759';
 const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt3ZWJpZHNvZXlmZ3d0eWhvZW5pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEyMTM3NTgsImV4cCI6MjEwNjc4OTc1OH0.vD1Mt8VosqFStyrxTCaprQ3Ekzvpi-ZwlFa5aTGLSUw';
 
@@ -381,7 +386,7 @@ const T = {
   o_mig:'Petición Familiar / SENTRI',o_mig_s:'Pedir esposo(a), hijos, padres o SENTRI',
   o_otro:'Trámite General / Otro',o_otro_s:'Apostilla, traducción, notary, P.O. Box, DMV…',
   q1:'¿Cómo te llamas?',q1s:'Tal como aparece en tu identificación.',nombre:'Primer nombre *',nombre2:'Segundo nombre',apellidos:'Apellidos *',extraNom:'+ Agregar segundo nombre o Sr./Jr.',tel:'Teléfono o WhatsApp *',correo:'Correo electrónico',
-  q1b:'Un par de datos más',q1bs:'Solo para armar tu perfil fiscal correctamente.',nac:'Fecha de nacimiento',ocup:'¿En qué trabajas?',ph_ocup:'Ej. Construcción, chofer, ventas, ama de casa…',
+  q1b:'Tus datos fiscales',q1bs:'Viajan 100% cifrados directo a la oficina de AmericaMex.',nac:'Fecha de nacimiento',ocup:'¿En qué trabajas?',ph_ocup:'Ej. Construcción, chofer, ventas, ama de casa…',
   coment2:'Cuéntanos brevemente tu trámite',
   ph_ren:'Ej. Mi mica vence en junio / se me perdió y quiero renovarla…',
   ph_ciu:'Ej. Tengo 6 años de residente, sin arrestos, quiero aplicar a la ciudadanía…',
@@ -410,29 +415,25 @@ const T = {
   dd_2:'Tengo comprobante de escuela, doctor o seguro con mi dirección',
   dd_3:'Nadie más va a reclamar a estos dependientes este año',
   s5:'¿Cómo quieres recibir tu reembolso?',s5s:'El depósito directo llega mucho más rápido que un cheque.',bn_si:'Depósito directo',bn_si_s:'Poner cuenta de banco',bn_no:'Cheque / Ver después',bn_no_s:'Dejarlo vacío por ahora',
-  sig:'Siguiente →',enviar:'Guardar y continuar →',enviando:'Guardando…',
-  noSsn:'🔒 Aquí no te pedimos tu seguro social ni banco. Si hacen falta, te los pedimos después por un canal seguro.',
-  gracias:'¡Datos guardados! Solo faltan tus fotos.',gracias2:'Sube tus documentos cifrados en Encyro y regresa aquí para confirmar:',
-  p2a:'Tu lista exacta de documentos',p2a_sub:'Marca los que vas a subir (opcional):',
-  p2b:'Sube tus fotos en Encyro con este nombre',copiarNom:'📋 Copiar',copiado:'¡Copiado!',
-  subir:'🔒 1. Abrir Encyro para subir documentos',
-  encTip:'Se abrirá Encyro en una pestaña nueva (tu nombre ya queda copiado). Cuando veas el letrero verde «Sent successfully» en Encyro, CIERRA esa pestaña para regresar aquí y toca el botón verde de abajo.',
-  encVolvio:'👋 ¡Bienvenido de vuelta! Si ya te salió el aviso verde en Encyro, toca el botón verde de abajo para finalizar.',
-  p2c:'Confirma que ya terminaste',
-  btnListoDocs:'✅ 2. ¡Listo! Ya subí mis documentos →',
-  sinDocs:'No tengo mis documentos ahorita / Los llevaré a la oficina →',
+  qdocs:'Sube tus documentos aquí mismo',qdocss:'Toma foto o sube tus hojas directo aquí (cifrado y sin salir de AmericaMex).',
+  dzTitle:'Toca aquí o arrastra tus fotos / PDFs',dzSub:'W-2, 1099, ID, actas o PDF · Hasta 15 archivos',
+  btnCam:'📷 Tomar foto',btnPick:'📁 Elegir archivos',
+  docsOpcional:'¿No tienes tus papeles ahorita? Igual puedes enviar tu solicitud y mandarlos después.',
+  sig:'Siguiente →',enviar:'Enviar solicitud →',enviarConDocs:'Enviar solicitud + {n} foto(s) →',enviando:'Enviando datos…',subiendoDoc:'Subiendo documento cifrado {a} de {b}…',
+  noSsn:'🔒 Aquí no te pedimos tu seguro social ni banco.',
   doneTitle:'¡Gracias, {n}! Ya quedó todo listo.',
-  doneSubDocs:'Recibimos tu solicitud y confirmaste el envío de tus documentos en Encyro.',
+  doneSubDocs:'Recibimos tu solicitud y tus {n} documento(s) de forma segura y cifrada en AmericaMex.',
   doneSubLater:'Recibimos tu solicitud correctamente. Puedes mandar o traer tus documentos cuando los tengas listos.',
-  fFolio:'Confirmación',fNombre:'Nombre',fTramite:'Trámite',fDocs:'Documentos',fDocsOk:'Enviados por Encyro ✅',fDocsPend:'Pendientes / en oficina',
+  fFolio:'Confirmación',fNombre:'Nombre',fTramite:'Trámite',fDocs:'Documentos',fDocsOk:'{n} archivo(s) recibidos ✅',fDocsPend:'Pendientes / en oficina',
+  fallbackEncTxt:'⚠️ Tus datos ya llegaron bien, pero tus fotos no se pudieron subir todavía. Súbelas aquí por Encyro como respaldo:',
+  fallbackEncBtn:'🔒 Subir fotos por Encyro (respaldo)',
   queSigueT:'¿Qué pasa ahora?',
   qs1:'Nuestro equipo en AmericaMex revisará tus datos y documentos.',
-  qs2:'Te escribiremos por WhatsApp en horario de oficina (Lun–Jue 10am–5pm) con tu total y siguientes pasos.',
-  qs3:'No necesitas hacer nada más en Encyro — ya puedes cerrar esta página con tranquilidad.',
-  avisar:'📲 Mandar confirmación por WhatsApp (opcional)',
+  qs2:'Te escribiremos por WhatsApp en horario de oficina (Lun–Jue 10am–5pm) con tu confirmación y siguientes pasos.',
+  qs3:'No necesitas hacer nada más — ya puedes cerrar esta página con toda tranquilidad.',
+  avisar:'📲 Avisar por WhatsApp que ya terminé (opcional)',
   volverWeb:'Ir a americamextax.com',
   nuevoCliente:'➕ Llenar solicitud para otro cliente',
-  ya:'Ya nos mandaste tus datos hace poco. ¿Te faltó subir documentos o quieres iniciar otro?',otroForm:'Llenar otro formulario',
   d_w2:'W-2 (todos tus empleos del año)',d_1099:'Formas 1099 y resumen de gastos / millas del negocio',
   d_1095:'⚠️ Forma 1095-A de Covered California (indispensable)',
   d_id:'Identificación con foto (ID de California o pasaporte)',
@@ -449,11 +450,11 @@ const T = {
   d_ciu:'Mica (Green Card) + Pasaporte + Historial 5 años + Últimos 5 taxes',
   d_mig:'ID / Mica / Certificado de ciudadanía + Actas de nacimiento o matrimonio',
   d_otro:'El documento que quieres apostillar, traducir o tramitar',
-  waMsg:'Hola, soy {n}. Ya completé mi solicitud de {s} (Confirmación {c}).',
-  waSubi:' Ya subí mis documentos a Encyro.',waSubiDet:' Ya subí a Encyro: {ok}.',waFalta:' Me falta enviar: {falta}.',
+  waMsg:'Hola, soy {n}. Ya completé mi solicitud de {s} en AmericaMex (Confirmación {c}).',
+  waDocs:' Adjunté {n} documento(s) cifrado(s).',
   falta:'Escribe tu primer nombre.',faltaAp:'Escribe tus apellidos.',faltaTel:'Escribe un teléfono de 10 dígitos.',faltaServ:'Toca una opción para continuar.',errSsn:'El seguro social o ITIN debe tener 9 dígitos.',errRuta:'El número de ruta debe tener 9 dígitos.',errNet:'No se pudo enviar. Revisa tu internet e intenta de nuevo.',errNada:'Escribe al menos un número.',
   qs:'Datos protegidos',qss:'Los pidió tu preparador para terminar tu declaración.',nombreC:'Tu nombre completo *',ssnTu:'Tu seguro social o ITIN',addSeg:'+ Agregar esposo(a) o dependiente',segN:'Nombre completo',segS:'Seguro social o ITIN',tipo:'Tipo de cuenta',banco:'Banco',ruta:'Ruta (9 dígitos)',cuenta:'Número de cuenta',
-  priv:'🔒 Viaja cifrado y se borra solo en cuanto lo capturamos (máx. 48 hrs).',pie:'AmericaMex Tax & Multi-Services · 516 E San Ysidro Blvd · Tu información viaja cifrada.',segOk:'¡Gracias! Recibimos tus datos de forma segura.',segOk2:'Ya quedó listo — puedes cerrar esta página.'},
+  priv:'🔒 Tu información y fotos viajan cifradas (TLS/AES-256) y se borran de la nube en cuanto tu preparador las captura.',pie:'AmericaMex Tax & Multi-Services · 516 E San Ysidro Blvd · Envío cifrado.',segOk:'¡Gracias! Recibimos tus datos de forma segura.',segOk2:'Ya quedó listo — puedes cerrar esta página.'},
  en:{hSub:'Guided intake · 2 minutes',opc:'(optional)',pasoDe:'Step {a} of {b}',
   q0:'How can we help you today?',q0s:'Tap your service and we will only ask the right questions.',
   o_imp:'Taxes (1040)',o_imp_s:'Current year or prior year returns',
@@ -463,7 +464,7 @@ const T = {
   o_mig:'Family Petition / SENTRI',o_mig_s:'Spouse, children, parents or SENTRI',
   o_otro:'General / Other Service',o_otro_s:'Apostille, translation, notary, P.O. Box, DMV…',
   q1:'What is your name?',q1s:'As shown on your ID.',nombre:'First name *',nombre2:'Middle name',apellidos:'Last name(s) *',extraNom:'+ Add middle name or Sr./Jr.',tel:'Phone or WhatsApp *',correo:'Email',
-  q1b:'A couple more details',q1bs:'Just to set up your tax profile accurately.',nac:'Date of birth',ocup:'What is your job?',ph_ocup:'Ex. Construction, driver, sales, homemaker…',
+  q1b:'Your tax details',q1bs:'Sent 100% encrypted directly to the AmericaMex office.',nac:'Date of birth',ocup:'What is your job?',ph_ocup:'Ex. Construction, driver, sales, homemaker…',
   coment2:'Tell us briefly what you need',
   ph_ren:'Ex. My green card expires in June / lost my card and need renewal…',
   ph_ciu:'Ex. Permanent resident for 6 years, ready to apply for citizenship…',
@@ -492,29 +493,25 @@ const T = {
   dd_2:'I have school, doctor, or insurance records showing my address',
   dd_3:'No one else will claim these dependents this year',
   s5:'How would you like your refund?',s5s:'Direct deposit arrives much faster than a paper check.',bn_si:'Direct deposit',bn_si_s:'Enter bank details',bn_no:'Check / Decide later',bn_no_s:'Skip bank details for now',
-  sig:'Next →',enviar:'Save & continue →',enviando:'Saving…',
-  noSsn:'🔒 We do not ask for your SSN or bank details here. If needed, we will ask later via a secure link.',
-  gracias:'Information saved! Now upload your photos.',gracias2:'Upload your encrypted documents in Encyro, then return here to confirm:',
-  p2a:'Your exact document checklist',p2a_sub:'Check off items you plan to upload (optional):',
-  p2b:'Upload to Encyro under this name',copiarNom:'📋 Copy',copiado:'Copied!',
-  subir:'🔒 1. Open Encyro to upload documents',
-  encTip:'Encyro opens in a new tab (your name is copied automatically). Once you see the green "Sent successfully" box in Encyro, CLOSE that tab to return here and tap the green button below.',
-  encVolvio:'👋 Welcome back! If Encyro showed the green uploaded message, tap the green button below to finish.',
-  p2c:'Confirm you are all done',
-  btnListoDocs:'✅ 2. Done! I uploaded my documents →',
-  sinDocs:'I don\'t have my documents right now / I will bring them later →',
+  qdocs:'Upload your documents right here',qdocss:'Take photos or upload files securely without leaving AmericaMex.',
+  dzTitle:'Tap here or drop your photos / PDFs',dzSub:'W-2, 1099, ID, certificates or PDF · Up to 15 files',
+  btnCam:'📷 Take photo',btnPick:'📁 Choose files',
+  docsOpcional:'Don\'t have your papers right now? You can submit anyway and send them later.',
+  sig:'Next →',enviar:'Submit request →',enviarConDocs:'Submit + {n} file(s) →',enviando:'Sending details…',subiendoDoc:'Uploading encrypted file {a} of {b}…',
+  noSsn:'🔒 We do not ask for your SSN or bank details here.',
   doneTitle:'Thank you, {n}! You are all set.',
-  doneSubDocs:'We received your information and confirmed your encrypted document upload.',
-  doneSubLater:'We received your information. You can send or bring your documents whenever ready.',
-  fFolio:'Confirmation',fNombre:'Name',fTramite:'Service',fDocs:'Documents',fDocsOk:'Uploaded via Encyro ✅',fDocsPend:'Pending / in office',
+  doneSubDocs:'We received your request and {n} encrypted document(s) at AmericaMex.',
+  doneSubLater:'We received your request. You can send or bring your documents whenever ready.',
+  fFolio:'Confirmation',fNombre:'Name',fTramite:'Service',fDocs:'Documents',fDocsOk:'{n} file(s) received ✅',fDocsPend:'Pending / in office',
+  fallbackEncTxt:'⚠️ Your details were saved, but files could not upload directly. Please upload them securely via Encyro:',
+  fallbackEncBtn:'🔒 Upload files via Encyro (backup)',
   queSigueT:'What happens next?',
   qs1:'Our AmericaMex team will review your information and documents.',
   qs2:'We will message you on WhatsApp during office hours (Mon–Thu 10am–5pm) with your quote and next steps.',
-  qs3:'No further action needed in Encyro — you may safely close this page.',
-  avisar:'📲 Send quick confirmation on WhatsApp (optional)',
+  qs3:'All done — you may safely close this page.',
+  avisar:'📲 Send quick WhatsApp confirmation (optional)',
   volverWeb:'Go to americamextax.com',
   nuevoCliente:'➕ Start form for another client',
-  ya:'You recently submitted your information. Need to upload documents or start a new one?',otroForm:'Fill out another form',
   d_w2:'W-2 forms (all employers for the year)',d_1099:'1099 forms and business expense / mileage summary',
   d_1095:'⚠️ Covered California Form 1095-A (required to e-file)',
   d_id:'Photo ID (California ID or passport)',
@@ -531,11 +528,11 @@ const T = {
   d_ciu:'Green Card + Passport + 5-year history + last 5 years of taxes',
   d_mig:'ID / Green Card / Citizenship certificate + birth or marriage certificates',
   d_otro:'The document you need processed, translated, or apostilled',
-  waMsg:'Hi, I am {n}. I just completed my {s} intake (Confirmation {c}).',
-  waSubi:' I already uploaded my documents to Encyro.',waSubiDet:' Uploaded to Encyro: {ok}.',waFalta:' Still pending: {falta}.',
+  waMsg:'Hi, I am {n}. I just completed my {s} request at AmericaMex (Confirmation {c}).',
+  waDocs:' I attached {n} encrypted document(s).',
   falta:'Enter your first name.',faltaAp:'Enter your last name.',faltaTel:'Enter a 10-digit phone number.',faltaServ:'Tap an option to continue.',errSsn:'The SSN or ITIN must have 9 digits.',errRuta:'The routing number must have 9 digits.',errNet:'Could not send. Check your internet and try again.',errNada:'Enter at least one number.',
   qs:'Protected information',qss:'Your preparer asked for it to finish your return.',nombreC:'Your full name *',ssnTu:'Your SSN or ITIN',addSeg:'+ Add spouse or dependent',segN:'Full name',segS:'SSN or ITIN',tipo:'Account type',banco:'Bank',ruta:'Routing (9 digits)',cuenta:'Account number',
-  priv:'🔒 Sent encrypted and deleted automatically once entered (max 48 hrs).',pie:'AmericaMex Tax & Multi-Services · 516 E San Ysidro Blvd · Encrypted submission.',segOk:'Thank you! We received your protected information.',segOk2:'All done — you can safely close this page.'}
+  priv:'🔒 Your information and photos are sent encrypted (TLS/AES-256) and purged from the cloud once captured by your preparer.',pie:'AmericaMex Tax & Multi-Services · 516 E San Ysidro Blvd · Encrypted submission.',segOk:'Thank you! We received your protected information.',segOk2:'All done — you can safely close this page.'}
 };
 
 const Q = new URLSearchParams(location.search);
@@ -543,24 +540,99 @@ let L = (Q.get('l') || (navigator.language || 'es')).slice(0, 2) === 'en' ? 'en'
 const SEGURO = Q.get('seguro') === '1';
 const COMPLETO = Q.get('publico') !== '1';
 const $ = id => document.getElementById(id);
-const BORR = 'amx_form_borrador4', ENV = 'amx_form_enviado4';
+const BORR = 'amx_form_borrador5';
 let serv = '', civil = '', tieneDeps = '', quiereBanco = '', paso = 0, nombreEnviado = '';
 let taxFormas = new Set();
-let abrioEncyro = false;
+let selectedFiles = []; // { file, thumbUrl }
 let confirmCode = '';
 let finDatos = null;
-let docsChecked = new Set();
 
 const esTax = () => serv === 'impuestos' || serv === 'itin';
 const pasos = () => SEGURO
   ? ['seguro']
-  : (esTax() ? ['serv', 'tu', 'taxinfo', 'formas', 'dir', 'civil', 'fam'].concat(COMPLETO ? ['banco'] : []) : ['serv', 'tu']);
+  : (esTax() ? ['serv', 'tu', 'taxinfo', 'formas', 'dir', 'civil', 'fam'].concat(COMPLETO ? ['banco'] : []).concat(['docs']) : ['serv', 'tu', 'docs']);
 const tx = k => T[L][k];
 
 function actualizarDD() {
   const show = esTax() && (civil === 'jefe' || document.querySelectorAll('.dep').length > 0);
   $('ddBox').style.display = show ? 'block' : 'none';
 }
+
+function buildDocKeys() {
+  const l = [];
+  const fs = taxFormas;
+  if (esTax()) {
+    if (fs.has('1095a')) l.push({ k: 'd_1095', req: true });
+    if (fs.has('w2') || fs.size === 0) l.push({ k: 'd_w2' });
+    if (fs.has('1099')) l.push({ k: 'd_1099' });
+    l.push({ k: 'd_id' });
+    if ($('itinYo').checked || $('espItin').checked || !!document.querySelector('.di:checked') || serv === 'itin') l.push({ k: 'd_pas' });
+    if (document.querySelectorAll('.dep').length) { l.push({ k: 'd_acta' }, { k: 'd_esc' }); }
+    if (fs.has('guarderia')) l.push({ k: 'd_guard' });
+    if (fs.has('escuela')) l.push({ k: 'd_uni' });
+    if (fs.has('casa')) l.push({ k: 'd_casa' });
+    if (fs.has('desempleo')) l.push({ k: 'd_des' });
+    if (fs.has('mexico')) l.push({ k: 'd_mx' });
+    if (fs.has('cripto')) l.push({ k: 'd_crip' });
+    l.push({ k: 'd_ant' });
+  } else if (serv === 'renovacion') l.push({ k: 'd_ren', req: true });
+  else if (serv === 'ciudadania') l.push({ k: 'd_ciu', req: true });
+  else if (serv === 'migracion') l.push({ k: 'd_id' }, { k: 'd_mig' });
+  else l.push({ k: 'd_id' }, { k: 'd_otro' });
+  return l;
+}
+
+function pintarSugeridos() {
+  const el = $('docsSugeridos'); if (!el) return;
+  el.innerHTML = buildDocKeys().map(it => '<li class="' + (it.req ? 'req' : '') + '"><span>' + (it.req ? '⚠️' : '📄') + '</span><span>' + tx(it.k).replace(/^⚠️\s*/, '') + '</span></li>').join('');
+}
+
+function fmtSize(b) { return b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1) + ' MB'; }
+
+function pintarArchivos() {
+  const grid = $('fileGrid'); if (!grid) return;
+  const escH = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  grid.innerHTML = selectedFiles.map((item, idx) =>
+    '<div class="file-item">' +
+    '<button type="button" class="file-del" data-rm="' + idx + '" aria-label="Quitar">✕</button>' +
+    '<div class="file-thumb">' + (item.thumbUrl ? '<img src="' + item.thumbUrl + '" alt="">' : '📄 PDF') + '</div>' +
+    '<div class="file-meta"><b>' + escH(item.file.name) + '</b><span>' + fmtSize(item.file.size) + '</span></div></div>'
+  ).join('');
+  const ps = pasos();
+  if (paso >= ps.length - 1 && !SEGURO) {
+    $('sig').textContent = selectedFiles.length ? tx('enviarConDocs').replace('{n}', selectedFiles.length) : tx('enviar');
+  }
+}
+
+function agregarArchivos(fileList) {
+  if (!fileList || !fileList.length) return;
+  Array.from(fileList).forEach(f => {
+    if (selectedFiles.length >= 15) return;
+    if (f.size > 15 * 1024 * 1024) { error('Archivo muy grande (>15 MB): ' + f.name); return; }
+    const isImg = /^image\//i.test(f.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name);
+    const isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+    if (!isImg && !isPdf) return;
+    const thumbUrl = isImg && !/heic|heif/i.test(f.name) ? URL.createObjectURL(f) : '';
+    selectedFiles.push({ file: f, thumbUrl });
+  });
+  pintarArchivos();
+}
+
+$('dropzone').onclick = () => $('inpFiles').click();
+$('btnPick').onclick = () => $('inpFiles').click();
+$('btnCam').onclick = () => $('inpCam').click();
+$('inpFiles').onchange = e => { agregarArchivos(e.target.files); e.target.value = ''; };
+$('inpCam').onchange = e => { agregarArchivos(e.target.files); e.target.value = ''; };
+$('dropzone').addEventListener('dragover', e => { e.preventDefault(); $('dropzone').classList.add('drag'); });
+$('dropzone').addEventListener('dragleave', () => $('dropzone').classList.remove('drag'));
+$('dropzone').addEventListener('drop', e => { e.preventDefault(); $('dropzone').classList.remove('drag'); agregarArchivos(e.dataTransfer.files); });
+$('fileGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-rm]'); if (!b) return;
+  const idx = Number(b.dataset.rm);
+  if (selectedFiles[idx] && selectedFiles[idx].thumbUrl) URL.revokeObjectURL(selectedFiles[idx].thumbUrl);
+  selectedFiles.splice(idx, 1);
+  pintarArchivos();
+});
 
 function pintar() {
   document.documentElement.lang = L;
@@ -596,35 +668,31 @@ function pintar() {
     const phMap = { renovacion: 'ph_ren', ciudadania: 'ph_ciu', migracion: 'ph_mig', otro: 'ph_otro' };
     $('coment2').placeholder = tx(phMap[serv] || 'ph_otro');
   }
+  if (id === 'docs') { pintarSugeridos(); pintarArchivos(); }
   actualizarDD();
   $('atras').style.display = paso > 0 ? '' : 'none';
   $('nav').style.display = id === 'serv' ? 'none' : 'flex';
-  $('sig').textContent = paso >= ps.length - 1 ? tx('enviar') : tx('sig');
+  const isLast = paso >= ps.length - 1;
+  $('sig').textContent = isLast ? (selectedFiles.length && !SEGURO ? tx('enviarConDocs').replace('{n}', selectedFiles.length) : tx('enviar')) : tx('sig');
+  $('sig').className = isLast ? 'btn ok' : 'btn';
   $('notaSsn').style.display = SEGURO || id === 'serv' ? 'none' : 'block';
 
   const enFinal = $('completado').style.display !== 'none';
-  const enDocs = $('gracias').style.display !== 'none';
-  const totalSteps = ps.length + (SEGURO ? 0 : 1);
-  const curStep = enFinal ? totalSteps : (enDocs ? totalSteps : (idx + 1));
-  const pct = enFinal ? 100 : (enDocs ? 92 : Math.round((idx + 1) / (totalSteps + 0.3) * 100));
+  const totalSteps = ps.length;
+  const pct = enFinal ? 100 : Math.round((idx + 1) / (totalSteps + 0.15) * 100);
   $('barra').style.width = pct + '%';
-  $('stepLabel').textContent = enFinal ? (L === 'en' ? 'Completed ✓' : 'Completado ✓') : tx('pasoDe').replace('{a}', curStep).replace('{b}', totalSteps);
+  $('stepLabel').textContent = enFinal ? (L === 'en' ? 'Completed ✓' : 'Completado ✓') : tx('pasoDe').replace('{a}', idx + 1).replace('{b}', totalSteps);
   $('stepPct').textContent = pct + '%';
   $('hSub').textContent = tx(SEGURO ? 'qs' : 'hSub');
-  if ($('quien')) $('quien').textContent = nombreCompleto();
 }
 
 function irPaso(n) { paso = n; $('err').style.display = 'none'; pintar(); window.scrollTo({ top: 0, behavior: 'smooth' }); guardarBorrador(); }
 document.querySelector('.lang').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   L = b.dataset.l; pintar();
-  if ($('gracias').style.display !== 'none') pintarDocs();
-  if ($('completado').style.display !== 'none') pintarCompletado(finDatos && finDatos.subioDocs);
+  if ($('completado').style.display !== 'none') pintarCompletado();
 });
-$('btnExtraNom').onclick = () => {
-  const w = $('extraNomWrap');
-  w.style.display = w.style.display === 'none' ? 'block' : 'none';
-};
+$('btnExtraNom').onclick = () => { const w = $('extraNomWrap'); w.style.display = w.style.display === 'none' ? 'block' : 'none'; };
 $('servicio').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; serv = b.dataset.v; if (serv === 'itin') $('itinYo').checked = true; irPaso(1); });
 $('civil').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -637,7 +705,7 @@ $('ynDeps').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   tieneDeps = b.dataset.v;
   if (tieneDeps === 'si' && !document.querySelectorAll('.dep').length) addDep();
-  if (tieneDeps === 'no') { $('deps').innerHTML = ''; }
+  if (tieneDeps === 'no') $('deps').innerHTML = '';
   pintar(); guardarBorrador();
 });
 $('ynBanco').addEventListener('click', e => {
@@ -713,22 +781,77 @@ function depsDatos() {
   return [...document.querySelectorAll('.dep')].map(d => ({ nombre: d.querySelector('.dn').value, apellidos: d.querySelector('.da').value, nacimiento: d.querySelector('.dd').value, ssn: COMPLETO ? d.querySelector('.ds').value : '', parentesco: d.querySelector('.dp').value, meses: d.querySelector('.dm').value, itin: d.querySelector('.di').checked })).filter(d => (d.nombre + d.apellidos).trim());
 }
 
+// Optimiza fotos enormes de celular a JPG nítido (~1600px) para subida rápida y lectura perfecta en TaxAct SmartExtract
+async function prepararArchivoParaSubir(file) {
+  if (!/^image\/(jpeg|png|webp)$/i.test(file.type) || file.size < 900000) return { blob: file, ext: (file.name.split('.').pop() || 'bin').toLowerCase(), type: file.type || 'application/octet-stream' };
+  try {
+    const bmp = await createImageBitmap(file);
+    const maxDim = 1800;
+    const scale = Math.min(1, maxDim / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    bmp.close();
+    const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.86));
+    if (blob && blob.size < file.size) return { blob, ext: 'jpg', type: 'image/jpeg' };
+  } catch (e) {}
+  return { blob: file, ext: (file.name.split('.').pop() || 'jpg').toLowerCase(), type: file.type || 'image/jpeg' };
+}
+
+async function subirDocumentosDirectos(folderCode) {
+  if (!selectedFiles.length) return { ok: 0, fail: 0 };
+  const prog = $('upProg'), pTxt = $('upProgTxt'), pBar = $('upProgBar');
+  prog.style.display = 'block';
+  let ok = 0, fail = 0;
+  for (let i = 0; i < selectedFiles.length; i++) {
+    pTxt.textContent = tx('subiendoDoc').replace('{a}', i + 1).replace('{b}', selectedFiles.length);
+    pBar.style.width = Math.round(((i + 0.3) / selectedFiles.length) * 100) + '%';
+    const raw = selectedFiles[i].file;
+    const prep = await prepararArchivoParaSubir(raw);
+    const baseClean = raw.name.replace(/\.[^.]+$/, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 40) || 'doc';
+    const path = folderCode + '/' + String(i + 1).padStart(2, '0') + '_' + baseClean + '.' + prep.ext;
+    try {
+      const r = await fetch(SB_URL + '/storage/v1/object/' + STORAGE_BUCKET + '/' + path, {
+        method: 'POST',
+        headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': prep.type, 'x-upsert': 'false' },
+        body: prep.blob
+      });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      ok++;
+    } catch (e) {
+      console.error('Upload error:', e);
+      fail++;
+    }
+    pBar.style.width = Math.round(((i + 1) / selectedFiles.length) * 100) + '%';
+  }
+  return { ok, fail };
+}
+
 const FORMA_LABELS = { w2:'W-2', '1099':'1099/Negocio', '1095a':'1095-A Covered CA', guarderia:'Guardería', escuela:'1098-T Universidad', casa:'1098 Casa', desempleo:'1099-G Desempleo', mexico:'Ingresos México', atrasados:'Años anteriores', cripto:'Cripto/Acciones' };
 
 async function enviar() {
   $('err').style.display = 'none';
+  const b = $('sig'); b.disabled = true; b.textContent = tx('enviando');
+
+  const folderCode = 'AMX-' + Date.now().toString(36).toUpperCase().slice(-5) + '-' + Math.random().toString(36).slice(2, 5).toUpperCase();
+  let upRes = { ok: 0, fail: 0 };
+
+  if (!SEGURO && selectedFiles.length > 0) {
+    upRes = await subirDocumentosDirectos(folderCode);
+  }
+
   let body;
   if (SEGURO) {
     const nombre = $('segNombre').value.trim();
-    if (!nombre) return error(tx('falta'), $('segNombre'));
+    if (!nombre) { b.disabled = false; pintar(); return error(tx('falta'), $('segNombre')); }
     const ssn = $('ssn').value.replace(/\D/g, '');
-    if (ssn && ssn.length !== 9) return error(tx('errSsn'), $('ssn'));
+    if (ssn && ssn.length !== 9) { b.disabled = false; pintar(); return error(tx('errSsn'), $('ssn')); }
     const ruta = $('ruta').value.replace(/\D/g, '');
-    if (ruta && ruta.length !== 9) return error(tx('errRuta'), $('ruta'));
+    if (ruta && ruta.length !== 9) { b.disabled = false; pintar(); return error(tx('errRuta'), $('ruta')); }
     const pers = [...document.querySelectorAll('.sp')].map(d => ({ nombre: d.querySelector('.sn').value, apellidos: '', nacimiento: '', ssn: d.querySelector('.ss').value, parentesco: '', meses: '' })).filter(p => p.nombre.trim() || p.ssn.trim());
     const malo = pers.find(p => p.ssn.replace(/\D/g, '').length !== 9);
-    if (malo) return error(tx('errSsn'));
-    if (!ssn && !pers.length && !ruta && !$('cuenta').value.trim()) return error(tx('errNada'), $('ssn'));
+    if (malo) { b.disabled = false; pintar(); return error(tx('errSsn')); }
+    if (!ssn && !pers.length && !ruta && !$('cuenta').value.trim()) { b.disabled = false; pintar(); return error(tx('errNada'), $('ssn')); }
     body = { accion: 'enviar', idioma: L, web: $('web').value, nombre, servicio: 'seguro', ssn, comentarios: '🔒 Datos protegidos que pidió la oficina', dependientes: pers,
       banco: ($('banco').value || ruta || $('cuenta').value) ? { banco: $('banco').value, ruta, cuenta: $('cuenta').value, tipo: $('tipoCta').value } : null };
   } else {
@@ -750,6 +873,7 @@ async function enviar() {
       '[TRAMITE: ' + (SERV_TAG[serv] || serv) + ']',
       esTax() && formasArr.length ? '[FORMAS: ' + formasArr.join(', ') + ']' : '',
       ddArr.length ? '[DUE_DILIGENCE: ' + ddArr.join(' · ') + ']' : '',
+      upRes.ok > 0 ? '[DOCS_FOLDER: ' + folderCode + ' (' + upRes.ok + ')]' : '',
       itin.length ? '🪪 Necesitan ITIN: ' + itin.join('; ') : '',
       esTax() ? $('coment').value.trim() : $('coment2').value.trim()
     ].filter(Boolean).join('\n');
@@ -768,161 +892,65 @@ async function enviar() {
       banco: COMPLETO && esTax() && ($('bancoC').value || $('rutaC').value || $('cuentaC').value) ? { banco: $('bancoC').value, ruta: $('rutaC').value.replace(/\D/g, ''), cuenta: $('cuentaC').value, tipo: $('tipoC').value } : null
     };
   }
-  const b = $('sig'); b.disabled = true; b.textContent = tx('enviando');
+  b.textContent = tx('enviando');
   try {
     const r = await fetch(FN_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.ok) throw new Error(j.error || 'x');
-    confirmCode = 'AMX-' + String(j.id || Math.floor(1000 + Math.random() * 9000));
-    if (!SEGURO) {
-      try {
-        localStorage.removeItem(BORR);
-        localStorage.setItem(ENV, JSON.stringify({ n: nombreCompleto(), c: confirmCode, t: Date.now(), s: serv, h: document.querySelectorAll('.dep').length, i: /Necesitan ITIN/.test(body.comentarios), f: [...taxFormas] }));
-      } catch (x) {}
-    }
-    if (SEGURO) mostrarCompletado(true, true);
-    else mostrarFinal();
-  } catch (e) { b.disabled = false; pintar(); error(e.message && e.message !== 'x' && e.message !== 'Failed to fetch' ? e.message : tx('errNet')); }
+    confirmCode = j.id ? ('AMX-' + j.id) : folderCode;
+    nombreEnviado = nombreCompleto();
+    finDatos = { c: confirmCode, s: serv, docsOk: upRes.ok, docsFail: upRes.fail, esSeguro: SEGURO };
+    try { localStorage.removeItem(BORR); } catch (x) {}
+    $('form').style.display = 'none';
+    $('completado').style.display = 'block';
+    pintar();
+    pintarCompletado();
+    window.scrollTo(0, 0);
+  } catch (e) {
+    $('upProg').style.display = 'none';
+    b.disabled = false; pintar();
+    error(e.message && e.message !== 'x' && e.message !== 'Failed to fetch' ? e.message : tx('errNet'));
+  }
 }
 
-function buildDocKeys(f) {
-  const l = [];
-  const fs = new Set(f.f || []);
-  if (f.s === 'impuestos' || f.s === 'itin') {
-    if (fs.has('1095a')) l.push({ k: 'd_1095', req: true });
-    if (fs.has('w2') || fs.size === 0) l.push({ k: 'd_w2' });
-    if (fs.has('1099')) l.push({ k: 'd_1099' });
-    l.push({ k: 'd_id' });
-    if (f.i || f.s === 'itin') l.push({ k: 'd_pas' });
-    if (f.h) { l.push({ k: 'd_acta' }, { k: 'd_esc' }); }
-    if (fs.has('guarderia')) l.push({ k: 'd_guard' });
-    if (fs.has('escuela')) l.push({ k: 'd_uni' });
-    if (fs.has('casa')) l.push({ k: 'd_casa' });
-    if (fs.has('desempleo')) l.push({ k: 'd_des' });
-    if (fs.has('mexico')) l.push({ k: 'd_mx' });
-    if (fs.has('cripto')) l.push({ k: 'd_crip' });
-    l.push({ k: 'd_ant' });
-  } else if (f.s === 'renovacion') l.push({ k: 'd_ren', req: true });
-  else if (f.s === 'ciudadania') l.push({ k: 'd_ciu', req: true });
-  else if (f.s === 'migracion') l.push({ k: 'd_id' }, { k: 'd_mig' });
-  else l.push({ k: 'd_id' }, { k: 'd_otro' });
-  return l;
-}
-
-function updateWaHref(subioDocs) {
-  const f = finDatos || {};
-  const list = buildDocKeys(f);
-  const ok = [], falta = [];
-  list.forEach(item => {
-    const label = tx(item.k).replace(/^⚠️\s*/, '');
-    if (docsChecked.has(item.k)) ok.push(label); else falta.push(label);
-  });
-  let msg = tx('waMsg').replace('{n}', nombreCompleto()).replace('{s}', SERV_TAG[f.s] || 'trámite').replace('{c}', f.c || confirmCode || 'OK');
-  if (ok.length) msg += tx('waSubiDet').replace('{ok}', ok.join(', '));
-  else if (subioDocs) msg += tx('waSubi');
-  if (falta.length && ok.length) msg += tx('waFalta').replace('{falta}', falta.join(', '));
-  $('btnWa').href = 'https://wa.me/' + WA_OFICINA + '?text=' + encodeURIComponent(msg);
-}
-
-function pintarDocs() {
-  const f = finDatos || {};
-  const list = buildDocKeys(f);
-  $('docsLista').innerHTML = list.map(item => {
-    const on = docsChecked.has(item.k);
-    return '<li class="' + (on ? 'ok' : (item.req ? 'req' : '')) + '" data-dk="' + item.k + '"><input type="checkbox"' + (on ? ' checked' : '') + '><span>' + tx(item.k) + '</span></li>';
-  }).join('');
-  updateWaHref(false);
-}
-
-$('docsLista').addEventListener('click', e => {
-  const li = e.target.closest('li[data-dk]'); if (!li) return;
-  const k = li.dataset.dk;
-  if (docsChecked.has(k)) docsChecked.delete(k); else docsChecked.add(k);
-  pintarDocs();
-});
-
-$('btnCopyName').onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(nombreCompleto());
-    $('btnCopyName').textContent = tx('copiado');
-    setTimeout(() => { $('btnCopyName').textContent = tx('copiarNom'); }, 2000);
-  } catch (e) {}
-};
-
-function abrirEncyro() {
-  try { navigator.clipboard.writeText(nombreCompleto()); } catch (e) {}
-  abrioEncyro = true;
-  const w = window.open(ENCYRO_URL, '_blank', 'noopener');
-  if (!w) location.href = ENCYRO_URL;
-}
-
-function mostrarFinal(guardado) {
-  if (guardado) { nombreEnviado = guardado.n; confirmCode = guardado.c || confirmCode; finDatos = guardado; }
-  else { nombreEnviado = nombreCompleto(); finDatos = { c: confirmCode, s: serv, h: document.querySelectorAll('.dep').length, i: $('itinYo').checked || $('espItin').checked || !!document.querySelector('.di:checked'), f: [...taxFormas] }; }
-  docsChecked = new Set(); abrioEncyro = false;
-  $('encBackBanner').style.display = 'none';
-  $('form').style.display = 'none'; $('yaEnviado').style.display = 'none'; $('completado').style.display = 'none';
-  $('gracias').style.display = 'block';
-  pintar();
-  pintarDocs();
-  window.scrollTo(0, 0);
-}
-
-function pintarCompletado(subioDocs, esSeguro) {
+function pintarCompletado() {
   const f = finDatos || {};
   const primerNom = String(nombreCompleto() || '').trim().split(/\s+/)[0] || '';
-  if (esSeguro) {
+  if (f.esSeguro) {
     $('doneTitle').textContent = tx('segOk');
     $('doneSub').textContent = tx('segOk2');
     $('doneSummary').style.display = 'none';
+    $('doneEncyroFallback').style.display = 'none';
     $('btnWa').style.display = 'none';
+    return;
+  }
+  $('doneTitle').textContent = tx('doneTitle').replace('{n}', primerNom || (L === 'en' ? 'friend' : 'cliente'));
+  $('doneSub').textContent = f.docsOk > 0 ? tx('doneSubDocs').replace('{n}', f.docsOk) : tx('doneSubLater');
+  $('doneSummary').style.display = 'block';
+  const escH = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  $('doneSummary').innerHTML =
+    '<div class="folio-row"><span>' + tx('fFolio') + '</span><b>' + escH(f.c || confirmCode || 'AMX-OK') + '</b></div>' +
+    '<div class="folio-row"><span>' + tx('fNombre') + '</span><b>' + escH(nombreCompleto()) + '</b></div>' +
+    '<div class="folio-row"><span>' + tx('fTramite') + '</span><b>' + escH(SERV_TAG[f.s] || 'Trámite') + '</b></div>' +
+    '<div class="folio-row"><span>' + tx('fDocs') + '</span><b>' + (f.docsOk > 0 ? tx('fDocsOk').replace('{n}', f.docsOk) : tx('fDocsPend')) + '</b></div>';
+
+  if (f.docsFail > 0) {
+    $('doneEncyroFallback').style.display = 'block';
+    $('doneFallbackTxt').textContent = tx('fallbackEncTxt');
   } else {
-    $('doneTitle').textContent = tx('doneTitle').replace('{n}', primerNom || (L === 'en' ? 'friend' : 'cliente'));
-    $('doneSub').textContent = tx(subioDocs ? 'doneSubDocs' : 'doneSubLater');
-    $('doneSummary').style.display = 'block';
-    const escH = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    $('doneSummary').innerHTML =
-      '<div class="folio-row"><span>' + tx('fFolio') + '</span><b>' + escH(f.c || confirmCode || 'AMX-OK') + '</b></div>' +
-      '<div class="folio-row"><span>' + tx('fNombre') + '</span><b>' + escH(nombreCompleto()) + '</b></div>' +
-      '<div class="folio-row"><span>' + tx('fTramite') + '</span><b>' + escH(SERV_TAG[f.s] || 'Trámite') + '</b></div>' +
-      '<div class="folio-row"><span>' + tx('fDocs') + '</span><b>' + tx(subioDocs ? 'fDocsOk' : 'fDocsPend') + '</b></div>';
-    $('btnWa').style.display = 'flex';
-    updateWaHref(subioDocs);
+    $('doneEncyroFallback').style.display = 'none';
   }
+
+  let msg = tx('waMsg').replace('{n}', nombreCompleto()).replace('{s}', SERV_TAG[f.s] || 'trámite').replace('{c}', f.c || 'OK');
+  if (f.docsOk > 0) msg += tx('waDocs').replace('{n}', f.docsOk);
+  $('btnWa').href = 'https://wa.me/' + WA_OFICINA + '?text=' + encodeURIComponent(msg);
+  $('btnWa').style.display = 'flex';
 }
 
-function mostrarCompletado(subioDocs, esSeguro) {
-  if (!finDatos) finDatos = { c: confirmCode, s: serv };
-  finDatos.subioDocs = !!subioDocs;
-  $('form').style.display = 'none'; $('yaEnviado').style.display = 'none'; $('gracias').style.display = 'none';
-  $('completado').style.display = 'block';
-  pintar();
-  pintarCompletado(subioDocs, esSeguro);
-  window.scrollTo(0, 0);
-}
-
-// Al regresar de la pestaña de Encyro, avisa al cliente que toque el botón verde de terminar
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && abrioEncyro && $('gracias').style.display !== 'none') {
-    $('encBackBanner').style.display = 'block';
-    $('btnTerminar').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-});
-window.addEventListener('focus', () => {
-  if (abrioEncyro && $('gracias').style.display !== 'none') {
-    $('encBackBanner').style.display = 'block';
-  }
-});
-
-$('btnDocs').onclick = abrirEncyro;
-$('btnTerminar').onclick = () => mostrarCompletado(true, false);
-$('btnSinDocs').onclick = () => mostrarCompletado(false, false);
 $('btnNuevoCliente').onclick = () => {
-  try { localStorage.removeItem(ENV); localStorage.removeItem(BORR); } catch (x) {}
+  try { localStorage.removeItem(BORR); } catch (x) {}
   location.reload();
 };
-$('yaDocs').onclick = () => { let env = null; try { env = JSON.parse(localStorage.getItem(ENV) || 'null'); } catch (x) {} mostrarFinal(env || { n: '', s: 'impuestos' }); };
-$('yaOtro').onclick = () => { try { localStorage.removeItem(ENV); localStorage.removeItem(BORR); } catch (x) {} $('yaEnviado').style.display = 'none'; };
 
 /* ----- borrador (sin datos sensibles) ----- */
 const CAMPOS = ['nombre', 'nombre2', 'apellidos', 'sufijo', 'nacimiento', 'nacimientoNoTax', 'telefono', 'correo', 'ocupacion', 'dirCalle', 'dirApto', 'dirCiudad', 'dirEstado', 'dirZip', 'espNombre', 'espApellidos', 'espNac', 'espOcup', 'coment', 'coment2'];
@@ -953,10 +981,6 @@ if (SEGURO) { $('segNombre').value = (Q.get('n') || '').slice(0, 80); }
 else {
   const s0 = Q.get('s'); cargarBorrador();
   if (!serv && ['impuestos', 'itin', 'renovacion', 'ciudadania', 'migracion', 'otro'].includes(s0)) { serv = s0; paso = 1; }
-  try {
-    const env = JSON.parse(localStorage.getItem(ENV) || 'null');
-    if (env && Date.now() - env.t < 6 * 3600000) $('yaEnviado').style.display = 'block'; else localStorage.removeItem(ENV);
-  } catch (x) {}
 }
 pintar();
 </script>

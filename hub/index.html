@@ -812,6 +812,24 @@ body.sin-red .app{padding-top:38px}
 .row.cap.done{background:#ecfdf5;border-color:#86efac}
 .row.cap.done small{color:#047857}
 .row.cap.done .btn[data-sol="copiar"]{background:#15803d;border-color:#15803d;color:#fff}
+/* DOCUMENTOS ADJUNTOS EN SOLICITUDES (DIRECTO CIFRADO + 1 PDF TAXACT) */
+.sol-docs-box{background:#F0F7FF;border:1.5px solid #BFDBFE;border-radius:14px;padding:13px 15px;margin-bottom:14px}
+.sol-docs-hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.sol-docs-hdr h4{margin:0;font-size:14px;font-weight:800;color:var(--navy-d);display:flex;align-items:center;gap:6px}
+.sol-docs-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sol-btn-pdf{background:#15803d;border:1px solid #15803d;color:#fff;font-weight:800;padding:8px 13px;border-radius:10px;cursor:pointer;font-size:12.5px}
+.sol-btn-pdf:hover{background:#166534}
+.sol-btn-pdf:disabled{opacity:.65;cursor:wait}
+.sol-docs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin-top:10px}
+.sol-doc-card{background:#fff;border:1px solid #D5E3F5;border-radius:11px;overflow:hidden;display:flex;flex-direction:column}
+.sol-doc-thumb{height:92px;background:#F8FAFC;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--navy);overflow:hidden;cursor:pointer;text-decoration:none}
+.sol-doc-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.sol-doc-meta{padding:7px 8px;display:flex;flex-direction:column;gap:4px}
+.sol-doc-meta b{font-size:11.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sol-doc-meta .sol-doc-links{display:flex;gap:6px;font-size:11px;font-weight:700}
+.sol-doc-meta a{color:var(--navy);text-decoration:none}
+.sol-doc-meta a:hover{text-decoration:underline}
+.sol-docs-note{font-size:11.5px;color:#1e40af;margin-top:9px;font-weight:600;line-height:1.45}
 </style>
 </head>
 <body>
@@ -8695,6 +8713,8 @@ let solicitudes = [];
 let solId = null;
 let solSens = null;       // datos sensibles abiertos (solo en memoria, se ocultan solos)
 let solTimer = null;
+const SOL_DOCS_BUCKET = 'intake-docs';
+let solDocsCache = {};    // { [folder]: { loading, err, files: [...] } }
 const SOL_SERV = { impuestos: 'Impuestos', itin: 'ITIN', migracion: 'Migración', otro: 'General / Otro', seguro: '🔒 Datos protegidos' };
 
 function solMeta(s) {
@@ -8702,27 +8722,31 @@ function solMeta(s) {
   const mTr = /\[TRAMITE:\s*([^\]]+)\]/i.exec(txt);
   const mFm = /\[FORMAS:\s*([^\]]+)\]/i.exec(txt);
   const mDd = /\[DUE_DILIGENCE:\s*([^\]]+)\]/i.exec(txt);
+  const mDoc = /\[DOCS_FOLDER:\s*([A-Z0-9-]+)(?:\s*\((\d+)\))?\]/i.exec(txt);
   const tramite = mTr ? mTr[1].trim() : (SOL_SERV[s && s.servicio] || 'General');
   const formas = mFm ? mFm[1].split(',').map(x => x.trim()).filter(Boolean) : [];
   const dd = mDd ? mDd[1].split('·').map(x => x.trim()).filter(Boolean) : [];
+  const docsFolder = mDoc ? mDoc[1].trim() : '';
+  const docsCount = mDoc && mDoc[2] ? Number(mDoc[2]) : 0;
   const tiene1095 = formas.some(f => /1095/i.test(f));
   const tiene1099 = formas.some(f => /1099|negocio/i.test(f));
   let tipoClave = (s && s.servicio) || 'otro';
   if (/renovaci[oó]n|i-90|mica/i.test(tramite)) tipoClave = 'renovacion';
   else if (/ciudadan[ií]a|n-400/i.test(tramite)) tipoClave = 'ciudadania';
   let precioSug = '';
-  if (s && s.servicio === 'itin') precioSug = 'Desde $275 (ITIN + 1040 CAA)';
+  if (s && s.servicio === 'itin') precioSug = 'Desde $225 (ITIN + 1040 CAA)';
   else if (s && s.servicio === 'impuestos') {
-    if (tiene1099) precioSug = 'Desde $195+ (1099 / Negocio)';
-    else if (s.num_dependientes > 0) precioSug = 'Desde $165 (Con dependientes / EIC)';
-    else precioSug = 'Desde $135 (1040 W-2 base)';
+    if (tiene1099) precioSug = 'Desde $160+ (1099 / Negocio)';
+    else if (s.num_dependientes > 0) precioSug = 'Desde $145 (Con dependientes / EIC)';
+    else precioSug = 'Desde $120 (1040 W-2 base)';
   }
   const notaLimpia = txt
     .replace(/\[TRAMITE:[^\]]+\]\n?/gi, '')
     .replace(/\[FORMAS:[^\]]+\]\n?/gi, '')
     .replace(/\[DUE_DILIGENCE:[^\]]+\]\n?/gi, '')
+    .replace(/\[DOCS_FOLDER:[^\]]+\]\n?/gi, '')
     .trim();
-  return { tramite, formas, dd, tiene1095, tiene1099, tipoClave, precioSug, notaLimpia };
+  return { tramite, formas, dd, docsFolder, docsCount, tiene1095, tiene1099, tipoClave, precioSug, notaLimpia };
 }
 
 async function cargarSolicitudes() {
@@ -8772,7 +8796,7 @@ function renderSolicitudes() {
     const estado = s.estado === 'nuevo' ? '<span class="badge b-wait">Por capturar</span>' : (s.estado === 'capturado' ? '<span class="badge b-ok">Capturada</span>' : '<span class="badge b-gray">Descartada</span>');
     return '<tr data-id="' + esc(s.id) + '"><td><b>' + esc(solNombre(s)) + '</b>' + (s.ssn_ultimos4 ? '<br><small class="muted">SSN •••-••-' + esc(s.ssn_ultimos4) + '</small>' : '') + ((d.cl.length || d.prev.length) && s.estado === 'nuevo' ? ' <span class="badge b-wait" style="padding:2px 8px;font-size:10.5px">¿Ya existe?</span>' : '') + '</td>' +
       '<td>' + esc(fmtTel(s.telefono) || '—') + (s.correo ? '<br><small class="muted">' + esc(s.correo) + '</small>' : '') + '</td>' +
-      '<td><b>' + esc(m.tramite) + '</b>' + (m.tiene1095 ? ' <span class="badge b-bad" style="font-size:10px;padding:1px 6px">⚠️ 1095-A</span>' : '') + (s.num_dependientes ? '<br><small class="muted">' + s.num_dependientes + ' dependiente(s)</small>' : '') + (m.formas.length ? '<br><small class="muted">' + esc(m.formas.slice(0, 3).join(' · ')) + (m.formas.length > 3 ? '…' : '') + '</small>' : '') + '</td>' +
+      '<td><b>' + esc(m.tramite) + '</b>' + (m.tiene1095 ? ' <span class="badge b-bad" style="font-size:10px;padding:1px 6px">⚠️ 1095-A</span>' : '') + (m.docsFolder ? (s.estado === 'nuevo' ? ' <span class="badge b-ok" style="font-size:10px;padding:1px 6px">📎 ' + (m.docsCount || '') + ' doc(s)</span>' : ' <span class="badge b-gray" style="font-size:10px;padding:1px 6px">📎 Purgados</span>') : '') + (s.num_dependientes ? '<br><small class="muted">' + s.num_dependientes + ' dependiente(s)</small>' : '') + (m.formas.length ? '<br><small class="muted">' + esc(m.formas.slice(0, 3).join(' · ')) + (m.formas.length > 3 ? '…' : '') + '</small>' : '') + '</td>' +
       '<td>' + esc(fechaCorta(s.creado)) + '</td>' +
       '<td>' + (h ? '<span class="badge b-blue">🔒 ' + solTxtHoras(h) + '</span>' : (s.borrado_en ? '<span class="muted">Borrados</span>' : '<span class="muted">—</span>')) + '</td><td>' + estado + '</td></tr>';
   }).join('');
@@ -8786,12 +8810,215 @@ let solCopiados = new Set();
 let solCamposOrden = [];
 
 function abrirSol(id) {
-  if (!solDe(id)) return;
+  const s = solDe(id);
+  if (!s) return;
   solId = id; solSens = null; solCopiados = new Set(); solCamposOrden = []; clearTimeout(solTimer);
   $('overlaySOL').classList.remove('hidden');
   renderSol();
+  const m = solMeta(s);
+  if (m.docsFolder && s.estado === 'nuevo') solCargarDocs(m.docsFolder, true);
 }
 function cerrarSol() { solId = null; solSens = null; solCopiados = new Set(); solCamposOrden = []; clearTimeout(solTimer); $('overlaySOL').classList.add('hidden'); }
+
+/* ----- documentos adjuntos en bucket privado + descarga en 1 PDF para TaxAct SmartExtract + auto-purga ----- */
+async function solCargarDocs(folder, force) {
+  if (!folder) return;
+  if (!force && solDocsCache[folder] && !solDocsCache[folder].loading) { solPintarDocsPanel(); return; }
+  solDocsCache[folder] = { loading: true, err: '', files: [] };
+  solPintarDocsPanel();
+  try {
+    const { data, error } = await supabaseClient.storage.from(SOL_DOCS_BUCKET).list(folder, { limit: 50, sortBy: { column: 'name', order: 'asc' } });
+    if (error) throw error;
+    const rawFiles = (data || []).filter(f => f && f.name && f.name !== '.emptyFolderPlaceholder' && !f.name.endsWith('/'));
+    if (!rawFiles.length) {
+      solDocsCache[folder] = { loading: false, err: '', files: [] };
+      solPintarDocsPanel();
+      return;
+    }
+    const paths = rawFiles.map(f => folder + '/' + f.name);
+    const { data: signed, error: errS } = await supabaseClient.storage.from(SOL_DOCS_BUCKET).createSignedUrls(paths, 600);
+    if (errS) throw errS;
+    const files = rawFiles.map((f, i) => ({
+      name: f.name,
+      path: paths[i],
+      size: (f.metadata && f.metadata.size) || 0,
+      mime: (f.metadata && f.metadata.mimetype) || '',
+      signedUrl: (signed && signed[i] && signed[i].signedUrl) || ''
+    })).filter(f => f.signedUrl);
+    solDocsCache[folder] = { loading: false, err: '', files };
+  } catch (e) {
+    const msg = /bucket.*not found/i.test(String(e && e.message))
+      ? 'Falta ejecutar SUPABASE_PASO_DOCS.sql en Supabase (SQL Editor) para activar el almacén cifrado.'
+      : ('No pude cargar los documentos: ' + (e && e.message ? e.message : 'error de conexión'));
+    solDocsCache[folder] = { loading: false, err: msg, files: [] };
+  }
+  solPintarDocsPanel();
+}
+
+function solPintarDocsPanel() {
+  const el = $('solDocsPanel');
+  if (!el) return;
+  const folder = el.dataset.folder;
+  const estado = el.dataset.estado || 'nuevo';
+  if (!folder) { el.innerHTML = ''; return; }
+  if (estado !== 'nuevo') {
+    el.innerHTML = '<div class="sol-docs-box" style="background:#F8FAFC;border-color:var(--line)">' +
+      '<div class="sol-docs-hdr"><h4 style="color:var(--muted)">📎 Documentos adjuntos (Purgados)</h4></div>' +
+      '<div class="muted" style="font-size:12.5px;font-weight:600">Los documentos cifrados de esta solicitud fueron eliminados de la nube al cerrarla (Cumplimiento IRS Pub. 4557 / WISP).</div></div>';
+    return;
+  }
+  const st = solDocsCache[folder] || { loading: true, err: '', files: [] };
+  if (st.loading) {
+    el.innerHTML = '<div class="sol-docs-box"><div class="sol-docs-hdr"><h4>📎 Documentos adjuntos del cliente</h4></div><div class="muted" style="font-size:13px;font-weight:600">⏳ Cargando fotos y PDFs cifrados…</div></div>';
+    return;
+  }
+  if (st.err) {
+    el.innerHTML = '<div class="sol-docs-box" style="background:#FFF8F6;border-color:#F5C2C2">' +
+      '<div class="sol-docs-hdr"><h4 style="color:#9B1C1C">📎 Documentos adjuntos</h4><button type="button" class="btn btn-sm" data-sol="recargardocs">↻ Reintentar</button></div>' +
+      '<div style="font-size:12.5px;color:#9B1C1C;font-weight:600">' + esc(st.err) + '</div></div>';
+    return;
+  }
+  if (!st.files.length) {
+    el.innerHTML = '<div class="sol-docs-box" style="background:#F8FAFC;border-color:var(--line)">' +
+      '<div class="sol-docs-hdr"><h4>📎 Documentos adjuntos</h4><button type="button" class="btn btn-sm" data-sol="recargardocs">↻ Actualizar</button></div>' +
+      '<div class="muted" style="font-size:12.5px;font-weight:600">No quedan archivos en esta carpeta (ya fueron borrados o el envío no adjuntó archivos).</div></div>';
+    return;
+  }
+  const fmtSz = b => !b ? '' : (b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1) + ' MB');
+  const cards = st.files.map(f => {
+    const esPdf = /\.pdf$/i.test(f.name) || f.mime === 'application/pdf';
+    const esImg = !esPdf && (/\.(jpe?g|png|webp)$/i.test(f.name) || /^image\/(jpeg|png|webp)/i.test(f.mime));
+    const nombreCorto = f.name.replace(/^\d+_/, '');
+    return '<div class="sol-doc-card">' +
+      '<a class="sol-doc-thumb" href="' + esc(f.signedUrl) + '" target="_blank" rel="noopener" title="Abrir ' + esc(nombreCorto) + '">' +
+      (esImg ? '<img src="' + esc(f.signedUrl) + '" alt="">' : (esPdf ? '📄 PDF' : '🖼 IMG')) +
+      '</a><div class="sol-doc-meta"><b title="' + esc(nombreCorto) + '">' + esc(nombreCorto) + '</b>' +
+      '<div class="sol-doc-links"><a href="' + esc(f.signedUrl) + '" target="_blank" rel="noopener">👁 Abrir</a>' +
+      '<a href="' + esc(f.signedUrl) + '" download="' + esc(nombreCorto) + '">⬇ Bajar</a>' +
+      (f.size ? '<span class="muted" style="margin-left:auto;font-size:10.5px">' + fmtSz(f.size) + '</span>' : '') +
+      '</div></div></div>';
+  }).join('');
+  el.innerHTML = '<div class="sol-docs-box">' +
+    '<div class="sol-docs-hdr"><h4>📎 Documentos del cliente <span class="badge b-ok">' + st.files.length + ' archivo' + (st.files.length === 1 ? '' : 's') + '</span></h4>' +
+    '<div class="sol-docs-acts"><button type="button" class="sol-btn-pdf" id="btnSolPdfUnico" data-sol="descargarpdf">📄 Descargar TODO en 1 PDF (para TaxAct)</button>' +
+    '<button type="button" class="btn btn-sm" data-sol="recargardocs" title="Recargar documentos">↻</button></div></div>' +
+    '<div class="sol-docs-grid">' + cards + '</div>' +
+    '<div class="sol-docs-note">🔒 Arrastra el PDF descargado a <b>TaxAct SmartExtract</b> y guárdalo en la carpeta del cliente en tu PC. Al pulsar <b>«✔ Ya capturé»</b> se borran automáticamente de la nube.</div></div>';
+}
+
+function solCargarPdfLib() {
+  if (window.PDFLib) return Promise.resolve(window.PDFLib);
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+    s.onload = () => window.PDFLib ? resolve(window.PDFLib) : reject(new Error('No cargó pdf-lib'));
+    s.onerror = () => reject(new Error('Sin conexión para armar el PDF único'));
+    document.head.appendChild(s);
+  });
+}
+
+function solBlobToJpegBytes(blob) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth || img.width;
+      c.height = img.naturalHeight || img.height;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0);
+      c.toBlob(async b => {
+        if (!b) return reject(new Error('No se pudo convertir la imagen'));
+        resolve(await b.arrayBuffer());
+      }, 'image/jpeg', 0.9);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Formato de imagen no soportado por el navegador')); };
+    img.src = url;
+  });
+}
+
+async function solDescargarPdfUnico(folder, clienteNombre) {
+  const st = solDocsCache[folder];
+  if (!st || !st.files || !st.files.length) { toast('No hay documentos para unir.', true); return; }
+  const btn = $('btnSolPdfUnico');
+  const txtOrig = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Armando 1 solo PDF para TaxAct…'; }
+  try {
+    const PDFLib = await solCargarPdfLib();
+    const outPdf = await PDFLib.PDFDocument.create();
+    let totalHojas = 0;
+    const omitidos = [];
+    for (const f of st.files) {
+      try {
+        const resp = await fetch(f.signedUrl);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const blob = await resp.blob();
+        const esPdf = /\.pdf$/i.test(f.name) || blob.type === 'application/pdf';
+        if (esPdf) {
+          const src = await PDFLib.PDFDocument.load(await blob.arrayBuffer(), { ignoreEncryption: true });
+          const pages = await outPdf.copyPages(src, src.getPageIndices());
+          pages.forEach(p => { outPdf.addPage(p); totalHojas++; });
+        } else {
+          let embedded = null;
+          const esPng = /\.png$/i.test(f.name) || blob.type === 'image/png';
+          const esJpg = /\.jpe?g$/i.test(f.name) || blob.type === 'image/jpeg';
+          try {
+            if (esPng) embedded = await outPdf.embedPng(await blob.arrayBuffer());
+            else if (esJpg) embedded = await outPdf.embedJpg(await blob.arrayBuffer());
+            else embedded = await outPdf.embedJpg(await solBlobToJpegBytes(blob));
+          } catch (eImg) {
+            embedded = await outPdf.embedJpg(await solBlobToJpegBytes(blob));
+          }
+          const dims = embedded.scale(1);
+          const landscape = dims.width > dims.height * 1.15;
+          const pw = landscape ? 792 : 612, ph = landscape ? 612 : 792, margin = 24;
+          const scale = Math.min((pw - margin * 2) / dims.width, (ph - margin * 2) / dims.height);
+          const dw = dims.width * scale, dh = dims.height * scale;
+          const page = outPdf.addPage([pw, ph]);
+          page.drawImage(embedded, { x: (pw - dw) / 2, y: (ph - dh) / 2, width: dw, height: dh });
+          totalHojas++;
+        }
+      } catch (eFile) {
+        console.warn('No se pudo unir archivo al PDF:', f.name, eFile);
+        omitidos.push(f.name.replace(/^\d+_/, ''));
+      }
+    }
+    if (!totalHojas) throw new Error('No se pudieron unir los archivos (descárgalos uno por uno arriba).');
+    const bytes = await outPdf.save();
+    const outBlob = new Blob([bytes], { type: 'application/pdf' });
+    const limpio = String(clienteNombre || 'Cliente').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40) || 'Cliente';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(outBlob);
+    a.download = limpio + '_Docs_AmericaMex.pdf';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    toast('✅ PDF listo (' + totalHojas + ' hoja' + (totalHojas === 1 ? '' : 's') + ') — arrástralo a TaxAct SmartExtract.' + (omitidos.length ? ' (Omitidos: ' + omitidos.join(', ') + ', bájalos aparte)' : ''));
+  } catch (e) {
+    toast('No pude armar el PDF: ' + e.message, true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = txtOrig || '📄 Descargar TODO en 1 PDF (para TaxAct)'; }
+  }
+}
+
+async function solPurgarDocs(folder) {
+  if (!folder) return { ok: true, count: 0 };
+  try {
+    const { data, error } = await supabaseClient.storage.from(SOL_DOCS_BUCKET).list(folder, { limit: 100 });
+    if (error || !data || !data.length) { delete solDocsCache[folder]; return { ok: true, count: 0 }; }
+    const paths = data.filter(f => f && f.name && !f.name.endsWith('/')).map(f => folder + '/' + f.name);
+    if (paths.length) await supabaseClient.storage.from(SOL_DOCS_BUCKET).remove(paths);
+    delete solDocsCache[folder];
+    return { ok: true, count: paths.length };
+  } catch (e) {
+    console.warn('Purga docs:', e);
+    delete solDocsCache[folder];
+    return { ok: false, count: 0 };
+  }
+}
 function solCopiable(label, val) {
   if (!val) return '';
   return '<div class="row"><div><small>' + esc(label) + '</small><b class="it-numtxt" style="font-size:17px">' + esc(val) + '</b></div><button class="btn btn-sm" data-sol="copiar" data-v="' + esc(val) + '">📋</button></div>';
@@ -8899,7 +9126,7 @@ function solHojaTaxAct(s, h) {
     solCampo('Routing number · Ruta', x.banco.ruta || '', undefined, true) + solCampo('Account number · Cuenta', x.banco.cuenta || '', undefined, true) + '</div>';
   o += '</div>';
 
-  if (s.comentarios) o += '<div class="sec"><h4>Comentarios del cliente</h4><div class="row"><div><b style="white-space:pre-wrap">' + esc(s.comentarios) + '</b></div></div></div>';
+  if (m8867.notaLimpia) o += '<div class="sec"><h4>Comentarios del cliente</h4><div class="row"><div><b style="white-space:pre-wrap">' + esc(m8867.notaLimpia) + '</b></div></div></div>';
 
   // Barra Sticky "Captura Rápida 1-Clic para TaxAct Pro"
   const totalCap = solCamposOrden.length;
@@ -8955,6 +9182,9 @@ function renderSol() {
     (waTel ? '<a class="btn btn-sm btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + waTel + '?text=' + encodeURIComponent('Hola ' + (solX(s, 'nombre') || '') + ', recibimos tu solicitud de ' + m.tramite + ' en AmericaMex. ' + (m.tiene1095 ? 'Recuerda subir tu Forma 1095-A de Covered California y tus demás documentos ' : 'Si te faltó alguna forma, súbela ') + 'aquí de forma segura: https://www.encyro.com/americamexmultiservices') + '">📲 Pedir hoja faltante (WhatsApp + Encyro)</a>' : '') +
     '<button class="btn btn-sm" type="button" data-sol="analitica" style="border-color:var(--navy);color:var(--navy);background:#fff">📊 Abrir en Analítica AI</button>' +
     '</div></div>';
+  if (m.docsFolder) {
+    html += '<div id="solDocsPanel" data-folder="' + esc(m.docsFolder) + '" data-estado="' + esc(s.estado || 'nuevo') + '"></div>';
+  }
   if (s.estado === 'nuevo' && (d.cl.length || d.prev.length)) {
     html += '<div class="it-nota">⚠️ <b>Ojo, puede que ya exista.</b> ' +
       (d.cl.length ? 'Clientes parecidos: ' + d.cl.map(c => '<a href="#" data-sol="vercl" data-cid="' + esc(c.id) + '"><b>' + esc(c.nombre) + '</b></a>' + (c.telefono ? ' (' + esc(fmtTel(c.telefono)) + ')' : '')).join(', ') + '. ' : '') +
@@ -8982,6 +9212,10 @@ function renderSol() {
   const prevScroll = $('solBody').scrollTop;
   $('solBody').innerHTML = html;
   $('solBody').scrollTop = prevScroll;
+  if (m.docsFolder) {
+    if (s.estado === 'nuevo' && !solDocsCache[m.docsFolder]) solCargarDocs(m.docsFolder);
+    else solPintarDocsPanel();
+  }
 }
 
 async function solVer() {
@@ -9001,9 +9235,11 @@ async function solVer() {
 }
 async function solCerrarSolicitud(estado, clienteId) {
   const s = solDe(solId); if (!s) return false;
+  const m = solMeta(s);
   try {
     const { error } = await supabaseClient.rpc('intake_cerrar', { p_id: Number(s.id), p_estado: estado, p_cliente_id: clienteId != null ? Number(clienteId) : null, p_por: nombrePerfil });
     if (error) throw error;
+    if (m.docsFolder) await solPurgarDocs(m.docsFolder);
     solSens = null;
     await cargarSolicitudes(); renderSolicitudes(); if (solId != null) renderSol();
     return true;
@@ -9082,14 +9318,28 @@ $('solBody').addEventListener('click', async e => {
     if (r.error) { toast('No se pudo ligar: ' + r.error.message, true); return; }
     await cargarSolicitudes(); renderSolicitudes(); renderSol(); toast('Ligado al cliente.');
   }
-  else if (a === 'capturado') {
-    if (!s.cliente_id && !confirm('Todavía no la ligas a un cliente del Hub. ¿Marcar como capturada y borrar los datos sensibles de todos modos?')) return;
-    if (!confirm('¿Ya bajaste y borraste los documentos del cliente en Encyro (SSN, W-2, IDs)?')) return;
-    if (await solCerrarSolicitud('capturado', s.cliente_id)) toast('Capturada. Datos sensibles borrados. ✔');
+  else if (a === 'recargardocs') {
+    const m = solMeta(s);
+    if (m.docsFolder) solCargarDocs(m.docsFolder, true);
   }
-  else if (a === 'descartar') { if (confirm('¿Descartar esta solicitud? Se borran los datos sensibles.') && await solCerrarSolicitud('descartado', null)) toast('Descartada.'); }
+  else if (a === 'descargarpdf') {
+    const m = solMeta(s);
+    if (m.docsFolder) solDescargarPdfUnico(m.docsFolder, solNombre(s));
+  }
+  else if (a === 'capturado') {
+    const m = solMeta(s);
+    if (!s.cliente_id && !confirm('Todavía no la ligas a un cliente del Hub. ¿Marcar como capturada y borrar los datos sensibles de todos modos?')) return;
+    const msgC = m.docsFolder
+      ? '¿Ya descargaste el PDF con los documentos del cliente para tu carpeta de oficina? Al confirmar se borrarán automáticamente de la nube junto con el SSN y banco.'
+      : '¿Ya bajaste y borraste los documentos del cliente en Encyro (si subió alguno)? Al confirmar se borran los datos sensibles.';
+    if (!confirm(msgC)) return;
+    if (await solCerrarSolicitud('capturado', s.cliente_id)) toast(m.docsFolder ? 'Capturada. Datos sensibles y fotos borrados de la nube. ✔' : 'Capturada. Datos sensibles borrados. ✔');
+  }
+  else if (a === 'descartar') { if (confirm('¿Descartar esta solicitud? Se borran los datos sensibles y documentos adjuntos.') && await solCerrarSolicitud('descartado', null)) toast('Descartada.'); }
   else if (a === 'borrar') {
-    if (!confirm('¿Eliminar esta solicitud por completo?')) return;
+    if (!confirm('¿Eliminar esta solicitud y sus documentos adjuntos por completo?')) return;
+    const m = solMeta(s);
+    if (m.docsFolder) await solPurgarDocs(m.docsFolder);
     const r = await supabaseClient.from('intake_envios').delete().eq('id', s.id).select();
     if (r.error) { toast('No pude eliminar: ' + r.error.message, true); return; }
     cerrarSol(); await cargarSolicitudes(); renderSolicitudes(); toast('Solicitud eliminada.');
@@ -9987,8 +10237,8 @@ VIVO_CARGA.cortes_caja = cargarCortes;
    ===================================================================== */
 const WISP_KEY = 'amx_wisp_cfg_v1';
 const WISP_CHECKS = [
-  { id:'encyro', ok:true, cat:'Cifrado en tránsito y entrega', t:'Encyro Pro activo para intercambio cifrado de W-2, IDs, 1040 y firmas KBA remotas', d:'Cubierto con https://www.encyro.com/americamexmultiservices (TLS + AES-256).' },
-  { id:'intake', ok:true, cat:'Formulario seguro', t:'Formulario web con cifrado de SSN/banco, vista restringida (últimos 4) y purga automática en 48 h', d:'Cubierto por AmericaMex Hub (intake_envios + borrado automático al marcar «Ya capturé»).' },
+  { id:'encyro', ok:true, cat:'Firmas remotas KBA y entrega cifrada', t:'Encyro Pro activo para firmas electrónicas remotas con código SMS/KBA (Form 8879) y envío cifrado de copias 1040', d:'Cubierto con https://www.encyro.com/americamexmultiservices (TLS + AES-256 + KBA IRS).' },
+  { id:'intake', ok:true, cat:'Formulario y carga directa cifrada', t:'Formulario web con subida privada de W-2/IDs (bucket privado cifrado TLS/AES-256), SSN/banco cifrados y purga automática al capturar', d:'Cubierto por AmericaMex Hub (intake_envios + bucket privado intake-docs de solo escritura para clientes y borrado automático al pulsar «Ya capturé»).' },
   { id:'rbac', ok:true, cat:'Control de acceso', t:'Cuentas individuales con roles (Administrador vs Asociado) en AmericaMex Hub', d:'Cubierto: cada miembro entra con su propio correo y contraseña; reportes/usuarios bloqueados a Admin.' },
   { id:'ephemeral', ok:true, cat:'Analítica AI', t:'AmericaMex Analítica procesa PDFs, cartas y firmas QR de forma efímera (0 PII en disco)', d:'Cubierto: sesiones QR expiran en 30 min y los PDFs nunca se almacenan en servidor.' },
   { id:'bitlocker', ok:false, cat:'Cifrado en reposo (PC oficina)', t:'BitLocker (Windows Pro) o FileVault (Mac) activado en todas las PCs con TaxAct Pro', d:'IMPORTANTE: Encyro cifra al enviar, pero el disco local donde corre TaxAct Pro también debe estar cifrado.' },
@@ -10066,14 +10316,18 @@ function wispTextoOficial(cfg) {
     '   We evaluate foreseeable internal and external risks across our data lifecycle:',
     '   a) Tax Preparation Software (TaxAct Pro): Local workstations used to prepare',
     '      and e-file federal (IRS) and California (FTB) tax returns.',
-    '   b) Encrypted Client Portal (Encyro Pro — encyro.com/americamexmultiservices):',
-    '      Used for encrypted transmission of tax documents, W-2/1099 uploads, copies',
-    '      of tax returns, and remote KBA electronic signatures where required.',
-    '   c) AmericaMex Hub CRM & Intake Portal (Supabase HTTPS/TLS): Stores operational',
-    '      client contact records and billing. Sensitive intake fields (full SSN, bank',
-    '      details, dependents) are encrypted in transit and at rest, masked to last-4',
-    '      digits in the UI, require audited reveal, auto-hide in 5 minutes, clear',
-    '      clipboard in 30 seconds, and auto-purge within 48 hours or upon capture.',
+    '   b) Encrypted E-Signature & Delivery Portal (Encyro Pro — encyro.com/americamexmultiservices):',
+    '      Used for IRS-compliant remote KBA/SMS electronic signatures (Form 8879)',
+    '      and encrypted delivery of completed tax returns and client copies.',
+    '   c) AmericaMex Hub CRM & Encrypted Intake Portal (Supabase HTTPS/TLS + AES-256):',
+    '      Stores operational client contact records and billing. Sensitive intake',
+    '      fields (full SSN, bank details, dependents) are encrypted in transit and',
+    '      at rest, masked to last-4 digits in the UI, require audited reveal, auto-hide',
+    '      in 5 minutes, clear clipboard in 30 seconds, and auto-purge within 48 hours',
+    '      or upon capture. Client intake photos/PDFs (W-2, 1099, IDs) are uploaded to',
+    '      a private write-only dropbox bucket (intake-docs), accessible only to',
+    '      authenticated staff via short-lived signed URLs, merged locally for TaxAct',
+    '      SmartExtract, and purged automatically from cloud storage upon capture.',
     '   d) AmericaMex Analítica AI: Ephemeral in-memory processing for tax notice',
     '      analysis, PDF stamping, and in-office QR e-signing (30-min ephemeral token,',
     '      zero disk persistence of SSNs or client PDFs).',
@@ -10113,9 +10367,10 @@ function wispTextoOficial(cfg) {
     '7. DATA RETENTION & SECURE DISPOSAL',
     '   - IRS Form 8879 & Tax Return Copies: Retained securely for at least 3 years',
     '     (or longer as required by IRS / California FTB / CTEC rules).',
-    '   - Temporary Client Intake SSN / Bank Data: Purged immediately upon capture in',
-    '     TaxAct Pro or automatically purged after 48 hours.',
-    '   - Encyro Uploads: Downloaded to encrypted storage and cleared periodically.',
+    '   - Temporary Client Intake SSN / Bank Data & Uploaded Docs (intake-docs):',
+    '     Downloaded to encrypted local office storage / TaxAct Pro and purged',
+    '     immediately from cloud storage upon marking "Ya capturé" (or auto-purged).',
+    '   - Encyro Remote Signatures & Copies: Retained/cleared per IRS 3-year rule.',
     '   - Paper Disposal: Destroyed exclusively via cross-cut shredding.',
     '',
     '8. DATA THEFT & INCIDENT RESPONSE PLAN (IRS PUB. 4557 / FTC / CALIFORNIA)',
