@@ -1,7 +1,21 @@
-# Configuración Completa de WhatsApp Business — AmericaMex Tax & Multi-Services
+# Plan Pro de WhatsApp Business — AmericaMex Tax & Multi-Services
 
-> **Objetivo (Sesión en Oficina):** Dejar 100% configurado **WhatsApp Business** en 15 minutos con perfil profesional, mensaje de bienvenida, mensaje de ausencia, catálogo completo de **todos tus servicios** (Impuestos, ITIN, SENTRI, Apostillas, Traducciones, Doble Nacionalidad, Notary, PMB, Formularios/EDD) y **12 Respuestas Rápidas** (`/servicios`, `/estimado`, `/porque`, `/docs`, `/firma`, `/pago`, `/cita`, `/listo`, `/ubicacion`, `/notary`, `/pmb`, `/traduccion`).
-> **Nota para Antigravity en la PC de la oficina:** Al iniciar la sesión, pide a Delmar solo **2 datos** (su dato de **Zelle** y su link de **Square**, o tómalos de *Datos del negocio* en el Hub) para reemplazar `[TU ZELLE]` y `[TU LINK SQUARE]`, y guíalo paso a paso para cargar cada texto en **WhatsApp Business** (o ayúdale a cargarlo en WhatsApp Business Web si lo tiene abierto en pantalla).
+> **Objetivo:** Operar WhatsApp Business como oficina digital pro, **100% nativo oficial (cero bots piratas, cero riesgo de bloqueo)**, conectado directo con tu formulario cifrado (`americamextax.com/hub/formulario.html`) y tu Hub (`americamextax.com/hub/`).
+> **Nota para Antigravity en la PC de la oficina:** Al iniciar la sesión, pide a Delmar solo **2 datos** (su dato de **Zelle** y su link de **Square**) para reemplazar `[TU ZELLE]` y `[TU LINK SQUARE]`, y ayúdale a copiar y pegar paso a paso en **WhatsApp Business**.
+
+---
+
+## 0. Paso Cero — Tus 3 Candados de Seguridad (5 minutos · antes de tocar nada)
+1. **Copia de seguridad (Backup):** *Ajustes → Chats → Copia de seguridad → Guardar ahora* (déjalo automático diario).
+2. **Verificación en 2 pasos (PIN):** *Ajustes → Cuenta → Verificación en dos pasos* (pon un PIN de 6 dígitos para evitar robo de cuenta).
+3. **Regla Anti-Ban:** Nunca conectes bots piratas de terceros ni mandes spam/cadenas masivas a desconocidos. Usa solo funciones nativas de WhatsApp Business + `Mensajes de Hoy` del Hub uno por uno con clientes reales.
+
+---
+
+## Plan Anti-Estrés en 3 Días (10 min/día)
+- **Día 1 (5 min):** Backup + PIN 2 pasos + Perfil de Empresa + Bienvenida y Ausencia.
+- **Día 2 (10 min):** Cargar las **6 Respuestas Rápidas Estrella** (`/empezar`, `/carta`, `/estimado`, `/pago`, `/firma`, `/listo`).
+- **Día 3 (5 min):** Crear las **5 Etiquetas de Colores** + conectar PCs de la oficina en *Dispositivos vinculados* (hasta 4 equipos en el mismo número).
 
 ---
 
@@ -45,9 +59,77 @@ En este momento estamos fuera de horario de oficina (Lun–Jue 10:00am–5:00pm,
 
 ---
 
-## 4. Las 12 Respuestas Rápidas (Quick Replies — Impuestos + Todos tus Multiservicios)
+## 4. Respuestas Rápidas (Quick Replies)
 
-### 0) Atajo: `/servicios` (Cuando preguntan *"¿qué servicios hacen?"*)
+### ⭐ LAS 6 ESTRELLA (cárgalas primero — resuelven el 80% del día)
+
+#### 1) Atajo: `/empezar` (Nuevo cliente de impuestos, ITIN o trámite)
+```text
+¡Con mucho gusto te ayudamos! 👍
+
+Para iniciar tu trámite de forma segura (y cuidar tus datos y fotos con cifrado), llena este formulario en 2 minutos desde tu celular y sube ahí mismo tus documentos:
+🔒 https://americamextax.com/hub/formulario.html
+
+En cuanto nos llegue, lo revisamos y te confirmamos por aquí. ¡Gracias por tu confianza en AmericaMex!
+```
+
+#### 2) Atajo: `/carta` (Cuando dicen *"me llegó esta carta del IRS / migración, ¿qué onda?"*)
+```text
+Claro que sí 👍 Para cuidar tus datos (porque esas cartas traen información privada) y revisarla bien en el sistema, tómale foto y súbela aquí en 20 segundos (sin preguntas largas ni contraseñas):
+📩 https://americamextax.com/hub/formulario.html?s=carta
+
+En cuanto nos llegue la revisamos y te decimos qué significa y qué sigue.
+```
+
+#### 3) Atajo: `/estimado` (Filtro de $40 acreditables cuando preguntan cuánto les regresan)
+```text
+Hola 👋, con gusto revisamos tus documentos y te damos el cálculo real y exacto de tu reembolso o saldo antes de enviar nada al IRS.
+
+Para preparar el cálculo en sistema pedimos un depósito de $40 (por Zelle o tarjeta):
+✅ Si haces tus taxes con nosotros, esos $40 se descuentan completos de tu total (no pagas nada extra).
+✅ Si decides no presentarlos, cubren el tiempo de preparación y revisión profesional.
+
+Datos para apartar tu revisión:
+🏦 Zelle: [TU ZELLE]
+💳 Tarjeta: [TU LINK SQUARE]
+
+En cuanto quede, mándame captura y sube tus datos y fotos aquí de forma segura:
+🔒 https://americamextax.com/hub/formulario.html
+```
+
+#### 4) Atajo: `/pago` (Cobro limpio de anticipo o saldo)
+```text
+Hola 👋, le recordamos su saldo pendiente de $[MONTO] en AmericaMex Tax & Multi-Services.
+
+Puede liquidar fácilmente por:
+🏦 Zelle: [TU ZELLE]
+💳 Tarjeta en línea: [TU LINK SQUARE]
+📍 O en oficina (516 E San Ysidro Blvd).
+
+Si ya realizó su pago, ignore este mensaje. ¡Gracias!
+```
+
+#### 5) Atajo: `/firma` (Trámite listo para firma en oficina o Encyro 8879 remoto)
+```text
+Hola 👋, ya está listo su trámite/declaración en AmericaMex Tax. Solo falta su firma para enviarlo.
+
+📍 Oficina: 516 E San Ysidro Blvd (Lun–Jue 10am–5pm)
+¿Cuándo gusta pasar o prefiere que le mandemos el enlace seguro (Encyro con código a su celular) para firmar a distancia?
+```
+
+#### 6) Atajo: `/listo` (Cierre feliz + reseña 5★ en Google → luego Archivar chat)
+```text
+¡Buenas noticias! 🎉 Su trámite/declaración ya quedó listo/aceptado en AmericaMex Tax.
+
+Muchas gracias por su confianza. Si le gustó nuestro servicio, nos ayuda muchísimo con una reseña de 5★ aquí:
+⭐ https://g.page/r/CcMC1fDLyF_eEBM/review
+```
+
+---
+
+### 📂 RESPALDO Y MULTISERVICIOS (cárgalas en cuanto puedas)
+
+#### 7) Atajo: `/servicios` (Cuando preguntan *"¿qué servicios hacen?"*)
 ```text
 En AmericaMex Tax & Multi-Services te ayudamos con:
 
@@ -64,67 +146,28 @@ En AmericaMex Tax & Multi-Services te ayudamos con:
 ¿Con cuál te ayudamos hoy?
 ```
 
-### 1) Atajo: `/estimado`
-```text
-Hola 👋, con gusto revisamos tus documentos y te damos el cálculo real y exacto de tu reembolso o saldo antes de enviar nada al IRS.
-
-Para preparar el cálculo en sistema pedimos un depósito de $40 (por Zelle o tarjeta):
-✅ Si haces tus taxes con nosotros, esos $40 se descuentan completos de tu total (no pagas nada extra).
-✅ Si decides no presentarlos, cubren el tiempo de preparación y revisión profesional.
-
-Datos para apartar tu revisión:
-🏦 Zelle: [TU ZELLE]
-💳 Tarjeta: [TU LINK SQUARE]
-
-En cuanto quede, mándame captura y tus documentos completos para darte tu resultado. ¡Gracias!
-```
-
-### 2) Atajo: `/porque`
+#### 8) Atajo: `/porque` (Si preguntan por qué los $40 del estimado)
 ```text
 Porque nosotros no damos números al tanteo para engancharte: para decirte una cantidad real y legal tenemos que capturar tu declaración completa en sistema y revisar cada crédito.
 
 Los $40 no son un cobro extra — se te descuentan al 100% al terminar tus taxes con nosotros. Así garantizamos que cada cliente reciba atención seria y rápida.
 ```
 
-### 3) Atajo: `/docs`
+#### 9) Atajo: `/docs` (Pedir hoja faltante cifrada)
 ```text
-Hola 👋, le saluda AmericaMex Tax & Multi-Services. Para avanzar con su trámite solo nos falta: [escribir documento]. Puede enviarlo por aquí o traerlo a oficina (516 E San Ysidro Blvd). ¡Gracias!
+Hola 👋, le saluda AmericaMex Tax & Multi-Services. Para avanzar con su trámite solo nos falta: [escribir documento].
+
+Puede subir la foto de forma segura en 20 segundos aquí:
+📩 https://americamextax.com/hub/formulario.html?s=carta
+O traerlo a oficina (516 E San Ysidro Blvd). ¡Gracias!
 ```
 
-### 4) Atajo: `/firma`
-```text
-Hola 👋, ya está listo su trámite/declaración en AmericaMex Tax. Solo falta su firma para enviarlo.
-
-📍 Oficina: 516 E San Ysidro Blvd (Lun–Jue 10am–5pm)
-¿Cuándo gusta pasar o prefiere que le mandemos el enlace para firmar desde su celular?
-```
-
-### 5) Atajo: `/pago`
-```text
-Hola 👋, le recordamos su saldo pendiente de $[MONTO] en AmericaMex Tax & Multi-Services.
-
-Puede liquidar fácilmente por:
-🏦 Zelle: [TU ZELLE]
-💳 Tarjeta en línea: [TU LINK SQUARE]
-📍 O en oficina (516 E San Ysidro Blvd).
-
-Si ya realizó su pago, ignore este mensaje. ¡Gracias!
-```
-
-### 6) Atajo: `/cita`
+#### 10) Atajo: `/cita`
 ```text
 Hola 👋, le confirmamos su cita en AmericaMex Tax & Multi-Services (516 E San Ysidro Blvd, San Ysidro, CA) el día [DÍA] a las [HORA]. Por favor confírmenos con un «Sí» si nos acompaña. ¡Lo esperamos!
 ```
 
-### 7) Atajo: `/listo`
-```text
-¡Buenas noticias! 🎉 Su trámite/declaración ya quedó listo/aceptado en AmericaMex Tax.
-
-Muchas gracias por su confianza. Si le gustó nuestro servicio, nos ayuda muchísimo con una reseña de 5★ aquí:
-⭐ https://g.page/r/CcMC1fDLyF_eEBM/review
-```
-
-### 8) Atajo: `/ubicacion`
+#### 11) Atajo: `/ubicacion`
 ```text
 📍 AmericaMex Tax & Multi-Services
 516 E San Ysidro Blvd, San Ysidro, CA 92173
@@ -134,7 +177,7 @@ Muchas gracias por su confianza. Si le gustó nuestro servicio, nos ayuda muchí
 📅 Citas: https://cal.com/americamex-vv9s4r
 ```
 
-### 9) Atajo: `/notary` (California Notary Public)
+#### 12) Atajo: `/notary` (California Notary Public)
 ```text
 🖊️ Servicio de California Notary Public en AmericaMex:
 • Tarifa oficial estatal: $15 por firma notarizada.
@@ -143,7 +186,7 @@ Muchas gracias por su confianza. Si le gustó nuestro servicio, nos ayuda muchí
 📅 Si gustas apartar hora: https://cal.com/americamex-vv9s4r
 ```
 
-### 10) Atajo: `/pmb` (Buzón Postal Privado / tipo P.O. Box)
+#### 13) Atajo: `/pmb` (Buzón Postal Privado / tipo P.O. Box)
 ```text
 📬 Buzón Postal Privado (PMB) en San Ysidro, CA:
 • 6 meses: $75
@@ -154,14 +197,15 @@ Muchas gracias por su confianza. Si le gustó nuestro servicio, nos ayuda muchí
 ¿Te gustaría que te revisemos disponibilidad hoy?
 ```
 
-### 11) Atajo: `/traduccion` (Traducciones, Apostillas y Doble Nacionalidad)
+#### 14) Atajo: `/traduccion` (Traducciones, Apostillas y Doble Nacionalidad)
 ```text
 📝 Con gusto te cotizamos tu traducción certificada, apostilla o doble nacionalidad mexicana:
 • Traducciones certificadas (ES ↔ EN): desde $50
 • Apostilla + Traducción: desde $160
 • Doble nacionalidad mexicana: desde $460
 
-Mándanos por aquí una foto clara de tu documento (acta, licencia, escritura, etc.) y te confirmamos el total exacto y tiempo de entrega. ¡Gracias!
+Sube una foto clara de tu documento aquí en 20 segundos (cifrado) y te confirmamos el total exacto y tiempo de entrega:
+📩 https://americamextax.com/hub/formulario.html?s=carta
 ```
 
 ---
@@ -183,5 +227,14 @@ Mándanos por aquí una foto clara de tu documento (acta, licencia, escritura, e
 1. 🔴 **Falta Pago / Anticipo**
 2. 🟡 **Faltan Documentos**
 3. 🔵 **Listo para Firma / Entrega**
-4. 🟢 **Listo / Terminado** *(y Archivar chat)*
+4. 🟢 **Listo / Terminado** *(mandar `/listo` y Archivar chat para mantener bandeja limpia)*
 5. 🟣 **Cliente Nuevo / Cotización**
+
+---
+
+## 7. Ideas de Estados de WhatsApp (2 por semana · $0 publicidad)
+1. *«¿Te llegó la Forma 1095-A de Covered California? No hagas tus taxes sin ella o el IRS los rechaza. Escríbenos aquí y te ayudamos 📲»*
+2. *«¿Sin tiempo de venir a oficina? Haz tus taxes 100% desde tu celular en 2 minutos con AmericaMex (San Ysidro): americamextax.com/hub/formulario.html 📲»*
+3. *«¿Te llegó una carta del IRS o migración y no sabes qué dice? Tómale foto y mándala segura en 20 seg: americamextax.com/hub/formulario.html?s=carta»*
+4. *«¿Necesitas ITIN sin mandar tu pasaporte original al IRS? Somos Agente Certificador (CAA) en San Ysidro. Mándanos mensaje.»*
+5. *«Traducciones certificadas, apostillas, California Notary ($15) y buzones PMB disponibles hoy en San Ysidro 📍»*
