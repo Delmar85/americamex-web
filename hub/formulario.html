@@ -170,6 +170,7 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
       <label data-t="tel"></label><input id="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="(619) 555-0000">
       <label><span data-t="correo"></span> <span class="op" data-t="opc"></span></label><input id="correo" type="email" inputmode="email" autocomplete="email">
       <div class="noTax">
+        <label><span data-t="nac"></span> <span class="op" data-t="opc"></span></label><input id="nacimientoNoTax" type="date" autocomplete="bday">
         <label id="lblNoTax" data-t="coment2"></label>
         <textarea id="coment2" rows="3"></textarea>
       </div>
@@ -415,7 +416,7 @@ const T = {
   p2a:'Tu lista exacta de documentos',p2a_sub:'Marca los que vas a subir (opcional):',
   p2b:'Sube tus fotos en Encyro con este nombre',copiarNom:'📋 Copiar',copiado:'¡Copiado!',
   subir:'🔒 1. Abrir Encyro para subir documentos',
-  encTip:'Se abrirá Encyro en una pestaña nueva (tu nombre ya queda copiado). Cuando veas el aviso verde de enviado en Encyro, regresa a esta pestaña y toca el botón verde de abajo.',
+  encTip:'Se abrirá Encyro en una pestaña nueva (tu nombre ya queda copiado). Cuando veas el letrero verde «Sent successfully» en Encyro, CIERRA esa pestaña para regresar aquí y toca el botón verde de abajo.',
   encVolvio:'👋 ¡Bienvenido de vuelta! Si ya te salió el aviso verde en Encyro, toca el botón verde de abajo para finalizar.',
   p2c:'Confirma que ya terminaste',
   btnListoDocs:'✅ 2. ¡Listo! Ya subí mis documentos →',
@@ -497,7 +498,7 @@ const T = {
   p2a:'Your exact document checklist',p2a_sub:'Check off items you plan to upload (optional):',
   p2b:'Upload to Encyro under this name',copiarNom:'📋 Copy',copiado:'Copied!',
   subir:'🔒 1. Open Encyro to upload documents',
-  encTip:'Encyro opens in a new tab (your name is copied automatically). Once you see the green upload confirmation in Encyro, come back here and tap the green button below.',
+  encTip:'Encyro opens in a new tab (your name is copied automatically). Once you see the green "Sent successfully" box in Encyro, CLOSE that tab to return here and tap the green button below.',
   encVolvio:'👋 Welcome back! If Encyro showed the green uploaded message, tap the green button below to finish.',
   p2c:'Confirm you are all done',
   btnListoDocs:'✅ 2. Done! I uploaded my documents →',
@@ -540,7 +541,7 @@ const T = {
 const Q = new URLSearchParams(location.search);
 let L = (Q.get('l') || (navigator.language || 'es')).slice(0, 2) === 'en' ? 'en' : 'es';
 const SEGURO = Q.get('seguro') === '1';
-const COMPLETO = Q.get('c') === '1';
+const COMPLETO = Q.get('publico') !== '1';
 const $ = id => document.getElementById(id);
 const BORR = 'amx_form_borrador4', ENV = 'amx_form_enviado4';
 let serv = '', civil = '', tieneDeps = '', quiereBanco = '', paso = 0, nombreEnviado = '';
@@ -756,7 +757,7 @@ async function enviar() {
     body = {
       accion: 'enviar', idioma: L, web: $('web').value,
       nombre: $('nombre').value.trim(), nombre2: $('nombre2').value, apellidos: $('apellidos').value, sufijo: $('sufijo').value,
-      nacimiento: $('nacimiento').value, telefono: $('telefono').value, correo: $('correo').value, ocupacion: $('ocupacion').value,
+      nacimiento: esTax() ? $('nacimiento').value : $('nacimientoNoTax').value, telefono: $('telefono').value, correo: $('correo').value, ocupacion: $('ocupacion').value,
       servicio: SERV_DB[serv] || 'otro',
       dirCalle: $('dirCalle').value, dirApto: $('dirApto').value, dirCiudad: $('dirCiudad').value, dirEstado: $('dirEstado').value, dirZip: $('dirZip').value,
       ssn: COMPLETO && esTax() ? $('ssnT').value.replace(/\D/g, '') : '',
@@ -924,7 +925,7 @@ $('yaDocs').onclick = () => { let env = null; try { env = JSON.parse(localStorag
 $('yaOtro').onclick = () => { try { localStorage.removeItem(ENV); localStorage.removeItem(BORR); } catch (x) {} $('yaEnviado').style.display = 'none'; };
 
 /* ----- borrador (sin datos sensibles) ----- */
-const CAMPOS = ['nombre', 'nombre2', 'apellidos', 'sufijo', 'nacimiento', 'telefono', 'correo', 'ocupacion', 'dirCalle', 'dirApto', 'dirCiudad', 'dirEstado', 'dirZip', 'espNombre', 'espApellidos', 'espNac', 'espOcup', 'coment', 'coment2'];
+const CAMPOS = ['nombre', 'nombre2', 'apellidos', 'sufijo', 'nacimiento', 'nacimientoNoTax', 'telefono', 'correo', 'ocupacion', 'dirCalle', 'dirApto', 'dirCiudad', 'dirEstado', 'dirZip', 'espNombre', 'espApellidos', 'espNac', 'espOcup', 'coment', 'coment2'];
 function guardarBorrador() {
   if (SEGURO) return;
   const o = { serv, civil, tieneDeps, quiereBanco, paso, iy: $('itinYo').checked, ie: $('espItin').checked, formas: [...taxFormas], dd: [$('ddVivio').checked, $('ddPrueba').checked, $('ddNadie').checked] };
