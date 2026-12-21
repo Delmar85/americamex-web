@@ -874,7 +874,7 @@ body.sin-red .app{padding-top:38px}
       <button type="button" onclick="window.open('../index.html','_blank','noopener')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Página Web</button>
     </nav>
     <div class="side-foot">
-      <div class="ver" id="hubVer">AmericaMex Hub · v35</div>
+      <div class="ver" id="hubVer">AmericaMex Hub · v36</div>
       <div class="user-row">
         <div class="avatar" id="userInitial">D</div>
         <div class="who"><b id="userName">Usuario</b><span id="userRol" class="rol-tag">Asociado</span></div>
@@ -1150,6 +1150,7 @@ body.sin-red .app{padding-top:38px}
             <option value="renovacion">💳 Renovación Mica</option>
             <option value="ciudadania">🇺🇸 Ciudadanía</option>
             <option value="migracion">👨‍👩‍👧 Migración / Petición</option>
+            <option value="carta">📩 Carta / Doc rápido</option>
             <option value="otro">📂 General / Otro</option>
           </select>
           <span class="count" id="solContador"></span>
@@ -1411,6 +1412,7 @@ body.sin-red .app{padding-top:38px}
         <option value="renovacion">💳 Renovación de Mica (I-90)</option>
         <option value="ciudadania">🇺🇸 Ciudadanía (N-400)</option>
         <option value="migracion">👨‍👩‍👧 Petición Familiar / SENTRI</option>
+        <option value="carta">📩 Solo subir carta o documento (20 seg)</option>
         <option value="otro">📂 Trámite General</option>
       </select></div>
       <div class="f"><label for="sqLang">Idioma con el que abre</label><select id="sqLang" onchange="solQR()"><option value="es">Español</option><option value="en">English</option></select></div>
@@ -8731,7 +8733,8 @@ function solMeta(s) {
   const tiene1095 = formas.some(f => /1095/i.test(f));
   const tiene1099 = formas.some(f => /1099|negocio/i.test(f));
   let tipoClave = (s && s.servicio) || 'otro';
-  if (/renovaci[oó]n|i-90|mica/i.test(tramite)) tipoClave = 'renovacion';
+  if (/carta|documento r[aá]pido/i.test(tramite)) tipoClave = 'carta';
+  else if (/renovaci[oó]n|i-90|mica/i.test(tramite)) tipoClave = 'renovacion';
   else if (/ciudadan[ií]a|n-400/i.test(tramite)) tipoClave = 'ciudadania';
   let precioSug = '';
   if (s && s.servicio === 'itin') precioSug = 'Desde $225 (ITIN + 1040 CAA)';
@@ -9476,7 +9479,7 @@ document.addEventListener('keydown', e => {
 /* =====================================================================
    v28 · PROTECCIONES (a prueba de errores) + CONTROL DEL NEGOCIO
    ===================================================================== */
-const HUB_VERSION = 'v35';
+const HUB_VERSION = 'v36';
 
 /* ---------- 1) Errores inesperados y falta de internet ---------- */
 let _ultAvisoErr = 0;

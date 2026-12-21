@@ -150,7 +150,22 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
         <button type="button" data-v="ciudadania"><i>🇺🇸</i><span><span data-t="o_ciu"></span><small data-t="o_ciu_s"></small></span></button>
         <button type="button" data-v="migracion"><i>👨‍👩‍👧</i><span><span data-t="o_mig"></span><small data-t="o_mig_s"></small></span></button>
         <button type="button" data-v="otro"><i>📂</i><span><span data-t="o_otro"></span><small data-t="o_otro_s"></small></span></button>
+        <button type="button" data-v="carta"><i>📩</i><span><span data-t="o_carta"></span><small data-t="o_carta_s"></small></span></button>
       </div>
+    </div>
+
+    <!-- modo ultra-rápido: solo subir una carta o documento (1 pantalla · 20 seg) -->
+    <div class="paso" data-p="carta">
+      <div class="badge-serv" data-t="b_carta"></div>
+      <h2 data-t="qcarta"></h2><p class="s" data-t="qcartas"></p>
+      <div class="g2">
+        <div><label data-t="nombre"></label><input id="cartaNombre" autocomplete="given-name"></div>
+        <div><label data-t="apellidos"></label><input id="cartaApellidos" autocomplete="family-name"></div>
+      </div>
+      <label data-t="tel"></label><input id="cartaTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(619) 555-0000">
+      <div id="uploadSlotCarta" style="margin-top:14px"></div>
+      <label style="margin-top:14px"><span data-t="cartaNotaLbl"></span> <span class="op" data-t="opc"></span></label>
+      <textarea id="cartaNota" rows="2" data-ph="ph_carta"></textarea>
     </div>
 
     <!-- 1 · nombre y contacto -->
@@ -200,6 +215,11 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
         <button type="button" class="chip-btn" data-f="mexico"><span class="ic">🇲🇽</span><span><span data-t="f_mx"></span><small data-t="f_mx_s"></small></span></button>
         <button type="button" class="chip-btn" data-f="atrasados"><span class="ic">🗓️</span><span><span data-t="f_atr"></span><small data-t="f_atr_s"></small></span></button>
         <button type="button" class="chip-btn" data-f="cripto"><span class="ic">📈</span><span><span data-t="f_crip"></span><small data-t="f_crip_s"></small></span></button>
+        <button type="button" class="chip-btn" data-f="otros"><span class="ic">📎</span><span><span data-t="f_otros"></span><small data-t="f_otros_s"></small></span></button>
+      </div>
+      <div id="extraFormaWrap" style="display:none;margin-top:12px">
+        <label><span data-t="f_otros_lbl"></span> <span class="op" data-t="opc"></span></label>
+        <input id="extraFormaTxt" autocomplete="off" data-ph="ph_otros">
       </div>
       <div class="note am" id="aviso1095" style="display:none" data-t="aviso1095"></div>
     </div>
@@ -285,24 +305,28 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
       <h2 data-t="qdocs"></h2><p class="s" data-t="qdocss"></p>
       <ul class="docs-mini" id="docsSugeridos"></ul>
 
-      <input type="file" id="inpFiles" accept="image/*,application/pdf" multiple style="display:none">
-      <input type="file" id="inpCam" accept="image/*" capture="environment" style="display:none">
+      <div id="uploadSlotDocs">
+        <div id="uploadWidget">
+          <input type="file" id="inpFiles" accept="image/*,application/pdf" multiple style="display:none">
+          <input type="file" id="inpCam" accept="image/*" capture="environment" style="display:none">
 
-      <div class="dropzone" id="dropzone">
-        <div class="ic">📷</div>
-        <b data-t="dzTitle"></b>
-        <small data-t="dzSub"></small>
-      </div>
-      <div class="up-btns">
-        <button type="button" class="cam" id="btnCam" data-t="btnCam"></button>
-        <button type="button" id="btnPick" data-t="btnPick"></button>
-      </div>
+          <div class="dropzone" id="dropzone">
+            <div class="ic">📷</div>
+            <b data-t="dzTitle"></b>
+            <small data-t="dzSub"></small>
+          </div>
+          <div class="up-btns">
+            <button type="button" class="cam" id="btnCam" data-t="btnCam"></button>
+            <button type="button" id="btnPick" data-t="btnPick"></button>
+          </div>
 
-      <div class="file-grid" id="fileGrid"></div>
+          <div class="file-grid" id="fileGrid"></div>
 
-      <div class="up-prog" id="upProg">
-        <span id="upProgTxt">Subiendo…</span>
-        <div class="up-prog-bar"><i id="upProgBar"></i></div>
+          <div class="up-prog" id="upProg">
+            <span id="upProgTxt">Subiendo…</span>
+            <div class="up-prog-bar"><i id="upProgBar"></i></div>
+          </div>
+        </div>
       </div>
 
       <p class="s" style="margin:12px 0 0;font-size:12.5px;text-align:center" data-t="docsOpcional"></p>
@@ -356,7 +380,7 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
     </div>
   </div>
 
-  <div class="pie">🔒 <span data-t="pie"></span> · v5</div>
+  <div class="pie">🔒 <span data-t="pie"></span> · v6</div>
 </div>
 
 <script>
@@ -366,14 +390,15 @@ const STORAGE_BUCKET = 'intake-docs';
 const WA_OFICINA = '16194964759';
 const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt3ZWJpZHNvZXlmZ3d0eWhvZW5pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEyMTM3NTgsImV4cCI6MjEwNjc4OTc1OH0.vD1Mt8VosqFStyrxTCaprQ3Ekzvpi-ZwlFa5aTGLSUw';
 
-const SERV_DB = { impuestos: 'impuestos', itin: 'itin', renovacion: 'migracion', ciudadania: 'migracion', migracion: 'migracion', otro: 'otro' };
+const SERV_DB = { impuestos: 'impuestos', itin: 'itin', renovacion: 'migracion', ciudadania: 'migracion', migracion: 'migracion', otro: 'otro', carta: 'otro' };
 const SERV_TAG = {
   impuestos: 'Impuestos',
   itin: 'ITIN + Declaración',
   renovacion: 'Renovación de Mica (I-90)',
   ciudadania: 'Ciudadanía (N-400)',
   migracion: 'Petición Familiar / Migración / SENTRI',
-  otro: 'Trámite General'
+  otro: 'Trámite General',
+  carta: 'Carta / Documento rápido'
 };
 
 const T = {
@@ -385,6 +410,10 @@ const T = {
   o_ciu:'Ciudadanía (N-400)',o_ciu_s:'Solicitud de naturalización de EE. UU.',
   o_mig:'Petición Familiar / SENTRI',o_mig_s:'Pedir esposo(a), hijos, padres o SENTRI',
   o_otro:'Trámite General / Otro',o_otro_s:'Apostilla, traducción, notary, P.O. Box, DMV…',
+  o_carta:'Solo enviar una carta o documento',o_carta_s:'Carta del IRS, migración o foto suelta · 20 seg',
+  b_carta:'📩 Envío rápido · 20 seg',qcarta:'Sube tu carta o documento',qcartas:'Sin preguntas largas: solo tu nombre, teléfono y la foto (cifrado directo a AmericaMex).',
+  cartaNotaLbl:'¿De qué es la carta o qué duda tienes?',ph_carta:'Ej. Me llegó esta carta del IRS / FTB / migración y quiero saber qué significa…',
+  faltaDocCarta:'Toma foto o elige al menos una foto o PDF de tu carta o documento.',
   q1:'¿Cómo te llamas?',q1s:'Tal como aparece en tu identificación.',nombre:'Primer nombre *',nombre2:'Segundo nombre',apellidos:'Apellidos *',extraNom:'+ Agregar segundo nombre o Sr./Jr.',tel:'Teléfono o WhatsApp *',correo:'Correo electrónico',
   q1b:'Tus datos fiscales',q1bs:'Viajan 100% cifrados directo a la oficina de AmericaMex.',nac:'Fecha de nacimiento',ocup:'¿En qué trabajas?',ph_ocup:'Ej. Construcción, chofer, ventas, ama de casa…',
   coment2:'Cuéntanos brevemente tu trámite',
@@ -403,6 +432,8 @@ const T = {
   f_mx:'Ingresos en México',f_mx_s:'Trabajo o renta en MX',
   f_atr:'Años anteriores',f_atr_s:'Taxes atrasados o 1040-X',
   f_crip:'Cripto / Acciones',f_crip_s:'1099-B / Robinhood / Coinbase',
+  f_otros:'Otro / Documento extra',f_otros_s:'Retiro, intereses, carta u otro',
+  f_otros_lbl:'¿Qué documento extra tienes?',ph_otros:'Ej. 1099-R retiro, 1099-INT banco, donaciones, carta del IRS…',
   aviso1095:'⚠️ Importante: si tuviste Covered California, el IRS rechaza la declaración si falta la Forma 1095-A. Te la pondremos primero en tu lista.',
   q2:'¿Cuál es tu dirección?',q2s:'Donde recibes tu correo y la que irá en tu declaración.',dir:'Calle y número',apto:'Apto / Suite',ciudad:'Ciudad',estado:'Estado',zip:'Código postal (ZIP)',
   q3a:'¿Cuál es tu estado civil?',q3as:'Toca una opción.',o_sol:'Soltero(a)',o_cas:'Casado(a)',o_jef:'Soltero(a) con hijos',o_viu:'Viudo(a)',
@@ -444,6 +475,7 @@ const T = {
   d_des:'Forma 1099-G de desempleo (EDD)',
   d_mx:'Comprobantes de ingresos o impuestos pagados en México',
   d_crip:'Estado anual 1099-B / resumen de acciones o cripto',
+  d_extras:'Otros documentos extras que quieras incluir (retiro, intereses, cartas, etc.)',
   d_ant:'Declaración del año pasado (si la tienes a la mano)',
   d_pas:'Pasaporte vigente de quien necesita ITIN (original para revisión CAA)',
   d_ren:'Tu Mica (Green Card) frente y vuelta + ID o pasaporte vigente',
@@ -463,6 +495,10 @@ const T = {
   o_ciu:'U.S. Citizenship (N-400)',o_ciu_s:'Naturalization application paperwork',
   o_mig:'Family Petition / SENTRI',o_mig_s:'Spouse, children, parents or SENTRI',
   o_otro:'General / Other Service',o_otro_s:'Apostille, translation, notary, P.O. Box, DMV…',
+  o_carta:'Just send a letter or document',o_carta_s:'IRS/USCIS letter or quick photo · 20 sec',
+  b_carta:'📩 Quick upload · 20 sec',qcarta:'Upload your letter or document',qcartas:'No long questions: just your name, phone, and photo (encrypted straight to AmericaMex).',
+  cartaNotaLbl:'What is this letter about or what is your question?',ph_carta:'Ex. I received this IRS / FTB / USCIS letter and want to know what it means…',
+  faltaDocCarta:'Please take a photo or choose at least one image or PDF to send.',
   q1:'What is your name?',q1s:'As shown on your ID.',nombre:'First name *',nombre2:'Middle name',apellidos:'Last name(s) *',extraNom:'+ Add middle name or Sr./Jr.',tel:'Phone or WhatsApp *',correo:'Email',
   q1b:'Your tax details',q1bs:'Sent 100% encrypted directly to the AmericaMex office.',nac:'Date of birth',ocup:'What is your job?',ph_ocup:'Ex. Construction, driver, sales, homemaker…',
   coment2:'Tell us briefly what you need',
@@ -481,6 +517,8 @@ const T = {
   f_mx:'Income in Mexico',f_mx_s:'Work or rent in MX',
   f_atr:'Prior Years',f_atr_s:'Back taxes or 1040-X',
   f_crip:'Crypto / Stocks',f_crip_s:'1099-B / Robinhood / Coinbase',
+  f_otros:'Other / Extra Document',f_otros_s:'Retirement, interest, letter, other',
+  f_otros_lbl:'What extra document do you have?',ph_otros:'Ex. 1099-R retirement, 1099-INT bank, donations, IRS letter…',
   aviso1095:'⚠️ Important: if you had Covered California, the IRS rejects the return without Form 1095-A. We will place it first on your list.',
   q2:'What is your mailing address?',q2s:'The address that goes on your tax return.',dir:'Street address',apto:'Apt / Suite',ciudad:'City',estado:'State',zip:'ZIP code',
   q3a:'What is your marital status?',q3as:'Tap one option.',o_sol:'Single',o_cas:'Married',o_jef:'Single with children',o_viu:'Widowed',
@@ -522,6 +560,7 @@ const T = {
   d_des:'Form 1099-G unemployment statement',
   d_mx:'Records of income or taxes paid in Mexico',
   d_crip:'1099-B stock or crypto annual statement',
+  d_extras:'Any other extra documents you want to include (retirement, interest, letters, etc.)',
   d_ant:'Last year\'s tax return (if available)',
   d_pas:'Valid passport of anyone needing an ITIN',
   d_ren:'Green Card (front & back) + valid ID or passport',
@@ -550,7 +589,9 @@ let finDatos = null;
 const esTax = () => serv === 'impuestos' || serv === 'itin';
 const pasos = () => SEGURO
   ? ['seguro']
-  : (esTax() ? ['serv', 'tu', 'taxinfo', 'formas', 'dir', 'civil', 'fam'].concat(COMPLETO ? ['banco'] : []).concat(['docs']) : ['serv', 'tu', 'docs']);
+  : (serv === 'carta'
+    ? ['serv', 'carta']
+    : (esTax() ? ['serv', 'tu', 'taxinfo', 'formas', 'dir', 'civil', 'fam'].concat(COMPLETO ? ['banco'] : []).concat(['docs']) : ['serv', 'tu', 'docs']));
 const tx = k => T[L][k];
 
 function actualizarDD() {
@@ -574,6 +615,7 @@ function buildDocKeys() {
     if (fs.has('desempleo')) l.push({ k: 'd_des' });
     if (fs.has('mexico')) l.push({ k: 'd_mx' });
     if (fs.has('cripto')) l.push({ k: 'd_crip' });
+    if (fs.has('otros')) l.push({ k: 'd_extras' });
     l.push({ k: 'd_ant' });
   } else if (serv === 'renovacion') l.push({ k: 'd_ren', req: true });
   else if (serv === 'ciudadania') l.push({ k: 'd_ciu', req: true });
@@ -658,17 +700,22 @@ function pintar() {
   document.querySelectorAll('#ynBanco button').forEach(b => b.classList.toggle('on', b.dataset.v === quiereBanco));
   document.querySelectorAll('#taxChips button').forEach(b => b.classList.toggle('on', taxFormas.has(b.dataset.f)));
   $('aviso1095').style.display = taxFormas.has('1095a') ? 'block' : 'none';
+  if ($('extraFormaWrap')) $('extraFormaWrap').style.display = taxFormas.has('otros') ? 'block' : 'none';
   $('espWrap').style.display = civil === 'casado' ? 'block' : 'none';
   $('depsArea').style.display = tieneDeps === 'si' ? 'block' : 'none';
   $('bancoFields').style.display = quiereBanco === 'si' ? 'block' : 'none';
   $('badgeServ').textContent = SERV_TAG[serv] || '';
   $('badgeServ').style.display = serv ? 'inline-flex' : 'none';
   if ($('nombre2').value || $('sufijo').value) $('extraNomWrap').style.display = 'block';
-  if (!esTax()) {
+  if (!esTax() && serv !== 'carta') {
     const phMap = { renovacion: 'ph_ren', ciudadania: 'ph_ciu', migracion: 'ph_mig', otro: 'ph_otro' };
     $('coment2').placeholder = tx(phMap[serv] || 'ph_otro');
   }
+  const uw = $('uploadWidget');
+  if (id === 'carta' && uw && $('uploadSlotCarta') && uw.parentNode !== $('uploadSlotCarta')) $('uploadSlotCarta').appendChild(uw);
+  if (id === 'docs' && uw && $('uploadSlotDocs') && uw.parentNode !== $('uploadSlotDocs')) $('uploadSlotDocs').appendChild(uw);
   if (id === 'docs') { pintarSugeridos(); pintarArchivos(); }
+  if (id === 'carta') { pintarArchivos(); }
   actualizarDD();
   $('atras').style.display = paso > 0 ? '' : 'none';
   $('nav').style.display = id === 'serv' ? 'none' : 'flex';
@@ -725,6 +772,7 @@ function fmtSsn(el) { const d = el.value.replace(/\D/g, '').slice(0, 9); el.valu
 function fmtTel(el) { const d = el.value.replace(/\D/g, ''); if (el.value.trim().startsWith('+') || d.length > 10) return; el.value = d.length > 6 ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : (d.length > 3 ? '(' + d.slice(0, 3) + ') ' + d.slice(3) : d); }
 ['ssn', 'ssnT', 'espSsn'].forEach(i => $(i).addEventListener('input', e => fmtSsn(e.target)));
 $('telefono').addEventListener('input', e => fmtTel(e.target));
+$('cartaTel').addEventListener('input', e => fmtTel(e.target));
 
 function addDep(x) {
   x = x || {};
@@ -759,6 +807,12 @@ function valida(id) {
     if (!$('apellidos').value.trim()) return error(tx('faltaAp'), $('apellidos'));
     if ($('telefono').value.replace(/\D/g, '').length < 10) return error(tx('faltaTel'), $('telefono'));
   }
+  if (id === 'carta') {
+    if (!$('cartaNombre').value.trim()) return error(tx('falta'), $('cartaNombre'));
+    if (!$('cartaApellidos').value.trim()) return error(tx('faltaAp'), $('cartaApellidos'));
+    if ($('cartaTel').value.replace(/\D/g, '').length < 10) return error(tx('faltaTel'), $('cartaTel'));
+    if (!selectedFiles.length) return error(tx('faltaDocCarta'));
+  }
   if (id === 'taxinfo' && COMPLETO && !ssnOk($('ssnT'))) return error(tx('errSsn'), $('ssnT'));
   if (id === 'civil' && COMPLETO && civil === 'casado' && !ssnOk($('espSsn'))) return error(tx('errSsn'), $('espSsn'));
   if (id === 'fam' && COMPLETO) {
@@ -771,6 +825,7 @@ function valida(id) {
 function nombreCompleto() {
   if (nombreEnviado) return nombreEnviado;
   if (SEGURO) return $('segNombre').value.trim();
+  if (serv === 'carta') return [$('cartaNombre').value, $('cartaApellidos').value].map(x => String(x || '').trim()).filter(Boolean).join(' ');
   return [$('nombre').value, $('nombre2').value, $('apellidos').value, $('sufijo').value].map(x => String(x || '').trim()).filter(Boolean).join(' ');
 }
 $('atras').onclick = () => irPaso(Math.max(0, paso - 1));
@@ -830,7 +885,7 @@ async function subirDocumentosDirectos(folderCode) {
   return { ok, fail };
 }
 
-const FORMA_LABELS = { w2:'W-2', '1099':'1099/Negocio', '1095a':'1095-A Covered CA', guarderia:'Guardería', escuela:'1098-T Universidad', casa:'1098 Casa', desempleo:'1099-G Desempleo', mexico:'Ingresos México', atrasados:'Años anteriores', cripto:'Cripto/Acciones' };
+const FORMA_LABELS = { w2:'W-2', '1099':'1099/Negocio', '1095a':'1095-A Covered CA', guarderia:'Guardería', escuela:'1098-T Universidad', casa:'1098 Casa', desempleo:'1099-G Desempleo', mexico:'Ingresos México', atrasados:'Años anteriores', cripto:'Cripto/Acciones', otros:'Otros documentos extras' };
 
 async function enviar() {
   $('err').style.display = 'none';
@@ -857,6 +912,20 @@ async function enviar() {
     if (!ssn && !pers.length && !ruta && !$('cuenta').value.trim()) { b.disabled = false; pintar(); return error(tx('errNada'), $('ssn')); }
     body = { accion: 'enviar', idioma: L, web: $('web').value, nombre, servicio: 'seguro', ssn, comentarios: '🔒 Datos protegidos que pidió la oficina', dependientes: pers,
       banco: ($('banco').value || ruta || $('cuenta').value) ? { banco: $('banco').value, ruta, cuenta: $('cuenta').value, tipo: $('tipoCta').value } : null };
+  } else if (serv === 'carta') {
+    const metaCarta = [
+      '[TRAMITE: ' + SERV_TAG.carta + ']',
+      upRes.ok > 0 ? '[DOCS_FOLDER: ' + folderCode + ' (' + upRes.ok + ')]' : '',
+      $('cartaNota').value.trim()
+    ].filter(Boolean).join('\n');
+    body = {
+      accion: 'enviar', idioma: L, web: $('web').value,
+      nombre: $('cartaNombre').value.trim(), nombre2: '', apellidos: $('cartaApellidos').value.trim(), sufijo: '',
+      nacimiento: '', telefono: $('cartaTel').value, correo: '', ocupacion: '',
+      servicio: 'otro',
+      dirCalle: '', dirApto: '', dirCiudad: '', dirEstado: '', dirZip: '',
+      ssn: '', estado_civil: '', comentarios: metaCarta, esposo: null, dependientes: [], banco: null
+    };
   } else {
     const deps = depsDatos();
     const itin = [];
@@ -872,11 +941,13 @@ async function enviar() {
       if ($('ddPrueba').checked) ddArr.push('Tiene comprobante escuela/doctor');
       if ($('ddNadie').checked) ddArr.push('Nadie más reclama');
     }
+    const extraTxt = esTax() && taxFormas.has('otros') && $('extraFormaTxt') ? $('extraFormaTxt').value.trim() : '';
     const metaTags = [
       '[TRAMITE: ' + (SERV_TAG[serv] || serv) + ']',
       esTax() && formasArr.length ? '[FORMAS: ' + formasArr.join(', ') + ']' : '',
       ddArr.length ? '[DUE_DILIGENCE: ' + ddArr.join(' · ') + ']' : '',
       upRes.ok > 0 ? '[DOCS_FOLDER: ' + folderCode + ' (' + upRes.ok + ')]' : '',
+      extraTxt ? '📎 Documento(s) extra(s): ' + extraTxt : '',
       itin.length ? '🪪 Necesitan ITIN: ' + itin.join('; ') : '',
       esTax() ? $('coment').value.trim() : $('coment2').value.trim()
     ].filter(Boolean).join('\n');
@@ -956,7 +1027,7 @@ $('btnNuevoCliente').onclick = () => {
 };
 
 /* ----- borrador (sin datos sensibles) ----- */
-const CAMPOS = ['nombre', 'nombre2', 'apellidos', 'sufijo', 'nacimiento', 'nacimientoNoTax', 'telefono', 'correo', 'ocupacion', 'dirCalle', 'dirApto', 'dirCiudad', 'dirEstado', 'dirZip', 'espNombre', 'espApellidos', 'espNac', 'espOcup', 'coment', 'coment2'];
+const CAMPOS = ['nombre', 'nombre2', 'apellidos', 'sufijo', 'nacimiento', 'nacimientoNoTax', 'telefono', 'correo', 'ocupacion', 'dirCalle', 'dirApto', 'dirCiudad', 'dirEstado', 'dirZip', 'espNombre', 'espApellidos', 'espNac', 'espOcup', 'coment', 'coment2', 'cartaNombre', 'cartaApellidos', 'cartaTel', 'cartaNota', 'extraFormaTxt'];
 function guardarBorrador() {
   if (SEGURO) return;
   const o = { serv, civil, tieneDeps, quiereBanco, paso, iy: $('itinYo').checked, ie: $('espItin').checked, formas: [...taxFormas], dd: [$('ddVivio').checked, $('ddPrueba').checked, $('ddNadie').checked] };
@@ -983,7 +1054,7 @@ $('form').addEventListener('change', guardarBorrador);
 if (SEGURO) { $('segNombre').value = (Q.get('n') || '').slice(0, 80); }
 else {
   const s0 = Q.get('s'); cargarBorrador();
-  if (!serv && ['impuestos', 'itin', 'renovacion', 'ciudadania', 'migracion', 'otro'].includes(s0)) { serv = s0; paso = 1; }
+  if (['impuestos', 'itin', 'renovacion', 'ciudadania', 'migracion', 'otro', 'carta'].includes(s0)) { serv = s0; paso = 1; }
 }
 pintar();
 </script>
