@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0D2137">
+<title>AmericaMex · ¡Gracias! Documentos recibidos</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1A3A5C;--navy-d:#0D2137;--red:#E53935;--bg:#EEF2F7;--ink:#14202F;--muted:#5B6878;--line:#D3DCE6;--ok:#15803D;--wa:#1E8E4E}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+header{color:#fff;padding:16px 16px 50px;text-align:center;background-color:var(--navy-d);background-image:radial-gradient(520px 240px at 0 -30%,rgba(36,80,126,.95),transparent 65%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.3px);background-size:auto,20px 20px;border-bottom:3px solid var(--red)}
+.top{display:flex;justify-content:flex-end;max-width:532px;margin:0 auto 10px}
+.lang{display:flex;gap:4px}
+.lang button{border:1.5px solid rgba(255,255,255,.4);background:transparent;border-radius:20px;padding:5px 11px;font:700 12px Inter,system-ui,sans-serif;color:#fff;cursor:pointer}
+.lang button.on{background:#fff;color:var(--navy-d);border-color:#fff}
+.brand-pill{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:6px 13px;box-shadow:0 6px 16px rgba(0,0,0,.22);margin-bottom:6px}
+.brand-pill img{height:30px;width:auto;display:block}
+header small{display:block;opacity:.88;font-weight:600;margin-top:3px;font-size:13.5px}
+.wrap{max-width:540px;margin:-34px auto 0;padding:0 14px 44px}
+.card{background:#fff;border-radius:22px;padding:28px 22px 24px;box-shadow:0 16px 38px -18px rgba(13,33,55,.42);text-align:center}
+.check{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,#16A34A,#15803D);color:#fff;font-size:40px;display:grid;place-items:center;margin:0 auto 16px;box-shadow:0 12px 26px -10px rgba(21,128,61,.75)}
+h1{margin:0 0 8px;font:800 24px/1.2 Montserrat,system-ui,sans-serif;color:var(--navy-d)}
+p.sub{margin:0 0 18px;color:var(--muted);font-size:15px;font-weight:500}
+.box{background:#F0F7FF;border:1.5px solid #C5DAF2;border-radius:16px;padding:15px 16px;text-align:left;margin:16px 0 20px}
+.box b.t{display:block;font:800 12px Montserrat,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--navy-d);margin-bottom:8px}
+.box ul{margin:0;padding-left:18px;font-size:14px;color:#273B53;font-weight:600;line-height:1.6}
+.meta{background:#F4F7FB;border:1.5px solid #D3DCE6;border-radius:14px;padding:12px 14px;margin:0 0 16px;text-align:left;font-size:13.5px;display:none}
+.meta div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #E2E8F0}
+.meta div:last-child{border-bottom:none}
+.meta span{color:var(--muted);font-weight:600}
+.meta b{color:var(--navy-d)}
+.acts{display:grid;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:14px;padding:15px;font:800 15.5px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.wa{background:var(--wa);color:#fff;box-shadow:0 10px 22px -12px rgba(30,142,78,.9)}
+.btn.ghost{background:#F8FAFC;color:var(--navy-d);border:1.5px solid var(--line)}
+.pie{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;margin-top:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div class="lang"><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button></div></div>
+  <div class="brand-pill"><img src="../logo.webp" alt="AmericaMex Multi-Services" onerror="this.style.display='none';this.parentNode.textContent='AmericaMex'"></div>
+  <small id="hSub"></small>
+</header>
+<div class="wrap">
+  <div class="card">
+    <div class="check" aria-hidden="true">✓</div>
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+    <div class="meta" id="metaBox"></div>
+    <div class="box">
+      <b class="t" id="nextT"></b>
+      <ul>
+        <li id="n1"></li>
+        <li id="n2"></li>
+        <li id="n3"></li>
+      </ul>
+    </div>
+    <div class="acts">
+      <a class="btn wa" id="btnWa" target="_blank" rel="noopener"></a>
+      <a class="btn ghost" href="https://americamextax.com/" id="btnWeb"></a>
+    </div>
+  </div>
+  <div class="pie">🔒 AmericaMex Tax &amp; Multi-Services · 516 E San Ysidro Blvd, San Ysidro, CA · (619) 800-6128</div>
+</div>
+<script>
+const WA_OFICINA = '16194964759';
+const Q = new URLSearchParams(location.search);
+let L = (Q.get('l') || (navigator.language || 'es')).slice(0, 2) === 'en' ? 'en' : 'es';
+let env = null;
+try { env = JSON.parse(localStorage.getItem('amx_form_enviado4') || localStorage.getItem('amx_form_enviado3') || 'null'); } catch (e) {}
+
+const TX = {
+  es: {
+    hSub: 'Confirmación oficial · Envío recibido',
+    title: '¡Gracias{n}! Ya recibimos tus documentos.',
+    sub: 'Tu información y tus archivos llegaron de forma segura y cifrada a nuestra oficina en San Ysidro.',
+    nextT: '¿Qué pasa ahora?',
+    n1: 'Nuestro equipo revisará tus documentos en orden de llegada.',
+    n2: 'Te escribiremos por WhatsApp en horario de oficina (Lun–Jue 10am–5pm) con tu confirmación o total exacto.',
+    n3: 'Ya puedes cerrar esta página con toda tranquilidad.',
+    wa: '📲 Avisar por WhatsApp que ya subí mis documentos',
+    web: 'Volver a americamextax.com',
+    fFolio: 'Confirmación', fNom: 'Cliente', fEst: 'Estado', fEstVal: 'Recibido correctamente ✅',
+    waTxt: 'Hola, soy {n}. Ya terminé de subir mis documentos de forma segura en Encyro.'
+  },
+  en: {
+    hSub: 'Official confirmation · Submission received',
+    title: 'Thank you{n}! We received your documents.',
+    sub: 'Your information and encrypted files have been safely received by our San Ysidro office.',
+    nextT: 'What happens next?',
+    n1: 'Our team will review your information and documents in the order received.',
+    n2: 'We will message you on WhatsApp during office hours (Mon–Thu 10am–5pm) with your quote and next steps.',
+    n3: 'All done — you may safely close this page.',
+    wa: '📲 Message us on WhatsApp (optional)',
+    web: 'Go to americamextax.com',
+    fFolio: 'Confirmation', fNom: 'Client', fEst: 'Status', fEstVal: 'Received securely ✅',
+    waTxt: 'Hi, I am {n}. I just finished uploading my documents securely on Encyro.'
+  }
+};
+
+function render() {
+  document.documentElement.lang = L;
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+  const t = TX[L];
+  const nom = env && env.n ? String(env.n).trim() : '';
+  const pNom = nom ? (', ' + nom.split(/\s+/)[0]) : '';
+  document.getElementById('hSub').textContent = t.hSub;
+  document.getElementById('title').textContent = t.title.replace('{n}', pNom);
+  document.getElementById('sub').textContent = t.sub;
+  document.getElementById('nextT').textContent = t.nextT;
+  document.getElementById('n1').textContent = t.n1;
+  document.getElementById('n2').textContent = t.n2;
+  document.getElementById('n3').textContent = t.n3;
+  document.getElementById('btnWa').textContent = t.wa;
+  document.getElementById('btnWeb').textContent = t.web;
+  document.getElementById('btnWa').href = 'https://wa.me/' + WA_OFICINA + '?text=' + encodeURIComponent(t.waTxt.replace('{n}', nom || (L === 'en' ? 'a client' : 'un cliente')));
+  const box = document.getElementById('metaBox');
+  if (nom) {
+    const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    box.style.display = 'block';
+    box.innerHTML =
+      (env.c ? '<div><span>' + t.fFolio + '</span><b>' + esc(env.c) + '</b></div>' : '') +
+      '<div><span>' + t.fNom + '</span><b>' + esc(nom) + '</b></div>' +
+      '<div><span>' + t.fEst + '</span><b>' + t.fEstVal + '</b></div>';
+  } else {
+    box.style.display = 'none';
+  }
+}
+
+document.querySelector('.lang').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  L = b.dataset.l; render();
+});
+render();
+</script>
+</body>
+</html>
