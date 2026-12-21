@@ -9349,7 +9349,7 @@ $('solBody').addEventListener('click', async e => {
 /* ----- enlace y QR ----- */
 function solUrlBase() {
   let g = null; try { g = localStorage.getItem('formUrl'); } catch (e) { g = null; }
-  if (g && !/delmar85\.github\.io\/americamex-web/i.test(g)) return g;
+  if (g && !/github\.io/i.test(g) && /^https?:\/\//i.test(g)) return g;
   const u = location.href.split('#')[0].split('?')[0];
   return /index\.html$/i.test(u) ? u.replace(/index\.html$/i, 'formulario.html') : (u.endsWith('/') ? u + 'formulario.html' : u.replace(/[^/]*$/, 'formulario.html'));
 }

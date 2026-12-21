@@ -356,7 +356,7 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
     </div>
   </div>
 
-  <div class="pie">🔒 <span data-t="pie"></span></div>
+  <div class="pie">🔒 <span data-t="pie"></span> · v5</div>
 </div>
 
 <script>
@@ -783,7 +783,10 @@ function depsDatos() {
 
 // Optimiza fotos enormes de celular a JPG nítido (~1600px) para subida rápida y lectura perfecta en TaxAct SmartExtract
 async function prepararArchivoParaSubir(file) {
-  if (!/^image\/(jpeg|png|webp)$/i.test(file.type) || file.size < 900000) return { blob: file, ext: (file.name.split('.').pop() || 'bin').toLowerCase(), type: file.type || 'application/octet-stream' };
+  const m = { jpg:'image/jpeg', jpeg:'image/jpeg', png:'image/png', webp:'image/webp', heic:'image/heic', heif:'image/heif', pdf:'application/pdf' };
+  const rawExt = (file.name.split('.').pop() || '').toLowerCase();
+  const safeType = (file.type && file.type !== 'application/octet-stream') ? file.type : (m[rawExt] || 'image/jpeg');
+  if (!/^image\/(jpeg|png|webp)$/i.test(safeType) || file.size < 900000) return { blob: file, ext: rawExt || 'jpg', type: safeType };
   try {
     const bmp = await createImageBitmap(file);
     const maxDim = 1800;
