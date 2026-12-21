@@ -874,7 +874,7 @@ body.sin-red .app{padding-top:38px}
       <button type="button" onclick="window.open('../index.html','_blank','noopener')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Página Web</button>
     </nav>
     <div class="side-foot">
-      <div class="ver" id="hubVer">AmericaMex Hub · v34</div>
+      <div class="ver" id="hubVer">AmericaMex Hub · v35</div>
       <div class="user-row">
         <div class="avatar" id="userInitial">D</div>
         <div class="who"><b id="userName">Usuario</b><span id="userRol" class="rol-tag">Asociado</span></div>
@@ -9179,7 +9179,7 @@ function renderSol() {
     '</div>' +
     (m.dd.length ? '<div style="font-size:12px;color:#1B6B3F;font-weight:600;margin-bottom:8px">✅ Respaldo IRS 8867: ' + esc(m.dd.join(' · ')) + '</div>' : '') +
     '<div class="dacts" style="margin:0">' +
-    (waTel ? '<a class="btn btn-sm btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + waTel + '?text=' + encodeURIComponent('Hola ' + (solX(s, 'nombre') || '') + ', recibimos tu solicitud de ' + m.tramite + ' en AmericaMex. ' + (m.tiene1095 ? 'Recuerda subir tu Forma 1095-A de Covered California y tus demás documentos ' : 'Si te faltó alguna forma, súbela ') + 'aquí de forma segura: https://www.encyro.com/americamexmultiservices') + '">📲 Pedir hoja faltante (WhatsApp + Encyro)</a>' : '') +
+    (waTel ? '<a class="btn btn-sm btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + waTel + '?text=' + encodeURIComponent('Hola ' + (solX(s, 'nombre') || '') + ', recibimos tu solicitud de ' + m.tramite + ' en AmericaMex. ' + (m.tiene1095 ? 'Recuerda mandarnos tu Forma 1095-A de Covered California y tus demás documentos ' : 'Si te faltó alguna forma, puedes subirla ') + 'aquí de forma segura: https://americamextax.com/hub/formulario.html') + '">📲 Pedir hoja faltante (WhatsApp)</a>' : '') +
     '<button class="btn btn-sm" type="button" data-sol="analitica" style="border-color:var(--navy);color:var(--navy);background:#fff">📊 Abrir en Analítica AI</button>' +
     '</div></div>';
   if (m.docsFolder) {
@@ -9207,7 +9207,7 @@ function renderSol() {
   }
   html += solHojaTaxAct(s, h);
   html += '<div class="acts">' + (rol === 'dueno' ? '<button class="btn btn-danger left" data-sol="borrar">Eliminar</button>' : '') +
-    (s.estado === 'nuevo' ? '<a class="btn" href="https://www.encyro.com/my" target="_blank" rel="noopener">Abrir Encyro</a><button class="btn" data-sol="descartar">Descartar</button><button class="btn-primary" data-sol="capturado">✔ Ya capturé (borrar sensibles)</button>' : '') +
+    (s.estado === 'nuevo' ? '<a class="btn" href="https://www.encyro.com/my" target="_blank" rel="noopener" title="Solo para enviar firma electrónica 8879 con SMS/KBA">✍️ Encyro (8879)</a><button class="btn" data-sol="descartar">Descartar</button><button class="btn-primary" data-sol="capturado">✔ Ya capturé (borrar sensibles)</button>' : '') +
     '<button class="btn" data-sol="cerrar">Cerrar</button></div>';
   const prevScroll = $('solBody').scrollTop;
   $('solBody').innerHTML = html;
@@ -9476,7 +9476,7 @@ document.addEventListener('keydown', e => {
 /* =====================================================================
    v28 · PROTECCIONES (a prueba de errores) + CONTROL DEL NEGOCIO
    ===================================================================== */
-const HUB_VERSION = 'v33';
+const HUB_VERSION = 'v35';
 
 /* ---------- 1) Errores inesperados y falta de internet ---------- */
 let _ultAvisoErr = 0;
