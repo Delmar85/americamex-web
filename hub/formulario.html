@@ -13,7 +13,8 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
 header{color:#fff;padding:16px 16px 52px;text-align:center;background-color:var(--navy-d);background-image:radial-gradient(520px 240px at 0 -30%,rgba(36,80,126,.95),transparent 65%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.3px);background-size:auto,20px 20px;border-bottom:3px solid var(--red)}
-.brand-pill{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:6px 13px;box-shadow:0 6px 16px rgba(0,0,0,.22);margin-bottom:6px}
+.brand-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:var(--navy-d);font:800 15px/1 Montserrat,system-ui,sans-serif;letter-spacing:-.01em;border-radius:12px;padding:7px 14px;box-shadow:0 6px 16px rgba(0,0,0,.22);margin-bottom:6px;min-height:44px}
+.brand-pill picture{display:block}
 .brand-pill img{height:30px;width:auto;display:block}
 header small{display:block;opacity:.88;font-weight:600;margin-top:3px;font-size:13.5px}
 .wrap{max-width:560px;margin:-34px auto 0;padding:0 14px calc(44px + env(safe-area-inset-bottom))}
@@ -22,8 +23,8 @@ header small{display:block;opacity:.88;font-weight:600;margin-top:3px;font-size:
 .prog-txt{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.88);margin-bottom:5px}
 .bar{height:8px;border-radius:8px;background:rgba(255,255,255,.24);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34D399,#fff);border-radius:8px;transition:width .35s ease}
-.lang{display:flex;gap:4px}
-.lang button{border:1.5px solid rgba(255,255,255,.4);background:transparent;border-radius:20px;padding:5px 11px;font:700 12px Inter,system-ui,sans-serif;color:#fff;cursor:pointer}
+.lang{display:flex;gap:6px;flex:none}
+.lang button{border:1.5px solid rgba(255,255,255,.45);background:transparent;border-radius:20px;min-height:36px;min-width:44px;padding:7px 13px;font:700 13px/1 Inter,system-ui,sans-serif;color:#fff;cursor:pointer;transition:background .15s,color .15s}
 .lang button.on{background:#fff;color:var(--navy-d);border-color:#fff}
 .card{background:#fff;border-radius:22px;padding:24px 20px 20px;box-shadow:0 16px 38px -18px rgba(13,33,55,.42)}
 .paso{display:none}.paso.on{display:block;animation:entra .24s ease-out}
@@ -35,16 +36,19 @@ label .op{font-weight:500;color:#8A97AA}
 input,select,textarea{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:14px;font:600 16px Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-appearance:none;appearance:none}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(26,58,92,.14)}
 input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.g3{display:grid;grid-template-columns:2fr 1fr;gap:10px}
-@media (max-width:420px){.g2,.g3{grid-template-columns:1fr}}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.g3{display:grid;grid-template-columns:2fr 1fr;gap:10px;align-items:end}
+@media (max-width:480px){.g2,.g3{grid-template-columns:1fr}}
+.micro-note{margin:6px 0 0;font-size:12.5px;font-weight:500;color:var(--muted);line-height:1.4}
 .opc{display:grid;gap:10px;margin-top:6px}
 .opc button{display:flex;align-items:center;gap:13px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px 15px;font:700 16px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
 .opc button:hover{border-color:#94A3B8;background:#F8FAFC}
 .opc button:active{transform:scale(.99)}
-.opc button i{font-style:normal;font-size:24px;flex:none;width:46px;height:46px;border-radius:13px;background:#EEF2F7;display:grid;place-items:center}
+.opc button i{font-style:normal;flex:none;width:46px;height:46px;border-radius:13px;background:#EBF1F7;color:var(--navy);border:1px solid #D8E4F0;display:grid;place-items:center;transition:background .15s,color .15s,border-color .15s}
+.opc button i svg{width:22px;height:22px;display:block}
 .opc button small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px}
 .opc button.on{border-color:var(--navy);background:#EAF1FA;box-shadow:0 0 0 2px rgba(26,58,92,.12)}
+.opc button.on i{background:var(--navy);color:#fff;border-color:var(--navy)}
 .yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .yn button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:2px solid var(--line);background:#fff;border-radius:18px;padding:18px 12px;font:800 15.5px/1.25 Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer;transition:all .15s}
 .yn button span.ic{font-size:30px;line-height:1}
@@ -124,6 +128,16 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tax" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5M8 9h2"/></g></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><circle cx="8.5" cy="10.5" r="2"/><path d="M5.5 16.5c.6-1.6 1.8-2.3 3-2.3s2.4.7 3 2.3M14 9.5h5M14 13.5h5M14 17h3"/></g></symbol>
+  <symbol id="i-renew" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.6L3 9"/><path d="M3 4v5h5M4 13a8 8 0 0 0 14.5 4.6L21 15"/><path d="M21 20v-5h-5"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.8v5.6c0 4.8 3.2 8.7 7.5 10.1 4.3-1.4 7.5-5.3 7.5-10.1V5.8L12 2.5Z"/><path d="m12 8.2 1.1 2.2 2.4.3-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.3L12 8.2Z"/></g></symbol>
+  <symbol id="i-family" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h4a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="17.5" cy="9" r="2.5"/><path d="M18.5 14.5A3.5 3.5 0 0 1 22 18v2"/></g></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14 14 0 0 1 0 19M12 2.5a14 14 0 0 0 0 19"/></g></symbol>
+</svg>
 <header>
   <div class="top">
     <div class="prog-wrap">
@@ -132,7 +146,7 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
     </div>
     <div class="lang"><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button></div>
   </div>
-  <div class="brand-pill"><img src="../logo.webp" alt="AmericaMex Multi-Services" onerror="this.style.display='none';this.parentNode.textContent='AmericaMex'"></div>
+  <div class="brand-pill"><picture><source srcset="./logo.webp?v=2" type="image/webp"><img src="./logo.png?v=2" alt="AmericaMex Multi-Services" width="115" height="30" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='../logo.png?v=2';}else{this.parentNode.style.display='none';this.closest('.brand-pill').textContent='AmericaMex';}"></picture></div>
   <small id="hSub"></small>
 </header>
 
@@ -144,13 +158,13 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
     <div class="paso" data-p="serv">
       <h2 data-t="q0"></h2><p class="s" data-t="q0s"></p>
       <div class="opc" id="servicio">
-        <button type="button" data-v="impuestos"><i>🧾</i><span><span data-t="o_imp"></span><small data-t="o_imp_s"></small></span></button>
-        <button type="button" data-v="itin"><i>🪪</i><span><span data-t="o_itin"></span><small data-t="o_itin_s"></small></span></button>
-        <button type="button" data-v="renovacion"><i>💳</i><span><span data-t="o_ren"></span><small data-t="o_ren_s"></small></span></button>
-        <button type="button" data-v="ciudadania"><i>🇺🇸</i><span><span data-t="o_ciu"></span><small data-t="o_ciu_s"></small></span></button>
-        <button type="button" data-v="migracion"><i>👨‍👩‍👧</i><span><span data-t="o_mig"></span><small data-t="o_mig_s"></small></span></button>
-        <button type="button" data-v="otro"><i>📂</i><span><span data-t="o_otro"></span><small data-t="o_otro_s"></small></span></button>
-        <button type="button" data-v="carta"><i>📩</i><span><span data-t="o_carta"></span><small data-t="o_carta_s"></small></span></button>
+        <button type="button" data-v="impuestos"><i aria-hidden="true"><svg><use href="#i-tax"/></svg></i><span><span data-t="o_imp"></span><small data-t="o_imp_s"></small></span></button>
+        <button type="button" data-v="itin"><i aria-hidden="true"><svg><use href="#i-id"/></svg></i><span><span data-t="o_itin"></span><small data-t="o_itin_s"></small></span></button>
+        <button type="button" data-v="renovacion"><i aria-hidden="true"><svg><use href="#i-renew"/></svg></i><span><span data-t="o_ren"></span><small data-t="o_ren_s"></small></span></button>
+        <button type="button" data-v="ciudadania"><i aria-hidden="true"><svg><use href="#i-shield"/></svg></i><span><span data-t="o_ciu"></span><small data-t="o_ciu_s"></small></span></button>
+        <button type="button" data-v="migracion"><i aria-hidden="true"><svg><use href="#i-family"/></svg></i><span><span data-t="o_mig"></span><small data-t="o_mig_s"></small></span></button>
+        <button type="button" data-v="otro"><i aria-hidden="true"><svg><use href="#i-folder"/></svg></i><span><span data-t="o_otro"></span><small data-t="o_otro_s"></small></span></button>
+        <button type="button" data-v="carta"><i aria-hidden="true"><svg><use href="#i-mail"/></svg></i><span><span data-t="o_carta"></span><small data-t="o_carta_s"></small></span></button>
       </div>
     </div>
 
@@ -197,7 +211,11 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
       <h2 data-t="q1b"></h2><p class="s" data-t="q1bs"></p>
       <label data-t="nac"></label><input id="nacimiento" type="date" autocomplete="bday">
       <label data-t="ocup"></label><input id="ocupacion" autocomplete="organization-title" data-ph="ph_ocup">
-      <div class="soloC"><label data-t="ssnTu"></label><input id="ssnT" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="XXX-XX-XXXX"></div>
+      <div class="soloC">
+        <label><span data-t="ssnTu"></span> <span class="op" data-t="opc"></span></label>
+        <input id="ssnT" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="XXX-XX-XXXX">
+        <div class="micro-note" data-t="ssnOptNote"></div>
+      </div>
       <label class="chk"><input type="checkbox" id="itinYo"><span data-t="itinYo"></span></label>
     </div>
 
@@ -212,7 +230,7 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
         <button type="button" class="chip-btn" data-f="escuela"><span class="ic">🎓</span><span><span data-t="f_esc"></span><small data-t="f_esc_s"></small></span></button>
         <button type="button" class="chip-btn" data-f="casa"><span class="ic">🏠</span><span><span data-t="f_casa"></span><small data-t="f_casa_s"></small></span></button>
         <button type="button" class="chip-btn" data-f="desempleo"><span class="ic">📋</span><span><span data-t="f_des"></span><small data-t="f_des_s"></small></span></button>
-        <button type="button" class="chip-btn" data-f="mexico"><span class="ic">🇲🇽</span><span><span data-t="f_mx"></span><small data-t="f_mx_s"></small></span></button>
+        <button type="button" class="chip-btn" data-f="mexico"><span class="ic" aria-hidden="true" style="color:var(--navy);display:inline-flex"><svg width="19" height="19"><use href="#i-globe"/></svg></span><span><span data-t="f_mx"></span><small data-t="f_mx_s"></small></span></button>
         <button type="button" class="chip-btn" data-f="atrasados"><span class="ic">🗓️</span><span><span data-t="f_atr"></span><small data-t="f_atr_s"></small></span></button>
         <button type="button" class="chip-btn" data-f="cripto"><span class="ic">📈</span><span><span data-t="f_crip"></span><small data-t="f_crip_s"></small></span></button>
         <button type="button" class="chip-btn" data-f="otros"><span class="ic">📎</span><span><span data-t="f_otros"></span><small data-t="f_otros_s"></small></span></button>
@@ -380,7 +398,7 @@ input.mal{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,57,53,.14)}
     </div>
   </div>
 
-  <div class="pie">🔒 <span data-t="pie"></span> · v6</div>
+  <div class="pie"><span data-t="pie"></span> · v7</div>
 </div>
 
 <script>
@@ -485,8 +503,8 @@ const T = {
   waMsg:'Hola, soy {n}. Ya completé mi solicitud de {s} en AmericaMex (Confirmación {c}).',
   waDocs:' Adjunté {n} documento(s) cifrado(s).',
   falta:'Escribe tu primer nombre.',faltaAp:'Escribe tus apellidos.',faltaTel:'Escribe un teléfono de 10 dígitos.',faltaServ:'Toca una opción para continuar.',errSsn:'El seguro social o ITIN debe tener 9 dígitos.',errRuta:'El número de ruta debe tener 9 dígitos.',errNet:'No se pudo enviar. Revisa tu internet e intenta de nuevo.',errNada:'Escribe al menos un número.',
-  qs:'Datos protegidos',qss:'Los pidió tu preparador para terminar tu declaración.',nombreC:'Tu nombre completo *',ssnTu:'Tu seguro social o ITIN',addSeg:'+ Agregar esposo(a) o dependiente',segN:'Nombre completo',segS:'Seguro social o ITIN',tipo:'Tipo de cuenta',banco:'Banco',ruta:'Ruta (9 dígitos)',cuenta:'Número de cuenta',
-  priv:'🔒 Tu información y fotos viajan cifradas (TLS/AES-256) y se borran de la nube en cuanto tu preparador las captura.',pie:'AmericaMex Tax & Multi-Services · 516 E San Ysidro Blvd · Envío cifrado.',segOk:'¡Gracias! Recibimos tus datos de forma segura.',segOk2:'Ya quedó listo — puedes cerrar esta página.'},
+  qs:'Datos protegidos',qss:'Los pidió tu preparador para terminar tu declaración.',nombreC:'Tu nombre completo *',ssnTu:'Tu seguro social o ITIN',ssnOptNote:'Opcional aquí — también puedes darlo en persona o por teléfono con tu preparador.',addSeg:'+ Agregar esposo(a) o dependiente',segN:'Nombre completo',segS:'Seguro social o ITIN',tipo:'Tipo de cuenta',banco:'Banco',ruta:'Ruta (9 dígitos)',cuenta:'Número de cuenta',
+  priv:'🔒 Tu información y fotos viajan cifradas (TLS/AES-256) y se borran de la nube en cuanto tu preparador las captura.',pie:'AmericaMex Tax & Multi-Services · 516 E San Ysidro Blvd, San Ysidro, CA',segOk:'¡Gracias! Recibimos tus datos de forma segura.',segOk2:'Ya quedó listo — puedes cerrar esta página.'},
  en:{hSub:'Guided intake · 2 minutes',opc:'(optional)',pasoDe:'Step {a} of {b}',
   q0:'How can we help you today?',q0s:'Tap your service and we will only ask the right questions.',
   o_imp:'Taxes (1040)',o_imp_s:'Current year or prior year returns',
@@ -570,8 +588,8 @@ const T = {
   waMsg:'Hi, I am {n}. I just completed my {s} request at AmericaMex (Confirmation {c}).',
   waDocs:' I attached {n} encrypted document(s).',
   falta:'Enter your first name.',faltaAp:'Enter your last name.',faltaTel:'Enter a 10-digit phone number.',faltaServ:'Tap an option to continue.',errSsn:'The SSN or ITIN must have 9 digits.',errRuta:'The routing number must have 9 digits.',errNet:'Could not send. Check your internet and try again.',errNada:'Enter at least one number.',
-  qs:'Protected information',qss:'Your preparer asked for it to finish your return.',nombreC:'Your full name *',ssnTu:'Your SSN or ITIN',addSeg:'+ Add spouse or dependent',segN:'Full name',segS:'SSN or ITIN',tipo:'Account type',banco:'Bank',ruta:'Routing (9 digits)',cuenta:'Account number',
-  priv:'🔒 Your information and photos are sent encrypted (TLS/AES-256) and purged from the cloud once captured by your preparer.',pie:'AmericaMex Tax & Multi-Services · 516 E San Ysidro Blvd · Encrypted submission.',segOk:'Thank you! We received your protected information.',segOk2:'All done — you can safely close this page.'}
+  qs:'Protected information',qss:'Your preparer asked for it to finish your return.',nombreC:'Your full name *',ssnTu:'Your SSN or ITIN',ssnOptNote:'Optional here — you can also share it in person or by phone with your preparer.',addSeg:'+ Add spouse or dependent',segN:'Full name',segS:'SSN or ITIN',tipo:'Account type',banco:'Bank',ruta:'Routing (9 digits)',cuenta:'Account number',
+  priv:'🔒 Your information and photos are sent encrypted (TLS/AES-256) and purged from the cloud once captured by your preparer.',pie:'AmericaMex Tax & Multi-Services · 516 E San Ysidro Blvd, San Ysidro, CA',segOk:'Thank you! We received your protected information.',segOk2:'All done — you can safely close this page.'}
 };
 
 const Q = new URLSearchParams(location.search);
