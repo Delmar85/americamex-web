@@ -14,7 +14,7 @@
 
 ## Plan Anti-Estrés en 3 Días (10 min/día)
 - **Día 1 (5 min):** Backup + PIN 2 pasos + Perfil de Empresa + Bienvenida y Ausencia.
-- **Día 2 (10 min):** Cargar las **6 Respuestas Rápidas Estrella** (`/empezar`, `/carta`, `/estimado`, `/pago`, `/firma`, `/listo`).
+- **Día 2 (10 min):** Cargar las **7 Respuestas Rápidas Estrella** (`/empezar`, `/carta`, `/reembolso`, `/estimado`, `/pago`, `/firma`, `/listo`).
 - **Día 3 (5 min):** Crear las **5 Etiquetas de Colores** + conectar PCs de la oficina en *Dispositivos vinculados* (hasta 4 equipos en el mismo número).
 
 ---
@@ -61,7 +61,7 @@ En este momento estamos fuera de horario de oficina (Lun–Jue 10:00am–5:00pm,
 
 ## 4. Respuestas Rápidas (Quick Replies)
 
-### ⭐ LAS 6 ESTRELLA (cárgalas primero — resuelven el 80% del día)
+### ⭐ LAS 7 ESTRELLA (cárgalas primero — resuelven el 85% del día)
 
 #### 1) Atajo: `/empezar` (Nuevo cliente de impuestos, ITIN o trámite)
 ```text
@@ -117,12 +117,23 @@ Hola 👋, ya está listo su trámite/declaración en AmericaMex Tax. Solo falta
 ¿Cuándo gusta pasar o prefiere que le mandemos el enlace seguro (Encyro con código a su celular) para firmar a distancia?
 ```
 
-#### 6) Atajo: `/listo` (Cierre feliz + reseña 5★ en Google → luego Archivar chat)
+#### 6) Atajo: `/listo` (Cierre feliz + rastreador de reembolso + reseña 5★ en Google → luego Archivar chat)
 ```text
 ¡Buenas noticias! 🎉 Su trámite/declaración ya quedó listo/aceptado en AmericaMex Tax.
 
+💸 Para checar su reembolso Federal (IRS) y de California cuando guste en 1 minuto:
+https://americamextax.com/reembolso
+
 Muchas gracias por su confianza. Si le gustó nuestro servicio, nos ayuda muchísimo con una reseña de 5★ aquí:
 ⭐ https://g.page/r/CcMC1fDLyF_eEBM/review
+```
+
+#### 7) Atajo: `/reembolso` (Cuando escriben *"¿ya salió mi reembolso?"*)
+```text
+¡Claro! 👍 Puedes revisar el estatus exacto de tu reembolso Federal (IRS) y de California en 1 minuto directo en las páginas oficiales del gobierno aquí:
+💸 https://americamextax.com/reembolso
+
+Ahí vienen los 2 botones oficiales (.gov) y qué 3 datos te piden de tu copia (Línea 35a Federal y Línea 115 California). Si te llega una carta del IRS o FTB, nos avisas por aquí.
 ```
 
 ---

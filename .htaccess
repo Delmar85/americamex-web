@@ -13,6 +13,9 @@ Options -Indexes
   RewriteCond %{HTTP_HOST} ^www\.americamextax\.com$ [NC]
   RewriteRule ^(.*)$ https://americamextax.com/$1 [L,R=301]
 
+  # Clean friendly URL for Tax Refund Tracker guide (/reembolso -> reembolso.html)
+  RewriteRule ^reembolso/?$ reembolso.html [L,NC]
+
   # Block accidental web access to internal files
   RewriteRule ^(.*\.(md|env|bak|sql)|\.git.*)$ - [F,L,NC]
 </IfModule>

@@ -874,7 +874,7 @@ body.sin-red .app{padding-top:38px}
       <button type="button" onclick="window.open('../index.html','_blank','noopener')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Página Web</button>
     </nav>
     <div class="side-foot">
-      <div class="ver" id="hubVer">AmericaMex Hub · v37</div>
+      <div class="ver" id="hubVer">AmericaMex Hub · v38</div>
       <div class="user-row">
         <div class="avatar" id="userInitial">D</div>
         <div class="who"><b id="userName">Usuario</b><span id="userRol" class="rol-tag">Asociado</span></div>
@@ -4624,7 +4624,7 @@ function exportarPobox() {
    ===================================================================== */
 const SEG_PLANT = [
   ['docs', '📄 Documentos'], ['pago', '💵 Pago pendiente'], ['estimado', '🧮 Estimado ($40)'],
-  ['cuestionario', '📝 Cuestionario'], ['cita', '📅 Cita'], ['saludo', '👋 Seguimiento'], ['otro', '✏️ Otro']
+  ['reembolso', '💸 Checar reembolso'], ['cuestionario', '📝 Cuestionario'], ['cita', '📅 Cita'], ['saludo', '👋 Seguimiento'], ['otro', '✏️ Otro']
 ];
 const SEG_CUANDO = [['0', 'Hoy'], ['1', 'Mañana'], ['2', 'En 2 días'], ['3', 'En 3 días'], ['7', 'En 1 semana']];
 let segPlant = 'docs', segCtx = {}, segMapa = new Map(), segEnviados = new Set();
@@ -4670,6 +4670,7 @@ function segMensaje() {
     L.push('', 'En cuanto quede, mándame captura y tus documentos completos para darte tu resultado. ¡Gracias!');
     return L.join('\n');
   }
+  if (segPlant === 'reembolso') return hola + ' Puedes revisar el estatus de tu reembolso Federal (IRS) y de California directo en los portales oficiales aquí (en 1 minuto):\n💸 https://americamextax.com/reembolso\n\nAhí vienen los 2 botones oficiales y qué 3 datos te piden de tu copia. Si te llega alguna carta del IRS o FTB, nos avisas por aquí. ¡Gracias!';
   if (segPlant === 'cuestionario') return hola + ' Para avanzar con tu trámite, llena este cuestionario desde tu celular (son 5 minutos): ' + solUrlBase();
   if (segPlant === 'cita') return hola + ' ¿Qué día te queda bien para venir a la oficina? Estamos de lunes a jueves de 10am a 5pm en 516 E San Ysidro Blvd.';
   if (segPlant === 'saludo') return hola + ' Te escribo para dar seguimiento a lo que platicamos. ¿Cómo vas? Aquí estamos para ayudarte.';
@@ -7789,7 +7790,7 @@ function impWhatsApp(id) {
     en_preparacion: 'Hola ' + nom + ', ya recibimos sus documentos de impuestos ' + a + '. ' + (d.recoger_fecha ? 'Su declaración estará lista para el ' + fechaDM(d.recoger_fecha) + '.' : 'Le avisamos en cuanto esté lista.'),
     listo_efile: 'Hola ' + nom + ', ya tenemos todo para sus impuestos ' + a + '. En breve los enviamos al IRS y le avisamos.',
     enviado: 'Hola ' + nom + ', su declaración de impuestos ' + a + ' ya fue enviada al IRS. En cuanto la acepten le avisamos.',
-    aceptado: 'Hola ' + nom + ', buenas noticias: el IRS aceptó su declaración de impuestos ' + a + '. 🎉 Si le gustó nuestra atención, nos ayuda muchísimo con una reseña de 5★ aquí: ' + (typeof msgCfg === 'function' && msgCfg().googleMaps ? msgCfg().googleMaps : 'https://g.page/r/CcMC1fDLyF_eEBM/review'),
+    aceptado: 'Hola ' + nom + ', buenas noticias: el IRS aceptó su declaración de impuestos ' + a + '. 🎉\n\nAquí puede rastrear su reembolso Federal (IRS) y de California en 1 minuto cuando guste:\n💸 https://americamextax.com/reembolso\n\nSi le gustó nuestra atención, nos ayuda muchísimo con una reseña de 5★ aquí:\n⭐ ' + (typeof msgCfg === 'function' && msgCfg().googleMaps ? msgCfg().googleMaps : 'https://g.page/r/CcMC1fDLyF_eEBM/review'),
     archivado: 'Hola ' + nom + ', le escribe AmericaMex Tax sobre sus impuestos ' + a + '.',
     rechazado: 'Hola ' + nom + ', hubo un detalle con el envío de sus impuestos ' + a + (d.motivo_rechazo ? ' (' + d.motivo_rechazo + ')' : '') + '. Ya lo estamos corrigiendo, le aviso cualquier cosa que necesitemos de usted.'
   }[d.estado] || '';
@@ -9479,7 +9480,7 @@ document.addEventListener('keydown', e => {
 /* =====================================================================
    v28 · PROTECCIONES (a prueba de errores) + CONTROL DEL NEGOCIO
    ===================================================================== */
-const HUB_VERSION = 'v37';
+const HUB_VERSION = 'v38';
 
 /* ---------- 1) Errores inesperados y falta de internet ---------- */
 let _ultAvisoErr = 0;
@@ -10884,15 +10885,16 @@ function msgDirOficina() {
   return n.direccion || '516 E San Ysidro Blvd, San Ysidro, CA 92173';
 }
 
-/* ----- Plantillas unificadas (6) para Mensajes de Hoy y WhatsApp rápido ----- */
+/* ----- Plantillas unificadas para Mensajes de Hoy y WhatsApp rápido ----- */
 const WA_PLANTILLAS = [
-  ['docs',     '📄 Faltan documentos'],
-  ['firma',    '✍️ Listo para firmar'],
-  ['pago',     '💵 Recordatorio de saldo'],
-  ['estimado', '🧮 Estimado ($40)'],
-  ['cita',     '📅 Recordatorio de cita'],
-  ['listo',    '✅ Listo + Reseña 5★'],
-  ['edd',      '🔁 EDD / Seguimiento']
+  ['docs',      '📄 Faltan documentos'],
+  ['firma',     '✍️ Listo para firmar'],
+  ['pago',      '💵 Recordatorio de saldo'],
+  ['estimado',  '🧮 Estimado ($40)'],
+  ['reembolso', '💸 Checar reembolso'],
+  ['cita',      '📅 Recordatorio de cita'],
+  ['listo',     '✅ Listo + Reseña 5★'],
+  ['edd',       '🔁 EDD / Seguimiento']
 ];
 
 function waGenerarTexto(tipo, ctx) {
@@ -10943,6 +10945,12 @@ function waGenerarTexto(tipo, ctx) {
     if (lp.length) L.push('', 'Puede apartar su revisión por:', ...lp);
     L.push('', 'En cuanto quede, mándenos captura y sus documentos completos para darle su resultado. ¡Gracias!');
     return L.join('\n');
+  }
+  if (tipo === 'reembolso') {
+    return saludo + ' puede revisar el estatus de su reembolso Federal (IRS) y de California en 1 minuto directo en las páginas oficiales del gobierno aquí:\n' +
+      '💸 https://americamextax.com/reembolso\n\n' +
+      'Ahí vienen los 2 botones oficiales (.gov) y qué 3 datos necesita de su copia (Línea 35a Federal / Línea 115 California).\n\n' +
+      'Si el portal le pide verificar algo o le llega una carta del IRS/FTB, súbala aquí en 20 seg o escríbanos: https://americamextax.com/hub/formulario.html?s=carta';
   }
   if (tipo === 'cita') {
     const cuando = o.cuando || '[día] a las [hora]';
@@ -11333,7 +11341,7 @@ function abrirWaRapido(cid, plantillaIni) {
   const defPlant = plantillaIni || (ctx.pendiente > 0 ? 'pago' : (ctx.queFalta ? 'docs' : (ctx.cuando ? 'cita' : 'docs')));
   waqState = { clienteId: c.id, plantilla: defPlant };
   $('waqTitulo').textContent = '📲 WhatsApp rápido · ' + (c.nombre || '');
-  $('waqSub').textContent = 'Elige cualquiera de las 6 plantillas unificadas y envía en 1 clic sin crear tareas extra.';
+  $('waqSub').textContent = 'Elige una plantilla unificada y envía en 1 clic sin crear tareas extra.';
   $('waqTel').value = fmtTel(c.telefono || '');
   waqPintarChips();
   $('waqMsg').value = waGenerarTexto(waqState.plantilla, ctx);
