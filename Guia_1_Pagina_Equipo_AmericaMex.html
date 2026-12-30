@@ -17,74 +17,74 @@
   .btn-print:hover{background:var(--navy2)}
 
   .sheet{
-    width:8.5in;min-height:10.6in;margin:10px auto 20px;background:#fff;
+    width:8.5in;min-height:10.5in;margin:10px auto 20px;background:#fff;
     border-radius:10px;box-shadow:0 8px 28px rgba(13,33,55,.12);overflow:hidden;
     display:flex;flex-direction:column;
   }
   .hdr{
-    background:var(--navy);color:#fff;padding:12px 18px;border-bottom:4px solid var(--red);
+    background:var(--navy);color:#fff;padding:10px 16px;border-bottom:4px solid var(--red);
     display:flex;justify-content:space-between;align-items:center;gap:12px;
     -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
-  .hdr h1{font-size:17px;font-weight:800;letter-spacing:.01em}
-  .hdr p{font-size:11px;opacity:.88;margin-top:2px}
-  .hdr-badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:5px 10px;text-align:right;font-size:10.5px;line-height:1.35}
-  .hdr-badge b{display:block;font-size:11.5px;color:#FDE047}
+  .hdr h1{font-size:16.5px;font-weight:800;letter-spacing:.01em}
+  .hdr p{font-size:10.5px;opacity:.88;margin-top:2px}
+  .hdr-badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:4px 10px;text-align:right;font-size:10px;line-height:1.3}
+  .hdr-badge b{display:block;font-size:11px;color:#FDE047}
 
-  .body{padding:12px 16px 12px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .body{padding:10px 14px 8px;display:flex;flex-direction:column;gap:7px;flex:1}
 
   .golden{
     background:#EEF4FB;border:1.5px solid #B7CEE8;border-left:5px solid var(--navy);
-    border-radius:8px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    border-radius:8px;padding:6px 11px;display:flex;align-items:center;justify-content:space-between;gap:10px;
     -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
-  .golden b{color:var(--navy);font-size:12px}
+  .golden b{color:var(--navy);font-size:11.5px}
   .tabs-3{display:flex;gap:6px;flex-wrap:wrap}
-  .tab-pill{background:#fff;border:1px solid #94B2D6;color:var(--navy);font-weight:700;font-size:10.5px;padding:3px 9px;border-radius:999px}
+  .tab-pill{background:#fff;border:1px solid #94B2D6;color:var(--navy);font-weight:700;font-size:10px;padding:2.5px 8px;border-radius:999px}
 
-  .sec-title{font-size:12px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.05em;display:flex;align-items:center;gap:6px;margin-bottom:6px}
-  .sec-title span{font-size:10.5px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0}
+  .sec-title{font-size:11.5px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.05em;display:flex;align-items:center;gap:6px;margin-bottom:4px}
+  .sec-title span{font-size:10px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0}
 
-  .routines{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-  .rcard{border:1.5px solid var(--line);border-top:4px solid var(--navy);border-radius:9px;padding:9px 10px;background:#fff}
+  .routines{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .rcard{border:1.5px solid var(--line);border-top:3.5px solid var(--navy);border-radius:8px;padding:7px 9px;background:#fff}
   .rcard.am{border-top-color:var(--green)}
   .rcard.pm{border-top-color:var(--red)}
-  .rcard .time{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:#E2E8F0;color:var(--navy);margin-bottom:5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rcard .time{display:inline-block;font-size:9.5px;font-weight:800;padding:1.5px 6px;border-radius:999px;background:#E2E8F0;color:var(--navy);margin-bottom:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .rcard.am .time{background:var(--green-bg);color:var(--green)}
   .rcard.pm .time{background:#FEE2E2;color:#991B1B}
-  .rcard h3{font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:5px}
-  .rcard ol,.rcard ul{padding-left:15px;display:grid;gap:3.5px;font-size:11px}
+  .rcard h3{font-size:12px;font-weight:800;color:var(--navy);margin-bottom:4px}
+  .rcard ol,.rcard ul{padding-left:14px;display:grid;gap:2.5px;font-size:10.5px;line-height:1.3}
   .rcard li b{color:var(--ink)}
 
   .queues{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-  .qbox{border:1px solid var(--line);border-radius:8px;padding:6px 7px;background:#F8FAFC;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .qbox{border:1px solid var(--line);border-radius:7px;padding:5px 6px;background:#F8FAFC;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .qbox.urg{background:#FEF2F2;border-color:#FECACA}
-  .qbox b{display:block;font-size:11px;color:var(--navy);margin-bottom:2px}
+  .qbox b{display:block;font-size:10.5px;color:var(--navy);margin-bottom:1.5px}
   .qbox.urg b{color:#991B1B}
-  .qbox small{display:block;font-size:9.8px;color:var(--muted);line-height:1.25}
+  .qbox small{display:block;font-size:9.4px;color:var(--muted);line-height:1.22}
 
   .rule-bar{
     display:grid;grid-template-columns:1fr 1fr;gap:8px;
   }
-  .mini-note{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:10.8px;background:#FFFBEB;border-color:#FDE68A;color:#78350F;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mini-note{border:1px solid var(--line);border-radius:7px;padding:6px 9px;font-size:10.3px;line-height:1.32;background:#FFFBEB;border-color:#FDE68A;color:#78350F;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .mini-note.green{background:var(--green-bg);border-color:#BBF7D0;color:#14532D}
-  .mini-note b{display:block;font-size:11px;margin-bottom:2px}
+  .mini-note > b:first-child{display:block;font-size:10.8px;margin-bottom:2px}
 
-  table{width:100%;border-collapse:collapse;font-size:10.5px}
-  th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
-  th{background:var(--navy);color:#fff;font-size:10px;text-transform:uppercase;letter-spacing:.04em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  table{width:100%;border-collapse:collapse;font-size:10px;line-height:1.28}
+  th,td{border:1px solid var(--line);padding:3.5px 6px;text-align:left;vertical-align:top}
+  th{background:var(--navy);color:#fff;font-size:9.5px;text-transform:uppercase;letter-spacing:.04em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   tr:nth-child(even) td{background:#F8FAFC;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .cmd{font-family:Consolas,monospace;font-weight:800;font-size:11px;color:var(--navy);white-space:nowrap}
+  .cmd{font-family:Consolas,monospace;font-weight:800;font-size:10.5px;color:var(--navy);white-space:nowrap}
 
   .foot{
-    margin-top:auto;padding:8px 16px;background:#F8FAFC;border-top:1.5px solid var(--line);
-    display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted);font-weight:600;
+    margin-top:auto;padding:6px 14px;background:#F8FAFC;border-top:1.5px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;font-size:9.8px;color:var(--muted);font-weight:600;
     -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
   .foot b{color:var(--navy)}
 
   @media print{
-    @page{size:letter portrait;margin:6mm}
+    @page{size:letter portrait;margin:5mm}
     body{background:#fff}
     .toolbar{display:none}
     .sheet{width:100%;min-height:auto;margin:0;border-radius:0;box-shadow:none}
@@ -138,10 +138,10 @@
             <span class="time">☀️ DURANTE EL DÍA</span>
             <h3>2. Atender Mostrador y Clientes</h3>
             <ul>
-              <li><b>Cotizar / Requisitos:</b> abrir <b>Analítica AI → Solo Requisitos</b>.</li>
-              <li><b>Firmar 8879 / 8453:</b> botón <b>✍️ Firmar PDF</b>.</li>
-              <li><b>Escribir a 1 cliente:</b> entrar a su perfil → <b>📲 WhatsApp rápido</b> (6 plantillas).</li>
-              <li><b>Si paga:</b> registrar al momento en <b>💵 Cobrar</b> (o <b>⚡ Cobro rápido</b>).</li>
+              <li><b>Cotizar / Requisitos:</b> abrir <b>Analítica AI → Solo Requisitos</b> (menú o <b>Herramientas</b> en tablet).</li>
+              <li><b>Firmar 8879 / 8453:</b> botón <b>✍️ Firmar PDF</b> (menú, <b>Herramientas</b> en tablet o perfil).</li>
+              <li><b>Escribir a cualquiera:</b> botón <b>📲 Plantillas</b> arriba (11 plantillas con o sin cliente).</li>
+              <li><b>Si paga o consulta:</b> botón <b>⚡ Cobro</b> arriba (Cobro / Depósito / Consulta).</li>
             </ul>
           </div>
           <div class="rcard pm">
@@ -196,9 +196,9 @@
         </div>
       </div>
 
-      <!-- PLAN B MANUAL: 6 RESPUESTAS RAPIDAS -->
+      <!-- PLAN B MANUAL: RESPUESTAS RAPIDAS -->
       <div>
-        <div class="sec-title">🛟 Plan B Manual — 6 Respuestas Rápidas en WhatsApp Business <span>(si se cae internet, el Hub o contestas desde el celular)</span></div>
+        <div class="sec-title">🛟 Plan B Manual — Respuestas Rápidas en WhatsApp Business <span>(si se cae internet, el Hub o contestas desde el celular)</span></div>
         <table>
           <thead>
             <tr>
@@ -208,6 +208,16 @@
             </tr>
           </thead>
           <tbody>
+            <tr>
+              <td class="cmd">/empezar</td>
+              <td><b>Formulario + Fotos</b></td>
+              <td>Hola 👋, para empezar sus impuestos o trámite llene este formulario cifrado desde su celular (5 min) y suba ahí mismo sus fotos/PDFs: <b>https://americamextax.com/hub/formulario.html?c=1</b></td>
+            </tr>
+            <tr>
+              <td class="cmd">/carta</td>
+              <td><b>Subir carta (20s)</b></td>
+              <td>Hola 👋, para mandarnos su carta o documento seguro (20 seg), súbalo aquí: <b>https://americamextax.com/hub/formulario.html?s=carta</b></td>
+            </tr>
             <tr>
               <td class="cmd">/docs</td>
               <td><b>Pedir faltantes</b></td>
@@ -224,9 +234,9 @@
               <td>Hola 👋, le recordamos su saldo pendiente de <b>$[monto]</b> en AmericaMex Tax. Puede pagar por Zelle (<b>[tu Zelle]</b>), con tarjeta en línea (<b>[tu Square]</b>) o en oficina. ¡Gracias!</td>
             </tr>
             <tr>
-              <td class="cmd">/cita</td>
-              <td><b>Confirmar cita</b></td>
-              <td>Hola 👋, le confirmamos su cita en AmericaMex Tax (516 E San Ysidro Blvd) el día <b>[día]</b> a las <b>[hora]</b>. Por favor confírmenos con un «Sí» si nos acompaña.</td>
+              <td class="cmd">/reembolso</td>
+              <td><b>Checar reembolso</b></td>
+              <td>Hola 👋, puede revisar su reembolso Federal (IRS) y de California directo en las páginas oficiales aquí: <b>https://americamextax.com/reembolso</b></td>
             </tr>
             <tr>
               <td class="cmd">/listo</td>
@@ -250,7 +260,7 @@
 
     <footer class="foot">
       <span><b>AmericaMex Tax &amp; Multi-Services</b> · 516 E San Ysidro Blvd, San Ysidro, CA 92173 · Tel: (619) 800-6128</span>
-      <span>Horario: Lun–Jue 10:00am–5:00pm · Hub v34</span>
+      <span>Horario: Lun–Jue 10:00am–5:00pm · Hub v39</span>
     </footer>
   </div>
 </body>
