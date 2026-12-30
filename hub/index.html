@@ -874,7 +874,7 @@ body.sin-red .app{padding-top:38px}
       <button type="button" onclick="window.open('../index.html','_blank','noopener')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Página Web</button>
     </nav>
     <div class="side-foot">
-      <div class="ver" id="hubVer">AmericaMex Hub · v36</div>
+      <div class="ver" id="hubVer">AmericaMex Hub · v37</div>
       <div class="user-row">
         <div class="avatar" id="userInitial">D</div>
         <div class="who"><b id="userName">Usuario</b><span id="userRol" class="rol-tag">Asociado</span></div>
@@ -1158,7 +1158,7 @@ body.sin-red .app{padding-top:38px}
           <button class="btn hidden" id="btnWebMsgs" onclick="abrirWebMsgs()">📩 Mensajes de la página</button>
           <button class="btn-primary" onclick="abrirSolLink()">Enlace y QR del formulario</button>
         </div>
-        <div class="it-nota">🔒 SSN, banco y datos de dependientes llegan <b>cifrados</b> y se borran solos a las 48 horas (o al instante cuando marcas la solicitud como capturada). Aquí solo se ven los últimos 4 del SSN.</div>
+        <div class="it-nota">🔒 SSN, banco y datos de dependientes llegan <b>cifrados</b> y se borran solos a los 7 días (o al instante cuando marcas la solicitud como capturada). Aquí solo se ven los últimos 4 del SSN.</div>
         <div class="tablewrap">
           <table>
             <thead><tr><th>Cliente</th><th>Contacto</th><th>Servicio</th><th>Llegó</th><th>Datos sensibles</th><th>Estado</th></tr></thead>
@@ -4790,7 +4790,7 @@ function renderDashDia() {
   const seg = (tareas || []).filter(t => esSeg(t) && t.estado !== 'hecha' && (!t.fecha_limite || String(t.fecha_limite).slice(0, 10) <= hoy));
   add(seg.length, '📲', seg.length === 1 ? 'WhatsApp por mandar' : 'WhatsApps por mandar', '', 'dashSeg', false);
   const solN = (solicitudes || []).filter(x => x.estado === 'nuevo').length;
-  add(solN, '📥', solN === 1 ? 'solicitud por capturar' : 'solicitudes por capturar', 'se borran a las 48 h', 'solicitudes', true);
+  add(solN, '📥', solN === 1 ? 'solicitud por capturar' : 'solicitudes por capturar', 'se borran a los 7 días', 'solicitudes', true);
   const wmN = webNuevos();
   add(wmN.length, '📩', wmN.length === 1 ? 'mensaje de la página web' : 'mensajes de la página web', wmN.length ? 'el más viejo ' + haceCuanto(wmN[wmN.length - 1].created_at) : '', 'webmsgs', true);
   const pbV = (poboxes || []).filter(p => pbEstado(p) === 'vencida').length, pbP = (poboxes || []).filter(p => pbEstado(p) === 'porvencer').length;
@@ -8709,7 +8709,7 @@ async function borrarCarta() {
 
 /* =====================================================================
    SOLICITUDES · formulario de entrada del cliente (QR / link)
-   Datos normales visibles; SSN, banco y dependientes cifrados en la función "intake" y borrados a las 48 h.
+   Datos normales visibles; SSN, banco y dependientes cifrados en la función "intake" y borrados a los 7 días (o al capturar).
    ===================================================================== */
 let solicitudes = [];
 let solId = null;
@@ -8764,7 +8764,7 @@ function solHoras(s) {
   const h = (new Date(s.expira).getTime() - Date.now()) / 3600000;
   return h > 0 ? h : null;
 }
-const solTxtHoras = h => h >= 1 ? 'se borra en ' + Math.floor(h) + ' h' : 'se borra en menos de 1 h';
+const solTxtHoras = h => h >= 48 ? 'se borra en ' + Math.ceil(h / 24) + ' días' : (h >= 1 ? 'se borra en ' + Math.floor(h) + ' h' : 'se borra en menos de 1 h');
 function solDuplicados(s) {
   const q = normTexto([s.nombre, s.apellidos].filter(Boolean).join(' '));
   const cl = q ? clientes.filter(c => normTexto(c.nombre).startsWith(q) || normTexto(c.nombre).includes(q)).slice(0, 6) : [];
@@ -9334,7 +9334,7 @@ $('solBody').addEventListener('click', async e => {
     if (!s.cliente_id && !confirm('Todavía no la ligas a un cliente del Hub. ¿Marcar como capturada y borrar los datos sensibles de todos modos?')) return;
     const msgC = m.docsFolder
       ? '¿Ya descargaste el PDF con los documentos del cliente para tu carpeta de oficina? Al confirmar se borrarán automáticamente de la nube junto con el SSN y banco.'
-      : '¿Ya bajaste y borraste los documentos del cliente en Encyro (si subió alguno)? Al confirmar se borran los datos sensibles.';
+      : '¿Confirmas que ya capturaste esta solicitud? Al confirmar se borran el SSN y datos bancarios de la nube al instante.';
     if (!confirm(msgC)) return;
     if (await solCerrarSolicitud('capturado', s.cliente_id)) toast(m.docsFolder ? 'Capturada. Datos sensibles y fotos borrados de la nube. ✔' : 'Capturada. Datos sensibles borrados. ✔');
   }
@@ -9479,7 +9479,7 @@ document.addEventListener('keydown', e => {
 /* =====================================================================
    v28 · PROTECCIONES (a prueba de errores) + CONTROL DEL NEGOCIO
    ===================================================================== */
-const HUB_VERSION = 'v36';
+const HUB_VERSION = 'v37';
 
 /* ---------- 1) Errores inesperados y falta de internet ---------- */
 let _ultAvisoErr = 0;
@@ -10326,7 +10326,7 @@ function wispTextoOficial(cfg) {
     '      Stores operational client contact records and billing. Sensitive intake',
     '      fields (full SSN, bank details, dependents) are encrypted in transit and',
     '      at rest, masked to last-4 digits in the UI, require audited reveal, auto-hide',
-    '      in 5 minutes, clear clipboard in 30 seconds, and auto-purge within 48 hours',
+    '      in 5 minutes, clear clipboard in 30 seconds, and auto-purge within 7 days',
     '      or upon capture. Client intake photos/PDFs (W-2, 1099, IDs) are uploaded to',
     '      a private write-only dropbox bucket (intake-docs), accessible only to',
     '      authenticated staff via short-lived signed URLs, merged locally for TaxAct',
@@ -10340,7 +10340,7 @@ function wispTextoOficial(cfg) {
     '',
     '4. TECHNICAL SAFEGUARDS (IRS "SECURITY SIX" & FTC SAFEGUARDS RULE)',
     '   - Encrypted Client Transfer (Encyro Pro TLS/AES-256):          ' + chk('encyro'),
-    '   - Encrypted Intake & 48-Hour Auto-Purge (AmericaMex Hub):      ' + chk('intake'),
+    '   - Encrypted Intake & 7-Day Auto-Purge (AmericaMex Hub):        ' + chk('intake'),
     '   - Individual Role-Based Access Control (Admin vs Staff):       ' + chk('rbac'),
     '   - Ephemeral Zero-PII AI & QR Processing (Analítica AI):        ' + chk('ephemeral'),
     '   - Full-Disk Encryption at Rest (BitLocker / FileVault on PCs): ' + chk('bitlocker'),
