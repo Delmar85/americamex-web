@@ -935,6 +935,30 @@ body.sin-red .app{padding-top:38px}
 .btn-priv-montos:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.4);color:#fff}
 .btn-priv-montos.on{background:rgba(255,211,107,.2);border-color:rgba(255,211,107,.58);color:#FFE8A3}
 
+/* Trámites: barrita de días, agrupación visual y 1-clic Listo */
+.tr-daybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-4px 0 12px;padding:9px 11px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.tr-day-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);background:#F8FAFC;color:var(--ink);border-radius:999px;padding:5px 11px;font:600 12.5px/1.15 var(--font);cursor:pointer;transition:background .12s,border-color .12s,color .12s;white-space:nowrap}
+.tr-day-chip:hover{border-color:var(--navy);background:#EBF1F7;color:var(--navy-d)}
+.tr-day-chip.on{background:var(--navy-d);border-color:var(--navy-d);color:#fff}
+.tr-day-chip .cnt{display:inline-block;padding:1px 6px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(15,23,42,.08);color:inherit}
+.tr-day-chip.on .cnt{background:rgba(255,255,255,.22)}
+.tr-day-chip.warn{background:#ECFDF5;border-color:#86EFAC;color:#166534}
+.tr-day-chip.warn:hover{background:#DCFCE7;border-color:#4ADE80}
+.tr-day-chip.warn.on{background:#15803D;border-color:#15803D;color:#fff}
+.tr-day-pick{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-size:12px;font-weight:600;color:var(--muted)}
+.tr-day-pick input[type="date"]{border:1px solid var(--line2);border-radius:8px;padding:4px 8px;font-size:12.5px;color:var(--ink);background:#fff;width:auto}
+tr.tr-day-sep{cursor:default!important;background:#F1F5FA!important}
+tr.tr-day-sep:hover td{background:#F1F5FA!important}
+tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!important;font-size:12.5px;font-weight:800;color:var(--navy-d)}
+.tr-day-sep-in{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tr-day-sep-in span.tr-day-cnt{font-size:11.5px;font-weight:700;color:var(--muted);background:#fff;border:1px solid #D9E4F1;padding:2px 9px;border-radius:999px}
+.btn-mini-listo{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:2.5px 8px;border-radius:999px;border:1px solid #86EFAC;background:#ECFDF5;color:#166534;font:700 11px/1.2 var(--font);cursor:pointer;transition:.12s}
+.btn-mini-listo:hover{background:#15803D;border-color:#15803D;color:#fff}
+.listo-banner{background:#ECFDF5;border:1.5px solid #86EFAC;border-radius:12px;padding:12px 14px;margin:10px 0 14px;color:#14532D;font-size:13.5px;line-height:1.45}
+.listo-banner b{color:#0F5132}
+.btn-ok-solid{background:#15803D;border-color:#15803D;color:#fff;font-weight:700}
+.btn-ok-solid:hover{background:#166534;border-color:#166534;color:#fff}
+
 @media (max-width:1120px){
   .dash-hero-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -1118,8 +1142,18 @@ body.sin-red .app{padding-top:38px}
             <option value="vencido">Compromiso vencido</option>
             <option value="abierto">Con compromiso abierto</option>
           </select>
+          <select class="filtro" id="ordenTr" onchange="renderTramites()" aria-label="Ordenar trámites">
+            <option value="recientes">↕ Más recientes (por día)</option>
+            <option value="antiguos">↕ Más antiguos (por día)</option>
+            <option value="pendientes">↕ Pendientes primero</option>
+            <option value="saldo">↕ Con más saldo primero</option>
+            <option value="limite">↕ Fecha límite próxima</option>
+            <option value="cliente">↕ Cliente (A–Z)</option>
+          </select>
+          <button type="button" class="btn btn-sm hidden" id="btnLimpiarTr" onclick="trResetFiltros()">✕ Limpiar</button>
           <span class="count" id="contadorT"></span>
         </div>
+        <div class="tr-daybar" id="trDiaBar" aria-label="Filtrar trámites por día"></div>
         <div class="tablewrap">
           <table>
             <thead><tr><th>Cliente</th><th>Trámite</th><th>Estado</th><th class="num">Precio</th><th class="num">Pagado</th><th>Cobro</th><th>Fecha límite</th><th>Seguimiento</th></tr></thead>
@@ -1771,6 +1805,19 @@ body.sin-red .app{padding-top:38px}
       <button class="btn btn-danger hidden" id="btnBorrarP" style="margin-right:auto" onclick="borrarPago(pEditId, true)">Eliminar pago</button>
       <button class="btn" onclick="cerrarModalP()">Cancelar</button>
       <button class="btn-primary" id="btnGuardarP" onclick="guardarPago()">Guardar pago</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PAGO COMPLETADO -> ¿MARCAR TRÁMITE COMO LISTO? -->
+<div class="overlay z45 hidden" id="overlayListo" onclick="if(event.target===this)cerrarPregListo()">
+  <div class="modal" style="max-width:440px" role="dialog" aria-modal="true" aria-labelledby="listoTitulo">
+    <h3 id="listoTitulo">🎉 ¡Trámite pagado al 100%!</h3>
+    <div class="listo-banner" id="listoDesc"></div>
+    <p style="font-size:14px;color:var(--ink);margin:0 0 14px"><b>¿Este trámite ya quedó listo o entregado?</b><br><span class="muted" style="font-size:12.5px">Si lo marcas como Listo ya no te aparecerá atorado en pendientes.</span></p>
+    <div class="acts">
+      <button type="button" class="btn" onclick="cerrarPregListo()">No, sigue pendiente</button>
+      <button type="button" class="btn btn-ok-solid" id="btnConfirmarListo" onclick="confirmarTramiteListo()">✅ Sí, marcar como Listo</button>
     </div>
   </div>
 </div>
@@ -3603,20 +3650,111 @@ async function borrarCliente(id) {
   renderDashboard();
 }
 
-/* ---------- TRÁMITES: LISTA ---------- */
+/* ---------- TRÁMITES: LISTA, BARRA POR DÍA Y ORDEN ---------- */
+let trDiaFiltro = 'todos';
+let trListoPendId = null;
+const _DIAS_CORTO = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+const _DIAS_LARGO = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const _MESES_CORTO = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+
+function tramiteDiaClave(t) {
+  const raw = t && (t.fecha_creacion || t.created_at);
+  if (!raw) return '';
+  const d = new Date(raw);
+  return isNaN(d) ? String(raw).slice(0, 10) : claveDia(d);
+}
+function trEtiquetaDiaCorto(k) {
+  const d = parseDia(k);
+  if (!d || isNaN(d)) return k;
+  return _DIAS_CORTO[d.getDay()] + ' ' + d.getDate();
+}
+function trEtiquetaDiaLargo(k) {
+  if (!k) return 'Sin fecha registrada';
+  const d = parseDia(k);
+  if (!d || isNaN(d)) return k;
+  const hoyK = hoyStr(), ayerK = claveDia(sumarDias(inicioDia(new Date()), -1));
+  const anioAct = new Date().getFullYear();
+  const base = _DIAS_LARGO[d.getDay()] + ' ' + d.getDate() + ' ' + _MESES_CORTO[d.getMonth()] + (d.getFullYear() !== anioAct ? ' ' + d.getFullYear() : '');
+  if (k === hoyK) return 'Hoy · ' + base;
+  if (k === ayerK) return 'Ayer · ' + base;
+  return base;
+}
+function trElegirDia(val) {
+  trDiaFiltro = val || 'todos';
+  renderTramites();
+}
+function trResetFiltros() {
+  if ($('buscarT')) $('buscarT').value = '';
+  if ($('filtroEstado')) $('filtroEstado').value = '';
+  if ($('filtroCobro')) $('filtroCobro').value = '';
+  if ($('filtroSeg')) $('filtroSeg').value = '';
+  if ($('ordenTr')) $('ordenTr').value = 'recientes';
+  trDiaFiltro = 'todos';
+  renderTramites();
+}
+function renderTrDiaBar() {
+  const bar = $('trDiaBar');
+  if (!bar) return;
+  const lista = tramites || [];
+  const hoyD = inicioDia(new Date());
+  const hoyK = claveDia(hoyD);
+  const ayerK = claveDia(sumarDias(hoyD, -1));
+  const lunK = claveDia(lunesDe(hoyD));
+  const conteos = new Map();
+  let nSem = 0, nPagSinCerrar = 0;
+  lista.forEach(t => {
+    const dk = tramiteDiaClave(t);
+    if (dk) {
+      conteos.set(dk, (conteos.get(dk) || 0) + 1);
+      if (dk >= lunK && dk <= hoyK) nSem++;
+    }
+    if (esActivo(t) && finanzas(t).k === 'pagado') nPagSinCerrar++;
+  });
+  const diasRecientes = [...conteos.keys()]
+    .filter(k => k !== hoyK && k !== ayerK && k <= hoyK)
+    .sort((a, b) => b.localeCompare(a))
+    .slice(0, 6);
+  const esFechaCustom = /^\d{4}-\d{2}-\d{2}$/.test(trDiaFiltro) && trDiaFiltro !== hoyK && trDiaFiltro !== ayerK && !diasRecientes.includes(trDiaFiltro);
+  const chip = (val, lbl, n, cls) =>
+    '<button type="button" class="tr-day-chip' + (cls ? ' ' + cls : '') + (trDiaFiltro === val ? ' on' : '') + '" onclick="trElegirDia(\'' + val + '\')">' +
+    lbl + (n != null ? ' <span class="cnt">' + n + '</span>' : '') + '</button>';
+
+  let html = chip('todos', 'Todos', lista.length);
+  html += chip('hoy', 'Hoy', conteos.get(hoyK) || 0);
+  html += chip('ayer', 'Ayer', conteos.get(ayerK) || 0);
+  diasRecientes.forEach(k => { html += chip(k, trEtiquetaDiaCorto(k), conteos.get(k)); });
+  html += chip('semana', 'Esta semana', nSem);
+  if (nPagSinCerrar > 0) html += chip('pagados_sin_cerrar', '✅ Pagados sin cerrar', nPagSinCerrar, 'warn');
+  const valPick = /^\d{4}-\d{2}-\d{2}$/.test(trDiaFiltro) ? trDiaFiltro : (trDiaFiltro === 'hoy' ? hoyK : (trDiaFiltro === 'ayer' ? ayerK : ''));
+  html += '<label class="tr-day-pick" title="Ver trámites de cualquier día exacto">📅 Día:<input type="date" id="filtroDiaTr" value="' + esc(valPick) + '" onchange="trElegirDia(this.value || \'todos\')"></label>';
+  if (esFechaCustom) html += '<span class="badge b-wait" style="font-size:11.5px">' + esc(trEtiquetaDiaLargo(trDiaFiltro)) + '</span>';
+  bar.innerHTML = html;
+}
+
 function renderTramites() {
   const vacio = $('tramitesVacio');
   if (tramites === null) {
     $('tbodyTramites').innerHTML = '';
     $('contadorT').textContent = '';
+    if ($('trDiaBar')) $('trDiaBar').innerHTML = '';
     vacio.classList.remove('hidden');
     vacio.textContent = 'No pude leer los trámites. Recarga la página.';
     return;
   }
+  renderTrDiaBar();
   const q = $('buscarT').value.trim();
   const fe = $('filtroEstado').value;
   const fc = $('filtroCobro').value;
   const fs = $('filtroSeg').value;
+  const ord = $('ordenTr') ? $('ordenTr').value : 'recientes';
+  const hoyD = inicioDia(new Date());
+  const hoyK = claveDia(hoyD);
+  const ayerK = claveDia(sumarDias(hoyD, -1));
+  const lunK = claveDia(lunesDe(hoyD));
+  if ($('btnLimpiarTr')) {
+    const hayF = !!(q || fe || fc || fs || trDiaFiltro !== 'todos' || ord !== 'recientes');
+    $('btnLimpiarTr').classList.toggle('hidden', !hayF);
+  }
   const filas = [];
   tramites.forEach(t => {
     const okQ = !q || coincide(q, [nombreTramite(t), t.tipo, t.numero_caso]);
@@ -3632,27 +3770,121 @@ function renderTramites() {
       const okS = fs === 'vencido' ? estados.includes('vencido') : estados.some(x => ['vencido', 'hoy', 'proximo'].includes(x));
       if (!okS) return;
     }
-    filas.push({ t, f });
+    const dk = tramiteDiaClave(t);
+    if (trDiaFiltro === 'hoy' && dk !== hoyK) return;
+    if (trDiaFiltro === 'ayer' && dk !== ayerK) return;
+    if (trDiaFiltro === 'semana' && (!dk || dk < lunK || dk > hoyK)) return;
+    if (trDiaFiltro === 'pagados_sin_cerrar' && !(esActivo(t) && f.k === 'pagado')) return;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(trDiaFiltro) && dk !== trDiaFiltro) return;
+    filas.push({ t, f, dk });
   });
-  const claveT = [q, fe, fc, fs].join('|');
+
+  const tsOf = t => {
+    const r = t && (t.fecha_creacion || t.created_at);
+    const ms = r ? new Date(r).getTime() : 0;
+    return isNaN(ms) ? 0 : ms;
+  };
+  const rankEst = { atrasado: 0, pendiente: 1, en_progreso: 2, completado: 3, cancelado: 4 };
+  filas.sort((a, b) => {
+    if (ord === 'antiguos') return (tsOf(a.t) - tsOf(b.t)) || (Number(a.t.id) - Number(b.t.id));
+    if (ord === 'pendientes') {
+      const ra = rankEst[claveEstado(a.t)] ?? 9, rb = rankEst[claveEstado(b.t)] ?? 9;
+      return (ra - rb) || (tsOf(b.t) - tsOf(a.t));
+    }
+    if (ord === 'saldo') return ((b.f.pendiente || 0) - (a.f.pendiente || 0)) || (tsOf(b.t) - tsOf(a.t));
+    if (ord === 'limite') {
+      const la = a.t.fecha_limite ? String(a.t.fecha_limite).slice(0, 10) : '9999-12-31';
+      const lb = b.t.fecha_limite ? String(b.t.fecha_limite).slice(0, 10) : '9999-12-31';
+      return la.localeCompare(lb) || (tsOf(b.t) - tsOf(a.t));
+    }
+    if (ord === 'cliente') return nombreTramite(a.t).localeCompare(nombreTramite(b.t), 'es') || (tsOf(b.t) - tsOf(a.t));
+    return (tsOf(b.t) - tsOf(a.t)) || (Number(b.t.id) - Number(a.t.id));
+  });
+
+  const claveT = [q, fe, fc, fs, trDiaFiltro, ord].join('|');
   if (claveT !== limTrClave) { limTrClave = claveT; limTr = LIM_PASO; }
   $('contadorT').textContent = filas.length + (filas.length === 1 ? ' trámite' : ' trámites');
   const totalT = filas.length;
-  $('tbodyTramites').innerHTML = filas.slice(0, limTr).map(({ t, f }) =>
-    '<tr data-id="' + esc(t.id) + '"><td><b>' + esc(nombreTramite(t)) + '</b>' + (sinCliente(t) ? ' <span class="badge b-gray">Sin cliente</span>' : '') + '</td><td>' + esc(t.tipo || '—') + '</td><td>' + badgeTramite(t) + '</td>' +
-    '<td class="num">' + (t.monto != null ? money(t.monto) : '—') + '</td>' +
-    '<td class="num">' + (pagos === null ? '—' : money(f.pagado)) + '</td><td>' + badgeCobro(f) + '</td>' +
-    '<td>' + esc(t.fecha_limite ? fechaSolo(t.fecha_limite) : '—') + '</td><td>' + seguimientoBadge(t) + '</td></tr>'
-  ).join('') + filaMas(8, Math.min(limTr, totalT), totalT, 'tr');
+
+  const agruparPorDia = (ord === 'recientes' || ord === 'antiguos');
+  const cntPorDia = new Map();
+  if (agruparPorDia) filas.forEach(x => cntPorDia.set(x.dk, (cntPorDia.get(x.dk) || 0) + 1));
+
+  let ultDia = null;
+  const rowsHtml = [];
+  filas.slice(0, limTr).forEach(({ t, f, dk }) => {
+    if (agruparPorDia && dk !== ultDia) {
+      ultDia = dk;
+      const nDia = cntPorDia.get(dk) || 0;
+      rowsHtml.push('<tr class="tr-day-sep"><td colspan="8"><div class="tr-day-sep-in"><span>📅 ' + esc(trEtiquetaDiaLargo(dk)) + '</span><span class="tr-day-cnt">' + nDia + (nDia === 1 ? ' trámite' : ' trámites') + '</span></div></td></tr>');
+    }
+    const btnListoFila = (esActivo(t) && f.k === 'pagado')
+      ? '<button type="button" class="btn-mini-listo" data-listo-id="' + esc(t.id) + '" title="Ya está pagado · marcar como Listo en 1 clic">✔ Listo</button>'
+      : '';
+    rowsHtml.push(
+      '<tr data-id="' + esc(t.id) + '"><td><b>' + esc(nombreTramite(t)) + '</b>' + (sinCliente(t) ? ' <span class="badge b-gray">Sin cliente</span>' : '') + '</td><td>' + esc(t.tipo || '—') + '</td><td>' + badgeTramite(t) + btnListoFila + '</td>' +
+      '<td class="num">' + (t.monto != null ? money(t.monto) : '—') + '</td>' +
+      '<td class="num">' + (pagos === null ? '—' : money(f.pagado)) + '</td><td>' + badgeCobro(f) + '</td>' +
+      '<td>' + esc(t.fecha_limite ? fechaSolo(t.fecha_limite) : '—') + '</td><td>' + seguimientoBadge(t) + '</td></tr>'
+    );
+  });
+
+  $('tbodyTramites').innerHTML = rowsHtml.join('') + filaMas(8, Math.min(limTr, totalT), totalT, 'tr');
   if (!filas.length) {
     vacio.classList.remove('hidden');
-    vacio.innerHTML = (q || fe || fc || fs) ? 'Ningún trámite coincide con tu búsqueda.' : 'Todavía no hay trámites.<br>Agrega el primero con «Nuevo trámite».';
+    vacio.innerHTML = (q || fe || fc || fs || trDiaFiltro !== 'todos') ? 'Ningún trámite coincide con este filtro.' : 'Todavía no hay trámites.<br>Agrega el primero con «Nuevo trámite».';
   } else {
     vacio.classList.add('hidden');
   }
 }
+
+async function marcarTramiteListo(tid, btn) {
+  const t = (tramites || []).find(x => String(x.id) === String(tid));
+  if (!t) return;
+  if (btn) { btn.disabled = true; btn.textContent = '…'; }
+  try {
+    const patch = { estado: 'completado' };
+    if (tieneColT('fecha_completada') && !t.fecha_completada) patch.fecha_completada = new Date().toISOString();
+    const { data, error } = await supabaseClient.from('tramites').update(patch).eq('id', t.id).select();
+    if (error) throw error;
+    if (!data || !data.length) throw new Error('No se pudo actualizar. Revisa permisos.');
+    await cargarTramites();
+    refrescarTodo();
+    toast('✅ Trámite marcado como Listo (' + nombreTramite(t) + ').');
+  } catch (e) {
+    toast('No pude marcarlo como Listo: ' + e.message, true);
+    if (btn) { btn.disabled = false; btn.textContent = '✔ Listo'; }
+  }
+}
+
+function preguntarSiListo(tid) {
+  const t = (tramites || []).find(x => String(x.id) === String(tid));
+  if (!t || !esActivo(t)) return;
+  const f = finanzas(t);
+  if (f.k !== 'pagado') return;
+  trListoPendId = t.id;
+  const estNom = { pendiente: 'Pendiente', en_progreso: 'En proceso', atrasado: 'Atrasado' }[claveEstado(t)] || 'Pendiente';
+  $('listoDesc').innerHTML = '<b>' + esc(nombreTramite(t)) + '</b> · ' + esc(t.tipo || 'Trámite') + '<br>Pagado completo (' + esc(money(f.pagado)) + ') · Estado actual: <b>' + esc(estNom) + '</b>.';
+  $('overlayListo').classList.remove('hidden');
+}
+function cerrarPregListo() {
+  trListoPendId = null;
+  if ($('overlayListo')) $('overlayListo').classList.add('hidden');
+}
+async function confirmarTramiteListo() {
+  if (trListoPendId == null) return cerrarPregListo();
+  const id = trListoPendId;
+  const btn = $('btnConfirmarListo');
+  if (btn) { btn.disabled = true; btn.textContent = 'Guardando…'; }
+  await marcarTramiteListo(id);
+  if (btn) { btn.disabled = false; btn.textContent = '✅ Sí, marcar como Listo'; }
+  cerrarPregListo();
+}
+
 $('tTipo').addEventListener('input', () => { const pc = precioCatalogo($('tTipo').value); if (pc != null && !$('tMonto').value) $('tMonto').value = pc.toFixed(2); });
 $('tbodyTramites').addEventListener('click', e => {
+  const bl = e.target.closest('[data-listo-id]');
+  if (bl) { e.stopPropagation(); marcarTramiteListo(Number(bl.dataset.listoId), bl); return; }
   const m = e.target.closest('[data-mas]');
   if (m) { limTr = m.dataset.mas.endsWith('-todos') ? Infinity : limTr + LIM_PASO; renderTramites(); return; }
   const tr = e.target.closest('tr[data-id]');
@@ -3699,6 +3931,7 @@ function renderDetalle() {
     '</div>' +
     '<div class="dacts">' +
       '<button class="btn-primary" data-act="pago"' + (pagos === null ? ' disabled' : '') + '>+ Registrar pago</button>' +
+      (esActivo(t) ? '<button class="btn' + (f.k === 'pagado' ? ' btn-ok-solid' : '') + '" data-act="marcarListo">✅ Marcar listo</button>' : '') +
       '<button class="btn" data-act="nuevaAct"' + (actualizaciones === null ? ' disabled' : '') + '>+ Nueva actualización</button>' +
       '<button class="btn" data-act="nuevaTarea"' + (tareas === null ? ' disabled' : '') + '>✅ Nueva tarea</button>' +
       '<button class="btn btn-wa-soft" data-act="seguimiento"' + (tareas === null ? ' disabled' : '') + '>📲 Seguimiento</button>' +
@@ -3755,6 +3988,7 @@ $('detalleBody').addEventListener('click', e => {
   if (!b || b.disabled) return;
   const act = b.dataset.act, id = b.dataset.id;
   if (act === 'cerrar') cerrarDetalle();
+  else if (act === 'marcarListo') { const t = tramiteActual(); if (t) marcarTramiteListo(t.id, b); }
   else if (act === 'editar') { const t = tramiteActual(); if (t) abrirModalT(t.id, t.cliente_id); }
   else if (act === 'pago') abrirModalP();
   else if (act === 'nuevaAct') abrirModalA();
@@ -3925,6 +4159,7 @@ async function guardarPago() {
     const f2 = finanzas(t);
     toast(f2.k === 'pagado' ? 'Pago registrado. Trámite pagado completo.' : 'Pago registrado. Falta ' + money(f2.pendiente) + '.');
     refrescarTodo();
+    if (f2.k === 'pagado' && esActivo(t)) preguntarSiListo(t.id);
   } catch (e) {
     toast('Error al guardar el pago: ' + e.message, true);
   } finally {
@@ -6189,6 +6424,7 @@ async function aplicarDeposito(depId, tramiteId) {
     await cargarDepositos();
     toast('Depósito aplicado. Ya cuenta como pago del trámite.');
     refrescarTodo();
+    preguntarSiListo(tramiteId);
   } catch (e) {
     toast('No pude aplicarlo: ' + e.message, true);
   }
