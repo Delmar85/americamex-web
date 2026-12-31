@@ -931,6 +931,9 @@ body.sin-red .app{padding-top:38px}
 .phead-acts .btn{border-radius:9px}
 .toolbar .btn-primary{border-radius:10px;padding:9px 16px;font-weight:700}
 .toolbar .btn{border-radius:10px}
+.btn-priv-montos{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:rgba(255,255,255,.92);font:600 12.5px/1 var(--font);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn-priv-montos:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.4);color:#fff}
+.btn-priv-montos.on{background:rgba(255,211,107,.2);border-color:rgba(255,211,107,.58);color:#FFE8A3}
 
 @media (max-width:1120px){
   .dash-hero-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1015,7 +1018,10 @@ body.sin-red .app{padding-top:38px}
       <!-- DASHBOARD -->
       <div class="page show" id="page-dashboard">
         <div class="hero-dash">
-          <div class="hd-top"><div><div class="welcome" id="welcomeMsg">Bienvenido de regreso 👋</div><div class="hd-sub" id="hdSub"></div></div></div>
+          <div class="hd-top">
+            <div><div class="welcome" id="welcomeMsg">Bienvenido de regreso 👋</div><div class="hd-sub" id="hdSub"></div></div>
+            <button type="button" class="btn-priv-montos hidden" id="btnPrivMontos" onclick="toggleMontosOficina()" aria-pressed="false" title="Mostrar tus ventas del día, semana, mes y totales (Alt+V)">👁 <span>Ver ventas</span></button>
+          </div>
           <div class="hd-kpis" id="hdKpis"></div>
           <div class="dash-hero-actions" aria-label="Acciones principales">
             <button type="button" class="dha-btn dha-tramite" id="dashBtnNuevoTramite" onclick="abrirModalT()">
@@ -2659,6 +2665,13 @@ async function entrar(user) {
   if (documentos === null || negocio === null) toast('Falta correr el SQL del paso 11 en Supabase (recibos e invoices).', true);
   actualizarBadgesNav();
   $('btnAjustes').classList.toggle('hidden', rol !== 'dueno');
+  verMontosDueno = false;
+  if ($('btnPrivMontos')) {
+    $('btnPrivMontos').classList.toggle('hidden', rol !== 'dueno');
+    $('btnPrivMontos').classList.remove('on');
+    $('btnPrivMontos').setAttribute('aria-pressed', 'false');
+    $('btnPrivMontos').innerHTML = '👁 <span>Ver ventas</span>';
+  }
   llenarTiposList();
   renderDashboard();
   iniciarEnVivo();
@@ -3019,7 +3032,7 @@ function renderDashboard() {
       : '';
     $('dashCobros').innerHTML = alertaTaxHtml + (conf.length
       ? '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">' +
-        (rol === 'dueno' ? '<div class="dt-tot" style="margin:0">Total por cobrar: ' + money(totalPend) + '</div>' : '<span class="muted" style="font-size:12px">' + conf.length + ' trámites con saldo</span>') +
+        (mostrarTotalesOficina() ? '<div class="dt-tot" style="margin:0">Total por cobrar: ' + money(totalPend) + '</div>' : '<span class="muted" style="font-size:12px">' + conf.length + (conf.length === 1 ? ' trámite con saldo' : ' trámites con saldo') + '</span>') +
         '<button class="btn btn-sm" type="button" onclick="irA(\'cobros\')">💵 Control de cobros →</button></div>' +
         conf.slice(0, 6).map(x => '<div class="row click" data-tid="' + esc(x.t.id) + '"><div><b>' + esc(nombreTramite(x.t)) + '</b><small>' + esc(x.t.tipo || 'Trámite') + '</small></div>' + badgeCobro(x.f) + '</div>').join('') +
         (conf.length > 6 ? '<div class="more" style="cursor:pointer" onclick="irA(\'cobros\')">Ver los ' + conf.length + ' saldos en Control de Cobros →</div>' : '')
@@ -4507,7 +4520,7 @@ function renderPobox() {
     '<div class="mbox' + (n('sinfecha') ? ' pb-clic" data-pbf="sinfecha' : '') + '"><span>Cajas activas</span><b>' + act.length + '</b><small>' + (n('sinfecha') ? '⚪ ' + n('sinfecha') + ' sin fecha de vencimiento' : (poboxes.length - act.length) + ' cerradas') + '</small></div>' +
     '<div class="mbox ' + (ven ? 'm-red' : '') + ' pb-clic" data-pbf="vencidas"><span>🔴 Vencidas</span><b>' + ven + '</b><small>avisar y cobrar</small></div>' +
     '<div class="mbox ' + (por ? 'm-yellow' : '') + ' pb-clic" data-pbf="porvencer"><span>🟡 Por vencer</span><b>' + por + '</b><small>en los próximos ' + PB_AVISO + ' días</small></div>' +
-    '<div class="mbox m-green pb-clic" data-pbf="corriente"><span>🟢 Al corriente</span><b>' + cor + '</b><small>' + (debe > 0 ? 'por cobrar ' + money(debe) : 'todo pagado') + '</small></div>';
+    '<div class="mbox m-green pb-clic" data-pbf="corriente"><span>🟢 Al corriente</span><b>' + cor + '</b><small>' + (debe > 0 ? (mostrarTotalesOficina() ? 'por cobrar ' + money(debe) : 'con saldos pendientes') : 'todo pagado') + '</small></div>';
   const q = $('pbBuscar').value.trim(), fl = $('pbFiltro').value;
   const filas = poboxes.filter(p => {
     const e = pbEstado(p);
@@ -5080,7 +5093,7 @@ function renderDashDia() {
   const add = (n, ico, txt, sub, ir, urg) => items.push({ n, ico, txt, sub, ir, urg });
   if (pagos !== null && typeof resumenCobrosGlobal === 'function') {
     const fg = resumenCobrosGlobal().fugasTax;
-    if (fg.length) add(fg.length, '🚨', fg.length === 1 ? 'impuesto enviado/listo SIN liquidar' : 'impuestos enviados/listos SIN liquidar', money(fg.reduce((s, x) => s + (x.f.pendiente || 0), 0)) + ' por cobrar', 'cobros-fugas', true);
+    if (fg.length) add(fg.length, '🚨', fg.length === 1 ? 'impuesto enviado/listo SIN liquidar' : 'impuestos enviados/listos SIN liquidar', mostrarTotalesOficina() ? money(fg.reduce((s, x) => s + (x.f.pendiente || 0), 0)) + ' por cobrar' : 'revisar y cobrar en Control de Cobros', 'cobros-fugas', true);
   }
   const solN = (solicitudes || []).filter(x => x.estado === 'nuevo').length;
   add(solN, '📥', solN === 1 ? 'solicitud nueva por capturar' : 'solicitudes nuevas por capturar', 'se borran a los 7 días', 'solicitudes', true);
@@ -7760,14 +7773,15 @@ function renderImpuestos() {
 
   // resumen del año / filtro
   const mapaT = new Map((tramites || []).map(t => [String(t.id), t]));
-  let cobrado = 0, porCobrar = 0, atoradas = 0, enProceso = 0, sinEst = 0, sinPrecioImp = 0, fugasImp = 0;
+  let cobrado = 0, porCobrar = 0, nPorCobrar = 0, aceptadas = 0, atoradas = 0, enProceso = 0, sinEst = 0, sinPrecioImp = 0, fugasImp = 0;
   lista.forEach(d => {
     if (impFaltaEst(d)) sinEst++;
+    if (d.estado === 'aceptado') aceptadas++;
     const t = mapaT.get(String(d.tramite_id));
     if (t) {
       const f = finanzas(t);
       cobrado += f.pagado;
-      if (f.k === 'sin_pago' || f.k === 'parcial') porCobrar += f.pendiente;
+      if (f.k === 'sin_pago' || f.k === 'parcial') { porCobrar += f.pendiente; nPorCobrar++; }
       if (f.k === 'sin_precio' && !f.gratis) sinPrecioImp++;
       if (IMP_ESTADOS_COBRO_CRITICO.includes(d.estado) && (f.k === 'sin_pago' || f.k === 'parcial' || (f.k === 'sin_precio' && !f.gratis))) fugasImp++;
     } else if (d.estado !== 'archivado') {
@@ -7776,11 +7790,14 @@ function renderImpuestos() {
     if (d.estado !== 'archivado' && d.estado !== 'aceptado') enProceso++;
     if (impNivel(d).n === 2) atoradas++;
   });
+  const verTotImp = mostrarTotalesOficina();
   $('impResumen').innerHTML =
     '<div class="mbox' + (sinEst ? ' m-yellow' : '') + '"><span>En proceso</span><b>' + enProceso + '</b><small>' + (sinEst ? '🏛 ' + sinEst + (sinEst === 1 ? ' falta mandar el estatal' : ' faltan de mandar el estatal') : 'sin aceptar todavía') + '</small></div>' +
     '<div class="mbox ' + (atoradas ? 'm-red' : '') + '"><span>Atoradas</span><b>' + atoradas + '</b><small>' + (atoradas ? 'llevan demasiado en su cuadro' : 'nada atorado') + '</small></div>' +
-    '<div class="mbox ' + (porCobrar > 0 ? 'm-yellow' : '') + '" style="cursor:pointer" onclick="if($(\'impCobro\')){$(\'impCobro\').value=\'debe\';renderImpuestos();}"><span>Por cobrar</span><b>' + money(porCobrar) + '</b><small>' + (sinPrecioImp ? '⚠️ +' + sinPrecioImp + ' sin precio · clic para filtrar' : 'saldo de estas declaraciones') + '</small></div>' +
-    '<div class="mbox m-green"><span>Cobrado</span><b>' + money(cobrado) + '</b><small>ya está en Reportes</small></div>';
+    '<div class="mbox ' + ((verTotImp ? porCobrar > 0 : nPorCobrar > 0) ? 'm-yellow' : '') + '" style="cursor:pointer" onclick="if($(\'impCobro\')){$(\'impCobro\').value=\'debe\';renderImpuestos();}"><span>' + (verTotImp ? 'Por cobrar' : 'Con saldo') + '</span><b>' + (verTotImp ? money(porCobrar) : nPorCobrar) + '</b><small>' + (sinPrecioImp ? '⚠️ +' + sinPrecioImp + ' sin precio · clic para filtrar' : (verTotImp ? 'saldo de estas declaraciones' : 'declaraciones por liquidar · clic para filtrar')) + '</small></div>' +
+    (verTotImp
+      ? '<div class="mbox m-green"><span>Cobrado</span><b>' + money(cobrado) + '</b><small>ya está en Reportes</small></div>'
+      : '<div class="mbox m-green"><span>Aceptadas</span><b>' + aceptadas + '</b><small>aceptadas por el IRS</small></div>');
 
   if ($('impFugasBanner')) {
     if (fugasImp > 0 || sinPrecioImp > 0) {
@@ -8593,7 +8610,7 @@ function renderItin() {
     '<div class="mbox ' + (porEnviar ? 'm-yellow' : '') + '"><span>Listos para enviar</span><b>' + porEnviar + '</b><small>docs y W-7 completos</small></div>' +
     '<div class="mbox"><span>Esperando al IRS</span><b>' + esperando + '</b><small>' + (tarde ? tarde + ' con más de 11 semanas' : 'tardan de 7 a 11 semanas') + '</small></div>' +
     '<div class="mbox ' + (evidencia ? 'm-red' : '') + '"><span>Piden evidencia</span><b>' + evidencia + '</b><small>' + (evidencia ? 'hay que responder' : 'nada pendiente') + '</small></div>' +
-    '<div class="mbox ' + (sinEst ? 'm-yellow' : 'm-green') + '"><span>Números recibidos</span><b>' + listos + '</b><small>' + (sinEst ? '🏛 ' + sinEst + ' falta' + (sinEst === 1 ? '' : 'n') + ' mandar el estatal' + (porCobrar > 0 ? ' · por cobrar ' + money(porCobrar) : '') : (porCobrar > 0 ? 'Por cobrar: ' + money(porCobrar) : 'todo cobrado')) + '</small></div>';
+    '<div class="mbox ' + (sinEst ? 'm-yellow' : 'm-green') + '"><span>Números recibidos</span><b>' + listos + '</b><small>' + (sinEst ? '🏛 ' + sinEst + ' falta' + (sinEst === 1 ? '' : 'n') + ' mandar el estatal' + (porCobrar > 0 && mostrarTotalesOficina() ? ' · por cobrar ' + money(porCobrar) : '') : (porCobrar > 0 ? (mostrarTotalesOficina() ? 'Por cobrar: ' + money(porCobrar) : 'con saldos pendientes') : 'todo cobrado')) + '</small></div>';
 
   // cartas sin ubicar
   const sin = (itCartas || []).filter(c => c.itin_id == null);
@@ -10016,7 +10033,27 @@ function fechaFlexible(s) {
   return y + '-' + pad2(mes) + '-' + pad2(dia);
 }
 
-/* ---------- 5) Encabezado del Dashboard: números del negocio de un vistazo ---------- */
+/* ---------- 5) Encabezado del Dashboard: Modo Discreto por defecto + números del negocio en 1 clic ---------- */
+let verMontosDueno = false;
+function mostrarTotalesOficina() { return rol === 'dueno' && verMontosDueno; }
+function toggleMontosOficina(forzar) {
+  if (rol !== 'dueno') return;
+  verMontosDueno = typeof forzar === 'boolean' ? forzar : !verMontosDueno;
+  const b = $('btnPrivMontos');
+  if (b) {
+    b.classList.toggle('on', verMontosDueno);
+    b.setAttribute('aria-pressed', verMontosDueno ? 'true' : 'false');
+    b.innerHTML = verMontosDueno ? '🙈 <span>Ocultar ventas</span>' : '👁 <span>Ver ventas</span>';
+    b.title = verMontosDueno ? 'Ocultar totales de dinero en pantalla (Alt+V)' : 'Mostrar tus ventas del día, semana, mes y totales (Alt+V)';
+  }
+  refrescarTodo();
+}
+document.addEventListener('keydown', e => {
+  if (e.altKey && !e.ctrlKey && !e.metaKey && String(e.key || '').toLowerCase() === 'v' && rol === 'dueno' && $('app') && !$('app').classList.contains('hidden')) {
+    e.preventDefault();
+    toggleMontosOficina();
+  }
+});
 function ingresosEntre(ini, fin) {
   let s = 0;
   (pagos || []).forEach(p => { const f = parseDia(p.fecha); if (f >= ini && f < fin) s += Number(p.monto) || 0; });
@@ -10031,7 +10068,7 @@ function renderDashHero() {
   const lista = tramites || [];
   let porCobrar = 0, nDeben = 0;
   if (pagos !== null) lista.forEach(t => { const f = finanzas(t); if (f.k === 'sin_pago' || f.k === 'parcial') { porCobrar += f.pendiente; nDeben++; } });
-  if (rol === 'dueno' && pagos !== null) {
+  if (mostrarTotalesOficina() && pagos !== null) {
     const hs = hoyStr();
     const iniMes = new Date(hoy.getFullYear(), hoy.getMonth(), 1), iniAnt = new Date(hoy.getFullYear(), hoy.getMonth() - 1, 1);
     const finAnt = new Date(iniAnt.getFullYear(), iniAnt.getMonth(), Math.min(hoy.getDate(), new Date(hoy.getFullYear(), hoy.getMonth(), 0).getDate()) + 1);
@@ -11092,11 +11129,13 @@ function renderCobros() {
   const cajaHoy = typeof cajaDelDia === 'function' ? cajaDelDia(hoyStr()) : { total: 0, nPagos: 0, nDeps: 0 };
   const nMovsHoy = (cajaHoy.nPagos || 0) + (cajaHoy.nDeps || 0);
 
+  const verTotCob = mostrarTotalesOficina();
+  const nConSaldo = r.saldosTax.length + r.saldosOtros.length;
   $('cobKpis').innerHTML =
-    '<div class="mbox ' + (r.fugasTax.length ? 'm-red' : 'm-green') + '"><span>🚨 Fugas en Taxes</span><b>' + r.fugasTax.length + '</b><small>' + (r.fugasTax.length ? money(r.totalFugasUsd) + ' en enviados/listos' : 'Ninguna fuga detectada ✅') + '</small></div>' +
+    '<div class="mbox ' + (r.fugasTax.length ? 'm-red' : 'm-green') + '"><span>🚨 Fugas en Taxes</span><b>' + r.fugasTax.length + '</b><small>' + (r.fugasTax.length ? (verTotCob ? money(r.totalFugasUsd) + ' en enviados/listos' : 'enviados/listos sin liquidar') : 'Ninguna fuga detectada ✅') + '</small></div>' +
     '<div class="mbox ' + (r.sinPrecioTax.length ? 'm-yellow' : '') + '"><span>⚠️ Taxes sin precio</span><b>' + r.sinPrecioTax.length + '</b><small>' + (r.sinPrecioTax.length ? 'Falta capturar monto' : 'Todos con precio ✅') + '</small></div>' +
-    '<div class="mbox ' + (r.totalPorCobrar > 0 ? 'm-yellow' : 'm-green') + '"><span>💵 Total por cobrar</span><b>' + money(r.totalPorCobrar) + '</b><small>' + (r.saldosTax.length + r.saldosOtros.length) + ' clientes con saldo</small></div>' +
-    '<div class="mbox m-green"><span>✅ Cobrado hoy</span><b>' + money(cajaHoy.total) + '</b><small>' + nMovsHoy + (nMovsHoy === 1 ? ' cobro / depósito hoy' : ' cobros / depósitos hoy') + '</small></div>';
+    '<div class="mbox ' + (nConSaldo > 0 ? 'm-yellow' : 'm-green') + '"><span>' + (verTotCob ? '💵 Total por cobrar' : '💵 Clientes con saldo') + '</span><b>' + (verTotCob ? money(r.totalPorCobrar) : nConSaldo) + '</b><small>' + (verTotCob ? nConSaldo + ' clientes con saldo' : 'abre cada fila para ver y cobrar') + '</small></div>' +
+    '<div class="mbox m-green"><span>' + (verTotCob ? '✅ Cobrado hoy' : '✅ Movimientos hoy') + '</span><b>' + (verTotCob ? money(cajaHoy.total) : nMovsHoy) + '</b><small>' + (verTotCob ? nMovsHoy + (nMovsHoy === 1 ? ' cobro / depósito hoy' : ' cobros / depósitos hoy') : (nMovsHoy === 1 ? 'cobro o depósito registrado hoy' : 'cobros / depósitos registrados hoy')) + '</small></div>';
 
   const todosMap = new Map();
   [...r.fugasTax, ...r.saldosTax, ...r.sinPrecioTax, ...r.saldosOtros, ...r.sinPrecioOtros].forEach(x => {
@@ -11179,7 +11218,8 @@ function cobrosImprimirLista() {
     : '<tr><td colspan="6" style="text-align:center;padding:24px">No hay saldos pendientes ✅</td></tr>';
   const w = window.open('', '_blank');
   if (!w) { toast('Tu navegador bloqueó la ventana de impresión.', true); return; }
-  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Control de Cobros — AmericaMex</title><style>body{font-family:Arial,sans-serif;color:#111;margin:20px 24px;font-size:12px}h1{margin:0 0 4px;font-size:18px;color:#0D2137}.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0D2137;padding-bottom:10px;margin-bottom:14px}.sum{display:flex;gap:14px;margin-bottom:14px}.box{flex:1;border:1px solid #cbd5e1;border-radius:8px;padding:8px 12px}.box small{display:block;color:#64748b;font-size:10px;text-transform:uppercase}.box b{font-size:16px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:7px 8px;vertical-align:top}th{background:#f1f5f9;text-align:left;font-size:11px;text-transform:uppercase}small{color:#475569}@media print{@page{size:letter;margin:12mm}}</style></head><body><div class="top"><div><h1>Control de Cobros Pendientes — AmericaMex</h1><small>Fecha de corte: ' + esc(hoyTxt) + '</small></div><div><b>Total por cobrar: ' + money(r.totalPorCobrar) + '</b></div></div><div class="sum"><div class="box"><small>Fugas críticas Taxes</small><b>' + r.fugasTax.length + ' (' + money(r.totalFugasUsd) + ')</b></div><div class="box"><small>Taxes sin precio</small><b>' + r.sinPrecioTax.length + '</b></div><div class="box"><small>Total cuentas por cobrar</small><b>' + (r.saldosTax.length + r.saldosOtros.length) + '</b></div></div><table><thead><tr><th>Cliente / Teléfono</th><th>Concepto / Estado</th><th style="text-align:right">Precio</th><th style="text-align:right">Pagado</th><th style="text-align:right">Falta</th><th>Notas / Cobro</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></body></html>');
+  const verTotPr = mostrarTotalesOficina();
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Control de Cobros — AmericaMex</title><style>body{font-family:Arial,sans-serif;color:#111;margin:20px 24px;font-size:12px}h1{margin:0 0 4px;font-size:18px;color:#0D2137}.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0D2137;padding-bottom:10px;margin-bottom:14px}.sum{display:flex;gap:14px;margin-bottom:14px}.box{flex:1;border:1px solid #cbd5e1;border-radius:8px;padding:8px 12px}.box small{display:block;color:#64748b;font-size:10px;text-transform:uppercase}.box b{font-size:16px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:7px 8px;vertical-align:top}th{background:#f1f5f9;text-align:left;font-size:11px;text-transform:uppercase}small{color:#475569}@media print{@page{size:letter;margin:12mm}}</style></head><body><div class="top"><div><h1>Control de Cobros Pendientes — AmericaMex</h1><small>Fecha de corte: ' + esc(hoyTxt) + '</small></div><div><b>' + (verTotPr ? 'Total por cobrar: ' + money(r.totalPorCobrar) : (r.saldosTax.length + r.saldosOtros.length) + ' cuentas con saldo') + '</b></div></div><div class="sum"><div class="box"><small>Fugas críticas Taxes</small><b>' + r.fugasTax.length + (verTotPr ? ' (' + money(r.totalFugasUsd) + ')' : '') + '</b></div><div class="box"><small>Taxes sin precio</small><b>' + r.sinPrecioTax.length + '</b></div><div class="box"><small>Total cuentas por cobrar</small><b>' + (r.saldosTax.length + r.saldosOtros.length) + '</b></div></div><table><thead><tr><th>Cliente / Teléfono</th><th>Concepto / Estado</th><th style="text-align:right">Precio</th><th style="text-align:right">Pagado</th><th style="text-align:right">Falta</th><th>Notas / Cobro</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></body></html>');
   w.document.close();
   setTimeout(() => w.print(), 300);
 }
@@ -11712,7 +11752,7 @@ function renderMensajes() {
 
   $('msgKpis').innerHTML =
     '<div class="mbox ' + (pendientes.length ? 'm-yellow' : 'm-green') + '"><span>📲 Pendientes hoy</span><b>' + pendientes.length + '</b><small>' + (pendientes.length ? 'Ordenados por prioridad' : '¡Cola vacía! Todo al día ✅') + '</small></div>' +
-    '<div class="mbox ' + (cCobro.length ? 'm-red' : 'm-green') + '"><span>🚨 Cobros / Saldos</span><b>' + cCobro.length + '</b><small>' + (cCobro.length ? money(totalCobroUsd) + ' por recordar' : 'Sin saldos en cola ✅') + '</small></div>' +
+    '<div class="mbox ' + (cCobro.length ? 'm-red' : 'm-green') + '"><span>🚨 Cobros / Saldos</span><b>' + cCobro.length + '</b><small>' + (cCobro.length ? (mostrarTotalesOficina() ? money(totalCobroUsd) + ' por recordar' : 'recordatorios de saldo') : 'Sin saldos en cola ✅') + '</small></div>' +
     '<div class="mbox ' + ((cFirma.length + cDocs.length) ? 'm-yellow' : '') + '"><span>✍️ Firmas y 📄 Docs</span><b>' + (cFirma.length + cDocs.length) + '</b><small>' + cFirma.length + ' firmas · ' + cDocs.length + ' faltan docs</small></div>' +
     '<div class="mbox m-green"><span>✅ Enviados hoy</span><b>' + enviadosHoy.length + '</b><small>Sincronizado para todo el equipo</small></div>';
 
