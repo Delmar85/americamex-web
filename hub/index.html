@@ -870,6 +870,81 @@ body.sin-red .app{padding-top:38px}
 @media (min-width:861px) and (max-width:980px){.topbar{flex-wrap:wrap}.top-acts{margin-left:auto}.gsearch{order:3;flex-basis:100%;max-width:none}}
 @media (max-width:860px){.side-tools{display:none}.top-acts{gap:6px;margin-left:auto}.top-tools-wrap{display:inline-flex}}
 @media (min-width:560px) and (max-width:860px){.top-acts .btn.btn-top-tools > span.top-tools-lbl{display:inline}}
+
+/* v40 · DASHBOARD ACCIONES GRANDES, FLUJO BIDIRECCIONAL CLIENTE↔TRÁMITE Y PULIDO VISUAL */
+.dash-hero-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:13px}
+.dha-btn{position:relative;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 15px;min-height:76px;border-radius:14px;border:1.5px solid transparent;cursor:pointer;transition:transform .16s var(--ease),box-shadow .16s,background .16s,border-color .16s;min-width:0}
+.dha-btn:hover{transform:translateY(-2px)}
+.dha-btn:active{transform:translateY(0)}
+.dha-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
+.dha-ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.dha-txt{min-width:0;flex:1}
+.dha-txt b{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font:800 14.5px/1.2 var(--font-d);letter-spacing:-.01em}
+.dha-txt small{display:block;font-size:12px;font-weight:500;margin-top:3px;line-height:1.28}
+.dha-pill{display:inline-block;padding:2px 7px;border-radius:999px;font:800 9.5px/1.3 var(--font-d);letter-spacing:.05em;text-transform:uppercase}
+
+.dha-tramite{background:#fff;color:var(--navy-d);border-color:rgba(255,255,255,.92);box-shadow:0 12px 26px -14px rgba(0,0,0,.5)}
+.dha-tramite:hover{background:#F5F9FF;box-shadow:0 16px 30px -14px rgba(0,0,0,.55)}
+.dha-tramite .dha-ico{background:var(--navy-d);color:#fff}
+.dha-tramite .dha-txt small{color:#4B5E75}
+
+.dha-cliente{background:#fff;color:var(--navy-d);border-color:rgba(255,255,255,.92);box-shadow:0 12px 26px -14px rgba(0,0,0,.5)}
+.dha-cliente:hover{background:#F5F9FF;box-shadow:0 16px 30px -14px rgba(0,0,0,.55)}
+.dha-cliente .dha-ico{background:#E6F0FA;color:var(--navy)}
+.dha-cliente .dha-txt small{color:#4B5E75}
+
+.dha-analitica{background:linear-gradient(135deg,#1B436E 0%,#102C4B 100%);color:#fff;border-color:rgba(255,255,255,.28);box-shadow:0 12px 26px -14px rgba(0,0,0,.55)}
+.dha-analitica:hover{background:linear-gradient(135deg,#215083 0%,#13365B 100%);border-color:rgba(255,255,255,.46)}
+.dha-analitica .dha-ico{background:linear-gradient(135deg,#E53935,#C62828);color:#fff;box-shadow:0 6px 14px -6px rgba(229,57,53,.8)}
+.dha-analitica .dha-txt small{color:rgba(226,238,252,.84)}
+.dha-analitica .dha-pill{background:rgba(255,255,255,.18);color:#FFE082}
+
+.dha-cobro{background:linear-gradient(135deg,#E53935 0%,#C62828 100%);color:#fff;border-color:rgba(255,190,188,.3);box-shadow:0 12px 26px -12px rgba(229,57,53,.7)}
+.dha-cobro:hover{background:linear-gradient(135deg,#EF4444 0%,#D32F2F 100%);box-shadow:0 16px 28px -12px rgba(229,57,53,.85)}
+.dha-cobro .dha-ico{background:rgba(255,255,255,.18);color:#fff}
+.dha-cobro .dha-txt small{color:rgba(255,240,240,.88)}
+
+.hero-dash .quickbar.quickbar-sec{margin:0;gap:7px;padding-top:11px;border-top:1px solid rgba(255,255,255,.12)}
+.hero-dash .quickbar.quickbar-sec .btn{padding:7px 12px;font-size:12.5px;border-radius:10px;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.16)}
+.hero-dash .quickbar.quickbar-sec .btn:hover{background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.32)}
+.hero-dash .quickbar.quickbar-sec .btn-wa-soft{background:rgba(21,128,61,.34);border-color:rgba(110,231,160,.45);color:#fff}
+.hero-dash .quickbar.quickbar-sec .btn-wa-soft:hover{background:rgba(21,128,61,.48)}
+
+/* Flujo bidireccional dentro de modales */
+.f-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.f-head label{margin-bottom:0}
+.btn-inline-new{display:inline-flex;align-items:center;gap:5px;border:1px solid #B6CBE2;background:#EBF3FC;color:var(--navy-d);border-radius:999px;padding:4px 11px;font:700 12px/1.2 var(--font);transition:background .12s,color .12s,border-color .12s}
+.btn-inline-new:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.t-nc-box{background:#F3F8FE;border:1.5px solid #B6CBE2;border-radius:13px;padding:13px 14px;margin-bottom:14px}
+.t-nc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #D6E4F3}
+.t-nc-head b{font:800 13px var(--font-d);color:var(--navy-d)}
+.t-nc-box .f{margin-bottom:10px}
+.t-nc-box .f2{margin-bottom:10px}
+.t-nc-box .f2:last-child,.t-nc-box .f:last-child{margin-bottom:0}
+.t-sin-match{margin-top:7px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 11px;border-radius:10px;background:#EBF3FC;border:1px dashed #8EB0D4;font-size:12px;color:var(--navy-d)}
+.modal .acts{flex-wrap:wrap}
+.btn-save-alt{background:#F4F7FB;border-color:#C5D5E8;color:var(--navy-d);font-weight:700}
+.btn-save-alt:hover{background:#E7EFF8;border-color:var(--navy)}
+
+/* Pulido general de botones y perfiles */
+.phead-acts .btn-primary{padding:8px 15px;border-radius:9px;font-weight:700}
+.phead-acts .btn{border-radius:9px}
+.toolbar .btn-primary{border-radius:10px;padding:9px 16px;font-weight:700}
+.toolbar .btn{border-radius:10px}
+
+@media (max-width:1120px){
+  .dash-hero-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .dash-hero-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .dha-btn{padding:11px 11px;min-height:68px;gap:9px;border-radius:12px}
+  .dha-ico{width:36px;height:36px;border-radius:10px}
+  .dha-ico svg{width:19px;height:19px}
+  .dha-txt b{font-size:13px}
+  .dha-txt small{font-size:11px}
+  .dha-pill{display:none}
+  .modal .acts .btn,.modal .acts .btn-primary{flex:1 1 auto;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -916,7 +991,7 @@ body.sin-red .app{padding-top:38px}
       <button type="button" onclick="window.open('../index.html','_blank','noopener')" title="Abrir americamextax.com"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Página Web</button>
     </div>
     <div class="side-foot">
-      <div class="ver" id="hubVer">AmericaMex Hub · v39</div>
+      <div class="ver" id="hubVer">AmericaMex Hub · v40</div>
       <div class="user-row">
         <div class="avatar" id="userInitial">D</div>
         <div class="who"><b id="userName">Usuario</b><span id="userRol" class="rol-tag">Asociado</span></div>
@@ -942,11 +1017,28 @@ body.sin-red .app{padding-top:38px}
         <div class="hero-dash">
           <div class="hd-top"><div><div class="welcome" id="welcomeMsg">Bienvenido de regreso 👋</div><div class="hd-sub" id="hdSub"></div></div></div>
           <div class="hd-kpis" id="hdKpis"></div>
-          <div class="quickbar">
-            <button class="btn btn-quick" onclick="abrirRapido('cobro')">⚡ Cobro / Depósito <small>mostrador</small></button>
+          <div class="dash-hero-actions" aria-label="Acciones principales">
+            <button type="button" class="dha-btn dha-tramite" id="dashBtnNuevoTramite" onclick="abrirModalT()">
+              <span class="dha-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11v6M9 14h6"/></svg></span>
+              <span class="dha-txt"><b>+ Nuevo Trámite</b><small>Elige o crea cliente aquí</small></span>
+            </button>
+            <button type="button" class="dha-btn dha-cliente" id="dashBtnNuevoCliente" onclick="abrirModal()">
+              <span class="dha-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M17 11h6"/></svg></span>
+              <span class="dha-txt"><b>+ Nuevo Cliente</b><small>Alta rápida + agregar trámite</small></span>
+            </button>
+            <button type="button" class="dha-btn dha-analitica" id="dashBtnAnalitica" onclick="abrirAnalitica()">
+              <span class="dha-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V7M17 16v-3"/></svg></span>
+              <span class="dha-txt"><b>Analítica AI <span class="dha-pill">Cotizar</span></b><small>Cotiza, requisitos y pasa al Hub</small></span>
+            </button>
+            <button type="button" class="dha-btn dha-cobro" id="dashBtnCobro" onclick="abrirRapido('cobro')">
+              <span class="dha-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+              <span class="dha-txt"><b>Cobro / Depósito</b><small>Mostrador y consultas</small></span>
+            </button>
+          </div>
+          <div class="quickbar quickbar-sec">
             <button class="btn btn-wa-soft" onclick="irA('mensajes')">📲 Mensajes de Hoy <small id="dashMsgSub">cola automática</small></button>
             <button class="btn" onclick="abrirSolLink()">📥 Enlace / QR <small>form / carta 20s</small></button>
-            <button class="btn" onclick="abrirModal()">👤 + Cliente <small>alta rápida</small></button>
+            <button class="btn" onclick="abrirAnalitica({ modo: 'pdf' })">✍️ Firmar PDF <small>8879 / 8453</small></button>
             <button class="btn" onclick="abrirCorte()">🔐 Corte de caja <small>al cerrar</small></button>
           </div>
         </div>
@@ -1282,7 +1374,8 @@ body.sin-red .app{padding-top:38px}
     <div class="f"><label for="fNotas">Notas</label><textarea id="fNotas"></textarea></div>
     <div class="acts">
       <button class="btn" onclick="cerrarModal()">Cancelar</button>
-      <button class="btn-primary" id="btnGuardar" onclick="guardarCliente()">Guardar cliente</button>
+      <button class="btn btn-save-alt" id="btnGuardar" onclick="guardarCliente(false)">Solo guardar</button>
+      <button class="btn-primary" id="btnGuardarYTramite" onclick="guardarCliente(true)">Guardar y + Trámite →</button>
     </div>
   </div>
 </div>
@@ -1591,7 +1684,33 @@ body.sin-red .app{padding-top:38px}
     <h3 id="modalTTitulo">Nuevo trámite</h3>
     <div class="hint hidden" id="tHint">Para guardar fecha límite y número de caso falta correr el SQL del paso 3 en Supabase. Mientras tanto esos dos campos no se guardan.</div>
     <div class="hint hidden" id="tHint6">Para registrar trámites sin cliente (consultas, otros) falta correr el SQL del paso 6 en Supabase.</div>
-    <div class="f"><label for="tCliente">Cliente *</label><input id="tClienteFiltro" type="search" placeholder="Escribe nombre o teléfono para filtrar…" oninput="filtrarClienteT()" style="margin-bottom:6px" autocomplete="off"><select id="tCliente" onchange="alternarOtro(true)"></select></div>
+    <div class="f" id="tClienteWrap">
+      <div class="f-head">
+        <label for="tCliente">Cliente *</label>
+        <button type="button" class="btn-inline-new" id="tNuevoCliToggle" onclick="toggleNuevoClienteT(true)">+ Cliente nuevo aquí</button>
+      </div>
+      <input id="tClienteFiltro" type="search" placeholder="Escribe nombre o teléfono para filtrar…" oninput="filtrarClienteT()" style="margin-bottom:6px" autocomplete="off">
+      <select id="tCliente" onchange="alternarOtro(true)"></select>
+      <div class="t-sin-match hidden" id="tSinMatchCli">
+        <span>¿No está registrado todavía?</span>
+        <button type="button" class="btn-inline-new" id="tSinMatchBtn" onclick="toggleNuevoClienteT(true)">+ Crear cliente aquí</button>
+      </div>
+    </div>
+    <div class="t-nc-box hidden" id="tNuevoCliBox">
+      <div class="t-nc-head">
+        <b>👤 Crear cliente nuevo para este trámite</b>
+        <button type="button" class="btn-inline-new" id="tNuevoCliBack" onclick="toggleNuevoClienteT(false)">← Elegir existente</button>
+      </div>
+      <div class="f"><label for="tNcNombre">Nombre completo del cliente *</label><input id="tNcNombre" type="text" placeholder="Ej. María González"></div>
+      <div class="f2">
+        <div class="f"><label for="tNcTelefono">Teléfono</label><input id="tNcTelefono" type="tel" placeholder="(619) 555-0100"></div>
+        <div class="f"><label for="tNcCorreo">Correo</label><input id="tNcCorreo" type="email" placeholder="opcional"></div>
+      </div>
+      <div class="f2">
+        <div class="f"><label for="tNcDireccion">Dirección</label><input id="tNcDireccion" type="text" placeholder="opcional"></div>
+        <div class="f" id="tNcIdiomaWrap"><label for="tNcIdioma">Idioma</label><select id="tNcIdioma"><option value="es">Español</option><option value="en">English</option></select></div>
+      </div>
+    </div>
     <div class="f hidden" id="tOtroWrap"><label for="tOtroNombre">Nombre o referencia *</label><input id="tOtroNombre" type="text" placeholder="Ej. Consulta – Juan Pérez"></div>
     <div class="f"><label for="tTipo">Trámite *</label><input id="tTipo" type="text" list="tiposList" placeholder="Ej. ITIN, Ciudadanía, Apostilla">
       <datalist id="tiposList">
@@ -2543,6 +2662,88 @@ async function entrar(user) {
   llenarTiposList();
   renderDashboard();
   iniciarEnVivo();
+  procesarEnlaceExterno();
+}
+
+/* ---------- ENLACES DIRECTOS DESDE ANALÍTICA AI (v40) ---------- */
+function procesarEnlaceExterno() {
+  try {
+    const p = new URLSearchParams(window.location.search);
+    const accion = (p.get('accion') || '').trim().toLowerCase();
+    if (!accion) return;
+    try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+
+    if (accion === 'ver_tramite') {
+      const tid = Number(p.get('tramite_id'));
+      if (tid && (tramites || []).some(t => Number(t.id) === tid)) {
+        abrirDetalle(tid);
+      } else {
+        irA('tramites');
+      }
+      return;
+    }
+
+    if (accion === 'ver_cliente') {
+      const cid = Number(p.get('cliente_id'));
+      if (cid && clientePorId(cid)) {
+        irA('clientes');
+        abrirPerfil(cid);
+      } else {
+        irA('clientes');
+      }
+      return;
+    }
+
+    const cliDatos = {
+      nombre: (p.get('cliente') || '').trim(),
+      telefono: (p.get('tel') || '').trim(),
+      correo: (p.get('correo') || '').trim(),
+      direccion: (p.get('dir') || '').trim(),
+      idioma: (p.get('idioma') || 'es').trim() === 'en' ? 'en' : 'es',
+      notas: (p.get('notas') || '').trim()
+    };
+
+    if (accion === 'nuevo_cliente') {
+      const cidParam = Number(p.get('cliente_id'));
+      const dup = (cidParam && clientePorId(cidParam))
+        || ((cliDatos.nombre || cliDatos.telefono) ? clienteParecido(cliDatos.nombre, cliDatos.telefono) : null);
+      if (dup) {
+        irA('clientes');
+        abrirPerfil(dup.id);
+        toast('El cliente «' + dup.nombre + '» ya existe en tu Hub.');
+      } else {
+        abrirModal(null, cliDatos);
+        toast('Datos traídos de Analítica AI · revisa y guarda.');
+      }
+      return;
+    }
+
+    if (accion === 'nuevo_tramite') {
+      const cidParam = Number(p.get('cliente_id'));
+      const cliExist = (cidParam && clientePorId(cidParam))
+        || ((cliDatos.nombre || cliDatos.telefono) ? clienteParecido(cliDatos.nombre, cliDatos.telefono) : null);
+      const pre = {
+        tipo: (p.get('tipo') || '').trim(),
+        monto: (p.get('monto') || '').trim(),
+        limite: (p.get('limite') || '').trim(),
+        notas: cliDatos.notas
+      };
+      if (cliExist) {
+        pre.sugerirClienteId = cliExist.id;
+        if (cliDatos.nombre || cliDatos.telefono) pre.respaldoNuevoCliente = cliDatos;
+        abrirModalT(null, null, pre);
+        toast('Cliente «' + cliExist.nombre + '» preseleccionado · revisa o cambia cliente y guarda.');
+      } else if (cliDatos.nombre || cliDatos.telefono) {
+        pre.nuevoCliente = cliDatos;
+        abrirModalT(null, null, pre);
+        toast('Datos traídos de Analítica AI · revisa y guarda cliente + trámite.');
+      } else {
+        abrirModalT(null, null, pre);
+      }
+    }
+  } catch (e) {
+    console.warn('procesarEnlaceExterno:', e);
+  }
 }
 
 /* ---------- CARGA DE DATOS (todo en paralelo: antes iba una por una) ---------- */
@@ -2972,6 +3173,7 @@ function renderPerfil() {
     '<div class="phead"><div class="avatar">' + esc((c.nombre || '?').charAt(0).toUpperCase()) + '</div>' +
     '<div style="flex:1;min-width:200px"><h2>' + esc(c.nombre) + '</h2><p>' + esc([fmtTel(c.telefono), c.correo].filter(Boolean).join('  ·  ') || 'Sin datos de contacto') + '</p></div>' +
     '<div class="phead-acts">' +
+    '<button class="btn-primary" id="btnNuevoTCliHead">+ Nuevo trámite</button>' +
     '<button class="btn msg-btn-wa" id="btnWaRapidoCli" style="padding:8px 14px">📲 WhatsApp</button>' +
     (waNumero(c.telefono) ? '<a class="btn" href="tel:+' + waNumero(c.telefono) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Llamar</a>' : '') +
     '<button class="btn" id="btnSegCli">⏰ Seguimiento</button>' +
@@ -2984,6 +3186,7 @@ function renderPerfil() {
     '<div class="card" id="tabBody"></div>';
 
   $('btnVolver').onclick = cerrarPerfil;
+  $('btnNuevoTCliHead').onclick = () => abrirModalT(null, c.id);
   $('btnEditar').onclick = () => abrirModal(c.id);
   $('btnWaRapidoCli').onclick = () => abrirWaRapido(c.id);
   $('btnSegCli').onclick = () => abrirSeguimiento({ clienteId: c.id });
@@ -3278,10 +3481,11 @@ async function borrarAcceso(id) {
 }
 
 /* ---------- MODAL CLIENTE ---------- */
-function abrirModal(id) {
+function abrirModal(id, pre) {
   editandoId = id == null ? null : id;
-  const c = id == null ? {} : (clientePorId(id) || {});
-  $('modalTitulo').textContent = id == null ? 'Nuevo cliente' : 'Editar cliente';
+  const esNuevo = id == null;
+  const c = esNuevo ? (pre || {}) : (clientePorId(id) || {});
+  $('modalTitulo').textContent = esNuevo ? 'Nuevo cliente' : 'Editar cliente';
   $('fNombre').value = c.nombre || '';
   $('fTelefono').value = fmtTel(c.telefono);
   $('fCorreo').value = c.correo || '';
@@ -3289,6 +3493,12 @@ function abrirModal(id) {
   $('fIdioma').value = c.idioma || 'es';
   $('fNotas').value = c.notas || c.nota || '';
   $('fIdiomaWrap').classList.toggle('hidden', knownCols.size > 0 && !knownCols.has('idioma'));
+  const btnG = $('btnGuardar'), btnGT = $('btnGuardarYTramite');
+  if (btnGT) btnGT.classList.toggle('hidden', !esNuevo);
+  if (btnG) {
+    btnG.textContent = esNuevo ? 'Solo guardar' : 'Guardar cambios';
+    btnG.className = esNuevo ? 'btn btn-save-alt' : 'btn-primary';
+  }
   $('overlay').classList.remove('hidden');
   $('fNombre').focus();
 }
@@ -3297,7 +3507,7 @@ function cerrarModal() { $('overlay').classList.add('hidden'); }
 
 function tieneCol(col) { return knownCols.size === 0 || knownCols.has(col); }
 
-async function guardarCliente() {
+async function guardarCliente(abrirTramiteDespues) {
   const nombre = $('fNombre').value.trim();
   if (!nombre) { toast('Escribe el nombre del cliente.', true); $('fNombre').focus(); return; }
   const payload = { nombre };
@@ -3308,31 +3518,47 @@ async function guardarCliente() {
   if (payload.idioma === null && tieneCol('idioma')) payload.idioma = 'es';
   if (editandoId == null) {
     const dup = clienteParecido(nombre, payload.telefono);
-    if (dup && !confirm('⚠️ Ya existe un cliente muy parecido:\n\n' + dup.nombre + (dup.telefono ? ' · ' + fmtTel(dup.telefono) : '') + '\n\nAceptar = es OTRA persona, crear de todos modos\nCancelar = es el mismo, abrir el que ya existe')) {
-      cerrarModal(); irA('clientes'); abrirPerfil(dup.id); toast('Te abrí el cliente que ya existía.'); return;
+    if (dup && !confirm('⚠️ Ya existe un cliente muy parecido:\n\n' + dup.nombre + (dup.telefono ? ' · ' + fmtTel(dup.telefono) : '') + '\n\nAceptar = es OTRA persona, crear de todos modos\nCancelar = es el mismo, usar el que ya existe')) {
+      cerrarModal();
+      if (abrirTramiteDespues) {
+        abrirModalT(null, dup.id);
+        toast('Usando cliente existente «' + dup.nombre + '» para el trámite.');
+      } else {
+        irA('clientes'); abrirPerfil(dup.id); toast('Te abrí el cliente que ya existía.');
+      }
+      return;
     }
   }
 
   $('btnGuardar').disabled = true;
+  if ($('btnGuardarYTramite')) $('btnGuardarYTramite').disabled = true;
   try {
     let res;
     if (editandoId == null) res = await supabaseClient.from('clientes').insert([payload]).select();
     else res = await supabaseClient.from('clientes').update(payload).eq('id', editandoId).select();
     if (res.error) throw res.error;
     if (!res.data || !res.data.length) throw new Error('No se guardó. Revisa tus permisos.');
-    toast(editandoId == null ? 'Cliente guardado.' : 'Cambios guardados.');
     const idActual = editandoId == null ? res.data[0].id : editandoId;
     const eraNuevo = editandoId == null;
+    toast(eraNuevo ? (abrirTramiteDespues ? 'Cliente guardado · agrega su trámite.' : 'Cliente guardado.') : 'Cambios guardados.');
     cerrarModal();
     await cargarClientes();
-    if (eraNuevo) { renderClientes(); abrirPerfil(idActual); }
-    else if (perfilId != null) renderPerfil();
-    else renderClientes();
-    renderDashboard();
+    if (eraNuevo && abrirTramiteDespues) {
+      renderClientes();
+      renderDashboard();
+      abrirModalT(null, idActual);
+    } else if (eraNuevo) {
+      irA('clientes'); abrirPerfil(idActual); renderDashboard();
+    } else if (perfilId != null) {
+      renderPerfil(); renderDashboard();
+    } else {
+      renderClientes(); renderDashboard();
+    }
   } catch (e) {
     toast('Error al guardar: ' + e.message, true);
   } finally {
     $('btnGuardar').disabled = false;
+    if ($('btnGuardarYTramite')) $('btnGuardarYTramite').disabled = false;
   }
 }
 
@@ -4956,13 +5182,62 @@ async function borrarActualizacion(id) {
   refrescarTodo();
 }
 
-/* ---------- MODAL TRÁMITE (crear / editar) ---------- */
+/* ---------- MODAL TRÁMITE (crear / editar + cliente nuevo inline v40) ---------- */
 function tieneColT(col) { return tCols.size === 0 || tCols.has(col); }
+let tModoNuevoCli = false;
+let _tRespaldoCli = null;
+
+function toggleNuevoClienteT(activar, preCli) {
+  tModoNuevoCli = !!activar;
+  $('tClienteWrap').classList.toggle('hidden', tModoNuevoCli);
+  $('tNuevoCliBox').classList.toggle('hidden', !tModoNuevoCli);
+  if (tModoNuevoCli) {
+    $('tOtroWrap').classList.add('hidden');
+    $('tSinMatchCli').classList.add('hidden');
+    $('tNcIdiomaWrap').classList.toggle('hidden', knownCols.size > 0 && !knownCols.has('idioma'));
+    const fuente = preCli || (!_tCampoCliLleno() ? _tRespaldoCli : null);
+    if (fuente) {
+      $('tNcNombre').value = fuente.nombre || '';
+      $('tNcTelefono').value = fmtTel(fuente.telefono);
+      $('tNcCorreo').value = fuente.correo || '';
+      $('tNcDireccion').value = fuente.direccion || '';
+      $('tNcIdioma').value = fuente.idioma === 'en' ? 'en' : 'es';
+    } else {
+      const q = $('tClienteFiltro').value.trim();
+      if (q && !_tCampoCliLleno()) {
+        if (/^[\d\s()+.\-]+$/.test(q)) $('tNcTelefono').value = fmtTel(q);
+        else $('tNcNombre').value = q;
+      }
+    }
+    $('btnGuardarT').textContent = 'Guardar cliente y trámite';
+    ($('tNcNombre').value.trim() ? $('tTipo') : $('tNcNombre')).focus();
+  } else {
+    $('btnGuardarT').textContent = 'Guardar trámite';
+    alternarOtro(false);
+    $('tClienteFiltro').focus();
+  }
+}
+function _tCampoCliLleno() {
+  return !!($('tNcNombre').value.trim() || $('tNcTelefono').value.trim());
+}
 
 function abrirModalT(id, clienteId, pre) {
   editandoT = id == null ? null : id;
   const t = id == null ? {} : ((tramites || []).find(x => String(x.id) === String(id)) || {});
   $('modalTTitulo').textContent = id == null ? 'Nuevo trámite' : 'Editar trámite';
+
+  tModoNuevoCli = false;
+  _tRespaldoCli = (pre && id == null && pre.respaldoNuevoCliente) ? pre.respaldoNuevoCliente : null;
+  $('tClienteWrap').classList.remove('hidden');
+  $('tNuevoCliBox').classList.add('hidden');
+  $('tSinMatchCli').classList.add('hidden');
+  $('tNcNombre').value = '';
+  $('tNcTelefono').value = '';
+  $('tNcCorreo').value = '';
+  $('tNcDireccion').value = '';
+  $('tNcIdioma').value = 'es';
+  $('btnGuardarT').textContent = 'Guardar trámite';
+  $('tNuevoCliToggle').classList.toggle('hidden', id != null || clienteId != null);
 
   const conOtro = tieneColT('cliente_nombre');
   $('tClienteFiltro').value = '';
@@ -4972,6 +5247,7 @@ function abrirModalT(id, clienteId, pre) {
   if (t.cliente_id != null) sel = String(t.cliente_id);
   else if (id != null && conOtro) sel = '__otro';
   else if (clienteId != null) sel = String(clienteId);
+  else if (pre && id == null && pre.sugerirClienteId != null) sel = String(pre.sugerirClienteId);
   $('tCliente').value = sel;
   $('tCliente').disabled = clienteId != null;
   $('tOtroNombre').value = t.cliente_nombre || '';
@@ -4986,6 +5262,10 @@ function abrirModalT(id, clienteId, pre) {
   $('tNotas').value = t.notas || '';
   if (pre && id == null) {
     if (pre.tipo) $('tTipo').value = pre.tipo;
+    if (pre.monto != null && pre.monto !== '') $('tMonto').value = pre.monto;
+    if (pre.limite) $('tLimite').value = String(pre.limite).slice(0, 10);
+    if (pre.caso) $('tCaso').value = pre.caso;
+    if (pre.notas) $('tNotas').value = pre.notas;
     if (pre.otroNombre && conOtro) { $('tCliente').value = '__otro'; $('tOtroNombre').value = pre.otroNombre; alternarOtro(false); }
   }
 
@@ -4996,7 +5276,12 @@ function abrirModalT(id, clienteId, pre) {
   $('tHint').classList.toggle('hidden', !(faltaLimite || faltaCaso));
   $('btnBorrarT').classList.toggle('hidden', !(id != null && rol === 'dueno'));
   $('overlayT').classList.remove('hidden');
-  (id == null ? $('tTipo') : $('tEstado')).focus();
+
+  if (pre && id == null && pre.nuevoCliente) {
+    toggleNuevoClienteT(true, pre.nuevoCliente);
+  } else {
+    (id == null ? ((clienteId != null || (pre && pre.sugerirClienteId != null)) ? $('tTipo') : $('tClienteFiltro')) : $('tEstado')).focus();
+  }
 }
 
 function llenarClienteT(q) {
@@ -5008,66 +5293,131 @@ function llenarClienteT(q) {
 }
 function filtrarClienteT() {
   const antes = $('tCliente').value;
-  const orden = llenarClienteT($('tClienteFiltro').value);
+  const q = $('tClienteFiltro').value;
+  const orden = llenarClienteT(q);
   if (orden.some(c => String(c.id) === antes) || antes === '__otro') $('tCliente').value = antes;
   else if (orden.length === 1) $('tCliente').value = String(orden[0].id);
   else $('tCliente').value = '';
+  const sinMatch = q.trim().length >= 2 && orden.length === 0 && editandoT == null && !$('tCliente').disabled;
+  $('tSinMatchCli').classList.toggle('hidden', !sinMatch);
+  if (sinMatch) {
+    const lbl = q.trim().length > 22 ? q.trim().slice(0, 22) + '…' : q.trim();
+    $('tSinMatchBtn').textContent = '+ Crear «' + lbl + '» aquí';
+  }
   alternarOtro(false);
 }
 
 function alternarOtro(enfocar) {
-  const esOtro = $('tCliente').value === '__otro';
+  const esOtro = !tModoNuevoCli && $('tCliente').value === '__otro';
   $('tOtroWrap').classList.toggle('hidden', !esOtro);
   if (esOtro && enfocar) $('tOtroNombre').focus();
 }
 
-function cerrarModalT() { $('overlayT').classList.add('hidden'); }
+function cerrarModalT() {
+  tModoNuevoCli = false;
+  _tRespaldoCli = null;
+  $('overlayT').classList.add('hidden');
+}
 
 async function guardarTramite() {
-  const cid = $('tCliente').value;
-  const esOtro = cid === '__otro';
+  let cid = $('tCliente').value;
+  let esOtro = !tModoNuevoCli && cid === '__otro';
   const nombreOtro = $('tOtroNombre').value.trim();
   const tipo = tipoCanonico($('tTipo').value);
-  if (!cid) { toast('Elige el cliente, o «Otro / Consulta».', true); $('tCliente').focus(); return; }
-  if (esOtro && !nombreOtro) { toast('Escribe el nombre o referencia de la consulta.', true); $('tOtroNombre').focus(); return; }
+
+  if (tModoNuevoCli) {
+    const ncNombre = $('tNcNombre').value.trim();
+    if (!ncNombre) { toast('Escribe el nombre completo del cliente nuevo.', true); $('tNcNombre').focus(); return; }
+  } else {
+    if (!cid) { toast('Elige el cliente, toca «+ Cliente nuevo aquí», o elige «Otro / Consulta».', true); $('tCliente').focus(); return; }
+    if (esOtro && !nombreOtro) { toast('Escribe el nombre o referencia de la consulta.', true); $('tOtroNombre').focus(); return; }
+  }
   if (!tipo) { toast('Escribe qué trámite es.', true); $('tTipo').focus(); return; }
   const montoTxt = $('tMonto').value.trim();
   const monto = montoTxt === '' ? null : Number(montoTxt);
   if (monto !== null && (isNaN(monto) || monto < 0)) { toast('El precio no es válido.', true); $('tMonto').focus(); return; }
 
   if (monto !== null && !montoSeguro(monto, 3000, 'como precio del trámite')) return;
-  if (editandoT == null && !esOtro) {
+
+  let cliRecienCreado = null;
+  if (tModoNuevoCli) {
+    const ncNombre = $('tNcNombre').value.trim();
+    const ncTel = $('tNcTelefono').value.trim() || null;
+    const dup = clienteParecido(ncNombre, ncTel);
+    if (dup && !confirm('⚠️ Ya existe un cliente muy parecido:\n\n' + dup.nombre + (dup.telefono ? ' · ' + fmtTel(dup.telefono) : '') + '\n\nAceptar = es OTRA persona, crear cliente nuevo\nCancelar = es el mismo, agregar trámite a «' + dup.nombre + '»')) {
+      cid = String(dup.id);
+      esOtro = false;
+      tModoNuevoCli = false;
+      $('tClienteWrap').classList.remove('hidden');
+      $('tNuevoCliBox').classList.add('hidden');
+      $('tSinMatchCli').classList.add('hidden');
+      $('tClienteFiltro').value = '';
+      llenarClienteT('');
+      $('tCliente').value = cid;
+      $('btnGuardarT').textContent = 'Guardar trámite';
+    }
+  }
+
+  if (editandoT == null && !esOtro && !tModoNuevoCli) {
     const hoyK = hoyStr();
     const rep0 = (tramites || []).find(x => String(x.cliente_id) === String(cid) && normTexto(x.tipo) === normTexto(tipo) && x.fecha_creacion && claveDia(new Date(x.fecha_creacion)) === hoyK);
     if (rep0 && !confirm('⚠️ Este cliente ya tiene un trámite «' + tipo + '» creado HOY.\n\n¿Crear otro igual?')) return;
   }
-  const estado = $('tEstado').value;
-  const previo = editandoT == null ? {} : ((tramites || []).find(x => String(x.id) === String(editandoT)) || {});
-  const payload = { cliente_id: esOtro ? null : Number(cid), tipo, estado, monto, notas: $('tNotas').value.trim() || null };
-  if (tieneColT('cliente_nombre')) payload.cliente_nombre = esOtro ? nombreOtro : null;
-  if (tieneColT('fecha_limite')) payload.fecha_limite = $('tLimite').value || null;
-  if (tieneColT('numero_caso')) payload.numero_caso = $('tCaso').value.trim() || null;
-  if (estado === 'completado') {
-    if (!previo.fecha_completada) payload.fecha_completada = new Date().toISOString();
-  } else {
-    payload.fecha_completada = null;
-  }
 
   $('btnGuardarT').disabled = true;
   try {
+    if (tModoNuevoCli) {
+      const cliPayload = { nombre: $('tNcNombre').value.trim() };
+      const ncMap = { telefono:'tNcTelefono', correo:'tNcCorreo', direccion:'tNcDireccion', idioma:'tNcIdioma' };
+      Object.keys(ncMap).forEach(col => {
+        if (tieneCol(col)) cliPayload[col] = $(ncMap[col]).value.trim() || null;
+      });
+      if (cliPayload.idioma === null && tieneCol('idioma')) cliPayload.idioma = 'es';
+      const resCli = await supabaseClient.from('clientes').insert([cliPayload]).select();
+      if (resCli.error) throw resCli.error;
+      if (!resCli.data || !resCli.data.length) throw new Error('No se pudo crear el cliente. Revisa tus permisos.');
+      cliRecienCreado = resCli.data[0];
+      cid = String(cliRecienCreado.id);
+      esOtro = false;
+      await cargarClientes();
+      renderClientes();
+      renderDashboard();
+      // Cambiar a modo cliente seleccionado por si falla el trámite y el usuario reintenta sin duplicar cliente
+      tModoNuevoCli = false;
+      $('tClienteWrap').classList.remove('hidden');
+      $('tNuevoCliBox').classList.add('hidden');
+      $('tSinMatchCli').classList.add('hidden');
+      $('tClienteFiltro').value = '';
+      llenarClienteT('');
+      $('tCliente').value = cid;
+      $('btnGuardarT').textContent = 'Guardar trámite';
+    }
+
+    const estado = $('tEstado').value;
+    const previo = editandoT == null ? {} : ((tramites || []).find(x => String(x.id) === String(editandoT)) || {});
+    const payload = { cliente_id: esOtro ? null : Number(cid), tipo, estado, monto, notas: $('tNotas').value.trim() || null };
+    if (tieneColT('cliente_nombre')) payload.cliente_nombre = esOtro ? nombreOtro : null;
+    if (tieneColT('fecha_limite')) payload.fecha_limite = $('tLimite').value || null;
+    if (tieneColT('numero_caso')) payload.numero_caso = $('tCaso').value.trim() || null;
+    if (estado === 'completado') {
+      if (!previo.fecha_completada) payload.fecha_completada = new Date().toISOString();
+    } else {
+      payload.fecha_completada = null;
+    }
+
     let res;
     if (editandoT == null) res = await supabaseClient.from('tramites').insert([payload]).select();
     else res = await supabaseClient.from('tramites').update(payload).eq('id', editandoT).select();
     if (res.error) throw res.error;
     if (!res.data || !res.data.length) throw new Error('No se guardó. Revisa tus permisos.');
     const eraNuevo = editandoT == null;
-    toast(eraNuevo ? 'Trámite guardado.' : 'Cambios guardados.');
+    toast(cliRecienCreado ? 'Cliente y trámite guardados ✓' : (eraNuevo ? 'Trámite guardado.' : 'Cambios guardados.'));
     cerrarModalT();
     await cargarTramites();
     refrescarTodo();
     if (eraNuevo) abrirDetalle(res.data[0].id);
   } catch (e) {
-    toast('Error al guardar: ' + e.message, true);
+    toast((cliRecienCreado ? 'El cliente ya se guardó, pero falló el trámite: ' : 'Error al guardar: ') + e.message, true);
   } finally {
     $('btnGuardarT').disabled = false;
   }
@@ -9554,7 +9904,7 @@ document.addEventListener('keydown', e => {
 /* =====================================================================
    v28 · PROTECCIONES (a prueba de errores) + CONTROL DEL NEGOCIO
    ===================================================================== */
-const HUB_VERSION = 'v39';
+const HUB_VERSION = 'v40';
 
 /* ---------- 1) Errores inesperados y falta de internet ---------- */
 let _ultAvisoErr = 0;
