@@ -839,7 +839,7 @@ body.sin-red .app{padding-top:38px}
 .side-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:7px 2px 2px;border-top:1px solid rgba(255,255,255,.1);margin-top:6px}
 .side-tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:rgba(255,255,255,.84);font-size:10px;font-weight:700;line-height:1.15;transition:background .12s,color .12s,border-color .12s}
 .side-tools button:hover{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.28)}
-.side-tools button svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.side-tools button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .top-acts .vivo-dot{margin-right:2px;width:8px;height:8px}
 .btn-top-cobro{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
 .btn-top-cobro:hover{background:var(--red-d);border-color:var(--red-d);color:#fff}
@@ -877,7 +877,7 @@ body.sin-red .app{padding-top:38px}
 .dha-btn:hover{transform:translateY(-2px)}
 .dha-btn:active{transform:translateY(0)}
 .dha-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
-.dha-ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.dha-ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .dha-txt{min-width:0;flex:1}
 .dha-txt b{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font:800 14.5px/1.2 var(--font-d);letter-spacing:-.01em}
 .dha-txt small{display:block;font-size:12px;font-weight:500;margin-top:3px;line-height:1.28}
@@ -974,10 +974,10 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
 }
 
 /* Duotono SVG Icon System (v40) */
-.ic{display:inline-block;width:15px;height:15px;vertical-align:-0.19em;flex-shrink:0;overflow:visible}
-.ic-sm{width:13.5px;height:13.5px;vertical-align:-0.16em}
-.ic-lg{width:17px;height:17px;vertical-align:-0.22em}
-.ic .d-bg{fill:currentColor;fill-opacity:.2;stroke:none}
+svg.ic,.btn svg.ic,.btn-primary svg.ic,.btn-priv-montos svg.ic{display:inline-block;width:19px;height:19px;vertical-align:-0.24em;flex-shrink:0;overflow:visible;stroke:none;fill:none}
+svg.ic.ic-sm,.btn svg.ic.ic-sm,.cob-pill svg.ic.ic-sm,.tr-day-chip svg.ic.ic-sm,.chip svg.ic.ic-sm,.cli-chip svg.ic.ic-sm{width:17px;height:17px;vertical-align:-0.2em}
+svg.ic.ic-lg,.btn svg.ic.ic-lg{width:22px;height:22px;vertical-align:-0.25em}
+.d-bg{fill:currentColor;fill-opacity:.24;stroke:none}
 .ic-red{color:#DC2626}
 .ic-green,.ic-wa{color:#15803D}
 .ic-navy{color:#143252}
@@ -985,25 +985,23 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
 .ic-amber{color:#D97706}
 .ic-purple{color:#7C3AED}
 .ic-white{color:#FFFFFF}
-.ic-white .d-bg{fill:#FFFFFF;fill-opacity:.24}
 .ic-gold{color:#FCD34D}
-.ic-gold .d-bg{fill:#FCD34D;fill-opacity:.28}
 .ic-mint{color:#6EE7B7}
-.ic-mint .d-bg{fill:#6EE7B7;fill-opacity:.26}
-.dtabs button,.cob-pill,.seg-head h2,.tr-day-sep-in > span:first-child{display:inline-flex;align-items:center;gap:6px}
-.mbox > span{display:flex;align-items:center;gap:6px}
-.dia-t .ic{margin-right:4px}
+.dtabs button,.cob-pill,.seg-head h2,.tr-day-sep-in > span:first-child{display:inline-flex;align-items:center;gap:7px}
+.mbox > span{display:flex;align-items:center;gap:7px}
+.mbox > span svg.ic{width:19px;height:19px;vertical-align:0}
+.dia-t svg.ic{width:20px;height:20px;margin-right:6px;vertical-align:-0.26em}
 .act-ico{display:grid;place-items:center}
-.act-ico .ic{width:17px;height:17px;vertical-align:0}
-.cli-chip .ic{margin-right:3px}
-.btn-mini-listo .ic{width:12.5px;height:12.5px;vertical-align:-0.14em}
-.top-acts .btn .ic{width:15px;height:15px;vertical-align:0}
-.top-acts .btn-top-cobro .ic{color:#FFF}
-.top-acts .btn-top-wa .ic{color:#0F7A38}
-.cob-pill.on .ic,.tr-day-chip.on .ic,.chip.on .ic{color:currentColor}
-.cob-pill.on .ic .d-bg,.tr-day-chip.on .ic .d-bg,.chip.on .ic .d-bg{fill:currentColor;fill-opacity:.24}
-.hero-dash .quickbar.quickbar-sec .btn .ic{width:15px;height:15px;vertical-align:0}
-@media (max-width:860px){.top-acts .btn > .ic{display:inline-block!important}}
+.act-ico svg.ic{width:21px;height:21px;vertical-align:0}
+.cli-chip svg.ic{margin-right:4px}
+.btn-mini-listo svg.ic{width:14.5px;height:14.5px;vertical-align:-0.16em}
+.top-acts .btn svg.ic{width:18px;height:18px;vertical-align:0}
+.top-acts .btn-top-cobro svg.ic{color:#FFF}
+.top-acts .btn-top-wa svg.ic{color:#0F7A38}
+.cob-pill.on svg.ic,.tr-day-chip.on svg.ic,.chip.on svg.ic{color:currentColor}
+.cob-pill.on svg.ic .d-bg,.tr-day-chip.on svg.ic .d-bg,.chip.on svg.ic .d-bg{fill:currentColor;fill-opacity:.26}
+.hero-dash .quickbar.quickbar-sec .btn svg.ic{width:19px;height:19px;vertical-align:0}
+@media (max-width:860px){.top-acts .btn > svg.ic{display:inline-block!important}}
 </style>
 </head>
 <body>
