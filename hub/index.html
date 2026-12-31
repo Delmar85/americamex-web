@@ -62,7 +62,7 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 .nav::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.38)}
 .navgrp{padding:9px 11px 3px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.45)}
 .nav button{position:relative;display:flex;align-items:center;gap:10px;background:none;border:none;color:rgba(255,255,255,.78);text-align:left;padding:5.5px 11px;border-radius:8px;font-size:13.5px;font-weight:500;transition:background .12s,color .12s}
-.nav button svg{width:17px;height:17px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav button svg{width:21px;height:21px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
 .nav button:hover{background:rgba(255,255,255,.07);color:#fff}
 .nav button.active{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
 .nav button.active::before{content:'';position:absolute;left:-12px;top:6px;bottom:6px;width:3px;border-radius:0 3px 3px 0;background:var(--red)}
@@ -149,7 +149,7 @@ tbody tr:last-child td{border-bottom:none}
 .phead p{color:var(--muted);font-size:13.5px;margin-top:3px}
 .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:#fff;color:var(--ink);border-radius:8px;padding:8px 14px;font-weight:600;font-size:13px;transition:background .12s,border-color .12s}
 .btn:hover{background:var(--hover);border-color:#B8C2D0}
-.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .btn-danger{color:var(--bad);border-color:#F1C4C1}
 .btn-danger:hover{background:var(--bad-bg);border-color:#E8A8A3}
 .btn-sm{padding:5px 10px;font-size:12px;border-radius:7px}
@@ -839,7 +839,7 @@ body.sin-red .app{padding-top:38px}
 .side-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:7px 2px 2px;border-top:1px solid rgba(255,255,255,.1);margin-top:6px}
 .side-tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:rgba(255,255,255,.84);font-size:10px;font-weight:700;line-height:1.15;transition:background .12s,color .12s,border-color .12s}
 .side-tools button:hover{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.28)}
-.side-tools button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.side-tools button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .top-acts .vivo-dot{margin-right:2px;width:8px;height:8px}
 .btn-top-cobro{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
 .btn-top-cobro:hover{background:var(--red-d);border-color:var(--red-d);color:#fff}
@@ -876,8 +876,8 @@ body.sin-red .app{padding-top:38px}
 .dha-btn{position:relative;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 15px;min-height:76px;border-radius:14px;border:1.5px solid transparent;cursor:pointer;transition:transform .16s var(--ease),box-shadow .16s,background .16s,border-color .16s;min-width:0}
 .dha-btn:hover{transform:translateY(-2px)}
 .dha-btn:active{transform:translateY(0)}
-.dha-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
-.dha-ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.dha-ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
+.dha-ico svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .dha-txt{min-width:0;flex:1}
 .dha-txt b{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font:800 14.5px/1.2 var(--font-d);letter-spacing:-.01em}
 .dha-txt small{display:block;font-size:12px;font-weight:500;margin-top:3px;line-height:1.28}
@@ -965,8 +965,8 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
 @media (max-width:560px){
   .dash-hero-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   .dha-btn{padding:11px 11px;min-height:68px;gap:9px;border-radius:12px}
-  .dha-ico{width:36px;height:36px;border-radius:10px}
-  .dha-ico svg{width:19px;height:19px}
+  .dha-ico{width:42px;height:42px;border-radius:11px}
+  .dha-ico svg{width:24px;height:24px}
   .dha-txt b{font-size:13px}
   .dha-txt small{font-size:11px}
   .dha-pill{display:none}
@@ -974,9 +974,9 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
 }
 
 /* Duotono SVG Icon System (v40) */
-svg.ic,.btn svg.ic,.btn-primary svg.ic,.btn-priv-montos svg.ic{display:inline-block;width:19px;height:19px;vertical-align:-0.24em;flex-shrink:0;overflow:visible;stroke:none;fill:none}
-svg.ic.ic-sm,.btn svg.ic.ic-sm,.cob-pill svg.ic.ic-sm,.tr-day-chip svg.ic.ic-sm,.chip svg.ic.ic-sm,.cli-chip svg.ic.ic-sm{width:17px;height:17px;vertical-align:-0.2em}
-svg.ic.ic-lg,.btn svg.ic.ic-lg{width:22px;height:22px;vertical-align:-0.25em}
+svg.ic,.btn svg.ic,.btn-primary svg.ic,.btn-priv-montos svg.ic{display:inline-block;width:24px;height:24px;vertical-align:-0.28em;flex-shrink:0;overflow:visible;stroke:none;fill:none}
+svg.ic.ic-sm,.btn svg.ic.ic-sm,.cob-pill svg.ic.ic-sm,.tr-day-chip svg.ic.ic-sm,.chip svg.ic.ic-sm,.cli-chip svg.ic.ic-sm{width:21px;height:21px;vertical-align:-0.24em}
+svg.ic.ic-lg,.btn svg.ic.ic-lg{width:28px;height:28px;vertical-align:-0.28em}
 .d-bg{fill:currentColor;fill-opacity:.24;stroke:none}
 .ic-red{color:#DC2626}
 .ic-green,.ic-wa{color:#15803D}
@@ -987,20 +987,20 @@ svg.ic.ic-lg,.btn svg.ic.ic-lg{width:22px;height:22px;vertical-align:-0.25em}
 .ic-white{color:#FFFFFF}
 .ic-gold{color:#FCD34D}
 .ic-mint{color:#6EE7B7}
-.dtabs button,.cob-pill,.seg-head h2,.tr-day-sep-in > span:first-child{display:inline-flex;align-items:center;gap:7px}
-.mbox > span{display:flex;align-items:center;gap:7px}
-.mbox > span svg.ic{width:19px;height:19px;vertical-align:0}
-.dia-t svg.ic{width:20px;height:20px;margin-right:6px;vertical-align:-0.26em}
-.act-ico{display:grid;place-items:center}
-.act-ico svg.ic{width:21px;height:21px;vertical-align:0}
-.cli-chip svg.ic{margin-right:4px}
-.btn-mini-listo svg.ic{width:14.5px;height:14.5px;vertical-align:-0.16em}
-.top-acts .btn svg.ic{width:18px;height:18px;vertical-align:0}
+.dtabs button,.cob-pill,.seg-head h2,.tr-day-sep-in > span:first-child{display:inline-flex;align-items:center;gap:8px}
+.mbox > span{display:flex;align-items:center;gap:8px}
+.mbox > span svg.ic{width:24px;height:24px;vertical-align:0}
+.dia-t svg.ic{width:26px;height:26px;margin-right:7px;vertical-align:-0.3em}
+.act-ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center}
+.act-ico svg.ic{width:25px;height:25px;vertical-align:0}
+.cli-chip svg.ic{margin-right:5px}
+.btn-mini-listo svg.ic{width:18px;height:18px;vertical-align:-0.2em}
+.top-acts .btn svg.ic{width:22px;height:22px;vertical-align:0}
 .top-acts .btn-top-cobro svg.ic{color:#FFF}
 .top-acts .btn-top-wa svg.ic{color:#0F7A38}
 .cob-pill.on svg.ic,.tr-day-chip.on svg.ic,.chip.on svg.ic{color:currentColor}
 .cob-pill.on svg.ic .d-bg,.tr-day-chip.on svg.ic .d-bg,.chip.on svg.ic .d-bg{fill:currentColor;fill-opacity:.26}
-.hero-dash .quickbar.quickbar-sec .btn svg.ic{width:19px;height:19px;vertical-align:0}
+.hero-dash .quickbar.quickbar-sec .btn svg.ic{width:24px;height:24px;vertical-align:0}
 @media (max-width:860px){.top-acts .btn > svg.ic{display:inline-block!important}}
 </style>
 </head>
