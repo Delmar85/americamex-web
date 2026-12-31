@@ -972,9 +972,196 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
   .dha-pill{display:none}
   .modal .acts .btn,.modal .acts .btn-primary{flex:1 1 auto;justify-content:center}
 }
+
+/* Duotono SVG Icon System (v40) */
+.ic{display:inline-block;width:15px;height:15px;vertical-align:-0.19em;flex-shrink:0;overflow:visible}
+.ic-sm{width:13.5px;height:13.5px;vertical-align:-0.16em}
+.ic-lg{width:17px;height:17px;vertical-align:-0.22em}
+.ic .d-bg{fill:currentColor;fill-opacity:.2;stroke:none}
+.ic-red{color:#DC2626}
+.ic-green,.ic-wa{color:#15803D}
+.ic-navy{color:#143252}
+.ic-sky{color:#0284C7}
+.ic-amber{color:#D97706}
+.ic-purple{color:#7C3AED}
+.ic-white{color:#FFFFFF}
+.ic-white .d-bg{fill:#FFFFFF;fill-opacity:.24}
+.ic-gold{color:#FCD34D}
+.ic-gold .d-bg{fill:#FCD34D;fill-opacity:.28}
+.ic-mint{color:#6EE7B7}
+.ic-mint .d-bg{fill:#6EE7B7;fill-opacity:.26}
+.dtabs button,.cob-pill,.seg-head h2,.tr-day-sep-in > span:first-child{display:inline-flex;align-items:center;gap:6px}
+.mbox > span{display:flex;align-items:center;gap:6px}
+.dia-t .ic{margin-right:4px}
+.act-ico{display:grid;place-items:center}
+.act-ico .ic{width:17px;height:17px;vertical-align:0}
+.cli-chip .ic{margin-right:3px}
+.btn-mini-listo .ic{width:12.5px;height:12.5px;vertical-align:-0.14em}
+.top-acts .btn .ic{width:15px;height:15px;vertical-align:0}
+.top-acts .btn-top-cobro .ic{color:#FFF}
+.top-acts .btn-top-wa .ic{color:#0F7A38}
+.cob-pill.on .ic,.tr-day-chip.on .ic,.chip.on .ic{color:currentColor}
+.cob-pill.on .ic .d-bg,.tr-day-chip.on .ic .d-bg,.chip.on .ic .d-bg{fill:currentColor;fill-opacity:.24}
+.hero-dash .quickbar.quickbar-sec .btn .ic{width:15px;height:15px;vertical-align:0}
+@media (max-width:860px){.top-acts .btn > .ic{display:inline-block!important}}
 </style>
 </head>
 <body>
+<!-- Duotone SVG Icon Sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="ic-bolt" viewBox="0 0 24 24">
+    <polygon class="d-bg" points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    <polygon fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+  </symbol>
+  <symbol id="ic-wa" viewBox="0 0 24 24">
+    <path class="d-bg" d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.2A8.4 8.4 0 1 1 21 11.5z"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.2A8.4 8.4 0 1 1 21 11.5z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9.2 9.4c.3-.4.8-.3 1 .1l.7 1.3c.2.3.1.7-.2.9l-.4.3c.5.9 1.2 1.6 2.1 2.1l.3-.4c.2-.3.6-.4.9-.2l1.3.7c.4.2.5.7.1 1-.6.6-1.5.8-2.3.5-2.1-.8-3.8-2.5-4.6-4.6-.3-.8-.1-1.7.5-2.3z"/>
+  </symbol>
+  <symbol id="ic-eye" viewBox="0 0 24 24">
+    <path class="d-bg" d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
+    <circle fill="none" stroke="currentColor" stroke-width="2" cx="12" cy="12" r="3"/>
+  </symbol>
+  <symbol id="ic-eye-off" viewBox="0 0 24 24">
+    <path class="d-bg" d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10.6 5.6A10 10 0 0 1 12 5.5c6.2 0 10 6.5 10 6.5a18 18 0 0 1-3.3 4.2M6.7 6.8C4 8.6 2 12 2 12s3.8 6.5 10 6.5c1.8 0 3.5-.5 4.9-1.2M3 3l18 18"/>
+  </symbol>
+  <symbol id="ic-qr" viewBox="0 0 24 24">
+    <rect class="d-bg" x="3" y="3" width="7" height="7" rx="1.5"/>
+    <rect class="d-bg" x="14" y="3" width="7" height="7" rx="1.5"/>
+    <rect class="d-bg" x="3" y="14" width="7" height="7" rx="1.5"/>
+    <rect fill="none" stroke="currentColor" stroke-width="2" rx="1.5" x="3" y="3" width="7" height="7"/>
+    <rect fill="none" stroke="currentColor" stroke-width="2" rx="1.5" x="14" y="3" width="7" height="7"/>
+    <rect fill="none" stroke="currentColor" stroke-width="2" rx="1.5" x="3" y="14" width="7" height="7"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M14 14h3v3h-3zM20 14v.01M20 20h.01M14 20h3v-1"/>
+  </symbol>
+  <symbol id="ic-pen" viewBox="0 0 24 24">
+    <path class="d-bg" d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+  </symbol>
+  <symbol id="ic-lock" viewBox="0 0 24 24">
+    <rect class="d-bg" x="4" y="11" width="16" height="10" rx="2"/>
+    <rect fill="none" stroke="currentColor" stroke-width="2" x="4" y="11" width="16" height="10" rx="2"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/>
+  </symbol>
+  <symbol id="ic-cal" viewBox="0 0 24 24">
+    <rect class="d-bg" x="3" y="4" width="18" height="6" rx="2"/>
+    <rect fill="none" stroke="currentColor" stroke-width="2" x="3" y="4" width="18" height="17" rx="2"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/>
+  </symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24">
+    <circle class="d-bg" cx="12" cy="12" r="9.5"/>
+    <circle fill="none" stroke="currentColor" stroke-width="2" cx="12" cy="12" r="9.5"/>
+    <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m8.5 12.2 2.4 2.4 4.8-5"/>
+  </symbol>
+  <symbol id="ic-money" viewBox="0 0 24 24">
+    <circle class="d-bg" cx="12" cy="12" r="9.5"/>
+    <circle fill="none" stroke="currentColor" stroke-width="2" cx="12" cy="12" r="9.5"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 9.4c0-1.3-1.3-2.3-3-2.3s-3 1-3 2.3 1.3 1.9 3 2.4 3 1 3 2.4-1.3 2.4-3 2.4-3-1-3-2.4M12 5.5v1.6M12 16.6v1.9"/>
+  </symbol>
+  <symbol id="ic-pin" viewBox="0 0 24 24">
+    <path class="d-bg" d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/>
+    <circle fill="none" stroke="currentColor" stroke-width="2" cx="12" cy="10" r="2.5"/>
+  </symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24">
+    <circle class="d-bg" cx="12" cy="12" r="9.5"/>
+    <circle fill="none" stroke="currentColor" stroke-width="2" cx="12" cy="12" r="9.5"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3.2 2"/>
+  </symbol>
+  <symbol id="ic-alert" viewBox="0 0 24 24">
+    <path class="d-bg" d="M10.3 3.9 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10.3 3.9 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4.5M12 17h.01"/>
+  </symbol>
+  <symbol id="ic-doc" viewBox="0 0 24 24">
+    <path class="d-bg" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/>
+  </symbol>
+  <symbol id="ic-print" viewBox="0 0 24 24">
+    <rect class="d-bg" x="6" y="14" width="12" height="7" rx="1"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/>
+  </symbol>
+  <symbol id="ic-gear" viewBox="0 0 24 24">
+    <circle class="d-bg" cx="12" cy="12" r="7"/>
+    <circle fill="none" stroke="currentColor" stroke-width="2" cx="12" cy="12" r="3"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
+  </symbol>
+  <symbol id="ic-archive" viewBox="0 0 24 24">
+    <rect class="d-bg" x="2" y="3" width="20" height="5" rx="1"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8M2 3h20v5H2zM10 12h4"/>
+  </symbol>
+  <symbol id="ic-mega" viewBox="0 0 24 24">
+    <path class="d-bg" d="M3 11v2a1 1 0 0 0 1 1h2l6 4V6L6 10H4a1 1 0 0 0-1 1z"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11v2a1 1 0 0 0 1 1h2l6 4V6L6 10H4a1 1 0 0 0-1 1zM16 9a5 5 0 0 1 0 6M19 6.5a9 9 0 0 1 0 11"/>
+  </symbol>
+  <symbol id="ic-upload" viewBox="0 0 24 24">
+    <path class="d-bg" d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4z"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15V4M7 9l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+  </symbol>
+  <symbol id="ic-download" viewBox="0 0 24 24">
+    <path class="d-bg" d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4z"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 11l5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+  </symbol>
+  <symbol id="ic-chart" viewBox="0 0 24 24">
+    <rect class="d-bg" x="6" y="11" width="3" height="7" rx="1"/>
+    <rect class="d-bg" x="11" y="7" width="3" height="11" rx="1"/>
+    <rect class="d-bg" x="16" y="13" width="3" height="5" rx="1"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7.5 17v-5M12.5 17V7M17.5 17v-3"/>
+  </symbol>
+  <symbol id="ic-user" viewBox="0 0 24 24">
+    <circle class="d-bg" cx="12" cy="7.5" r="4"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+    <circle fill="none" stroke="currentColor" stroke-width="2" cx="12" cy="7.5" r="4"/>
+  </symbol>
+  <symbol id="ic-sun" viewBox="0 0 24 24">
+    <circle class="d-bg" cx="12" cy="12" r="4.5"/>
+    <circle fill="none" stroke="currentColor" stroke-width="2" cx="12" cy="12" r="4.5"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+  </symbol>
+  <symbol id="ic-tax" viewBox="0 0 24 24">
+    <polygon class="d-bg" points="12 2 3 7 21 7"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M6 17v-6M10 17v-6M14 17v-6M18 17v-6M12 2 3 7h18z"/>
+  </symbol>
+  <symbol id="ic-id" viewBox="0 0 24 24">
+    <rect class="d-bg" x="2" y="5" width="20" height="14" rx="2"/>
+    <rect fill="none" stroke="currentColor" stroke-width="2" x="2" y="5" width="20" height="14" rx="2"/>
+    <circle fill="none" stroke="currentColor" stroke-width="2" cx="8.5" cy="11" r="2"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5.5 16c.6-1.5 1.8-2.3 3-2.3s2.4.8 3 2.3M14 10h5M14 14h4"/>
+  </symbol>
+  <symbol id="ic-mail" viewBox="0 0 24 24">
+    <rect class="d-bg" x="3" y="5" width="18" height="14" rx="2"/>
+    <rect fill="none" stroke="currentColor" stroke-width="2" x="3" y="5" width="18" height="14" rx="2"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m3.5 6.5 8.5 6 8.5-6"/>
+  </symbol>
+  <symbol id="ic-inbox" viewBox="0 0 24 24">
+    <path class="d-bg" d="M2 12h6l2 3h4l2-3h6v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/>
+  </symbol>
+  <symbol id="ic-key" viewBox="0 0 24 24">
+    <circle class="d-bg" cx="8" cy="14" r="4.5"/>
+    <circle fill="none" stroke="currentColor" stroke-width="2" cx="8" cy="14" r="4.5"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m11.3 10.7 8.2-8.2M17 5l2.5 2.5M14.5 7.5 17 10"/>
+  </symbol>
+  <symbol id="ic-copy" viewBox="0 0 24 24">
+    <rect class="d-bg" x="9" y="9" width="11" height="12" rx="2"/>
+    <rect fill="none" stroke="currentColor" stroke-width="2" x="9" y="9" width="11" height="12" rx="2"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+  </symbol>
+  <symbol id="ic-globe" viewBox="0 0 24 24">
+    <circle class="d-bg" cx="12" cy="12" r="9.5"/>
+    <circle fill="none" stroke="currentColor" stroke-width="2" cx="12" cy="12" r="9.5"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.9" d="M2.5 12h19M12 2.5a15 15 0 0 1 4 9.5 15 15 0 0 1-4 9.5 15 15 0 0 1-4-9.5 15 15 0 0 1 4-9.5z"/>
+  </symbol>
+  <symbol id="ic-refund" viewBox="0 0 24 24">
+    <path class="d-bg" d="M4 12a8 8 0 1 1 2.4 5.7L4 20v-6h6l-2.3 2.3"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+  </symbol>
+  <symbol id="ic-dot" viewBox="0 0 24 24">
+    <circle class="d-bg" cx="12" cy="12" r="9"/>
+    <circle fill="currentColor" cx="12" cy="12" r="4.5"/>
+  </symbol>
+</svg>
 
 <!-- LOGIN -->
 <div class="login" id="loginScreen">
@@ -1034,7 +1221,7 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
         <input id="gBuscar" type="search" placeholder="Buscar cliente, solicitud, teléfono, caja #101, recibo…" autocomplete="off" aria-label="Buscar">
         <div class="gres hidden" id="gRes"></div>
       </div>
-      <div class="top-acts"><button class="btn btn-sm btn-top-cobro" id="btnTopCobro" onclick="abrirRapido('cobro')" title="Registrar cobro rápido, depósito o consulta">⚡ <span>Cobro</span></button><button class="btn btn-sm btn-top-wa" id="btnTopWa" onclick="abrirWaRapido(null)" title="Mandar plantilla de WhatsApp rápida (Formulario, Carta, Estimado, Reembolso…)">📲 <span>Plantillas</span></button><button class="btn btn-sm" id="btnRefrescar" onclick="actualizarDatos()" title="Traer lo último que capturó el equipo"><span class="vivo-dot" id="vivoDot" title="Sin conexión en vivo"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span>Actualizar</span></button><button class="btn btn-sm hidden" id="btnAjustes" onclick="abrirNegocio()" title="Datos del negocio, Zelle, Square y catálogo de precios"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg><span>Negocio</span></button><div class="top-tools-wrap" id="topToolsWrap"><button type="button" class="btn btn-sm btn-top-tools" id="btnTopTools" onclick="toggleTopTools(event)" aria-haspopup="menu" aria-expanded="false" aria-controls="topToolsMenu" title="Herramientas: Firmar PDF, Analítica AI y Página Web"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="top-tools-lbl">Herramientas</span><svg class="top-tools-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="top-tools-menu hidden" id="topToolsMenu" role="menu" aria-label="Herramientas externas"><button type="button" role="menuitem" class="tt-pdf" onclick="cerrarTopTools();abrirAnalitica({ modo: 'pdf' })"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span><b>Firmar PDF</b><small>TaxAct Pro · Form 8879 / CA 8453</small></span></button><button type="button" role="menuitem" onclick="cerrarTopTools();abrirAnalitica()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V7M17 16v-3"/></svg><span><b>Analítica AI</b><small>Cotizar, requisitos y cartas IRS</small></span></button><button type="button" role="menuitem" onclick="cerrarTopTools();window.open('../index.html','_blank','noopener')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span><b>Página Web</b><small>americamextax.com</small></span></button></div></div><div class="fecha" id="fechaHoy"></div></div>
+      <div class="top-acts"><button class="btn btn-sm btn-top-cobro" id="btnTopCobro" onclick="abrirRapido('cobro')" title="Registrar cobro rápido, depósito o consulta"><svg class="ic ic-white" aria-hidden="true"><use href="#ic-bolt"/></svg><span>Cobro</span></button><button class="btn btn-sm btn-top-wa" id="btnTopWa" onclick="abrirWaRapido(null)" title="Mandar plantilla de WhatsApp rápida (Formulario, Carta, Estimado, Reembolso…)"><svg class="ic ic-wa" aria-hidden="true"><use href="#ic-wa"/></svg><span>Plantillas</span></button><button class="btn btn-sm" id="btnRefrescar" onclick="actualizarDatos()" title="Traer lo último que capturó el equipo"><span class="vivo-dot" id="vivoDot" title="Sin conexión en vivo"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span>Actualizar</span></button><button class="btn btn-sm hidden" id="btnAjustes" onclick="abrirNegocio()" title="Datos del negocio, Zelle, Square y catálogo de precios"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg><span>Negocio</span></button><div class="top-tools-wrap" id="topToolsWrap"><button type="button" class="btn btn-sm btn-top-tools" id="btnTopTools" onclick="toggleTopTools(event)" aria-haspopup="menu" aria-expanded="false" aria-controls="topToolsMenu" title="Herramientas: Firmar PDF, Analítica AI y Página Web"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="top-tools-lbl">Herramientas</span><svg class="top-tools-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="top-tools-menu hidden" id="topToolsMenu" role="menu" aria-label="Herramientas externas"><button type="button" role="menuitem" class="tt-pdf" onclick="cerrarTopTools();abrirAnalitica({ modo: 'pdf' })"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span><b>Firmar PDF</b><small>TaxAct Pro · Form 8879 / CA 8453</small></span></button><button type="button" role="menuitem" onclick="cerrarTopTools();abrirAnalitica()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V7M17 16v-3"/></svg><span><b>Analítica AI</b><small>Cotizar, requisitos y cartas IRS</small></span></button><button type="button" role="menuitem" onclick="cerrarTopTools();window.open('../index.html','_blank','noopener')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span><b>Página Web</b><small>americamextax.com</small></span></button></div></div><div class="fecha" id="fechaHoy"></div></div>
     </header>
 
     <div class="content">
@@ -1044,7 +1231,7 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
         <div class="hero-dash">
           <div class="hd-top">
             <div><div class="welcome" id="welcomeMsg">Bienvenido de regreso 👋</div><div class="hd-sub" id="hdSub"></div></div>
-            <button type="button" class="btn-priv-montos hidden" id="btnPrivMontos" onclick="toggleMontosOficina()" aria-pressed="false" title="Mostrar tus ventas del día, semana, mes y totales (Alt+V)">👁 <span>Ver ventas</span></button>
+            <button type="button" class="btn-priv-montos hidden" id="btnPrivMontos" onclick="toggleMontosOficina()" aria-pressed="false" title="Mostrar tus ventas del día, semana, mes y totales (Alt+V)"><svg class="ic ic-white" aria-hidden="true"><use href="#ic-eye"/></svg><span>Ver ventas</span></button>
           </div>
           <div class="hd-kpis" id="hdKpis"></div>
           <div class="dash-hero-actions" aria-label="Acciones principales">
@@ -1066,22 +1253,22 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
             </button>
           </div>
           <div class="quickbar quickbar-sec">
-            <button class="btn btn-wa-soft" onclick="irA('mensajes')">📲 Mensajes de Hoy <small id="dashMsgSub">cola automática</small></button>
-            <button class="btn" onclick="abrirSolLink()">📥 Enlace / QR <small>form / carta 20s</small></button>
-            <button class="btn" onclick="abrirAnalitica({ modo: 'pdf' })">✍️ Firmar PDF <small>8879 / 8453</small></button>
-            <button class="btn" onclick="abrirCorte()">🔐 Corte de caja <small>al cerrar</small></button>
+            <button class="btn btn-wa-soft" onclick="irA('mensajes')"><svg class="ic ic-mint" aria-hidden="true"><use href="#ic-wa"/></svg>Mensajes de Hoy <small id="dashMsgSub">cola automática</small></button>
+            <button class="btn" onclick="abrirSolLink()"><svg class="ic ic-white" aria-hidden="true"><use href="#ic-qr"/></svg>Enlace / QR <small>form / carta 20s</small></button>
+            <button class="btn" onclick="abrirAnalitica({ modo: 'pdf' })"><svg class="ic ic-mint" aria-hidden="true"><use href="#ic-pen"/></svg>Firmar PDF <small>8879 / 8453</small></button>
+            <button class="btn" onclick="abrirCorte()"><svg class="ic ic-gold" aria-hidden="true"><use href="#ic-lock"/></svg>Corte de caja <small>al cerrar</small></button>
           </div>
         </div>
         <div id="dashResp"></div>
         <div id="dashDia"></div>
         <div class="card dt-card">
           <div class="dtabs" id="dashTabs" role="tablist">
-            <button type="button" data-dt="citas">📅 Citas<span class="dt-n" id="dtn-citas"></span></button>
-            <button type="button" data-dt="tareas">✅ Tareas<span class="dt-n" id="dtn-tareas"></span></button>
-            <button type="button" data-dt="cobros">💵 Por cobrar<span class="dt-n" id="dtn-cobros"></span></button>
-            <button type="button" data-dt="compromisos">📌 Compromisos<span class="dt-n" id="dtn-compromisos"></span></button>
-            <button type="button" data-dt="depositos">💰 Depósitos<span class="dt-n" id="dtn-depositos"></span></button>
-            <button type="button" data-dt="recientes">🕘 Actividad de hoy<span class="dt-n" id="dtn-recientes"></span></button>
+            <button type="button" data-dt="citas"><svg class="ic ic-sky" aria-hidden="true"><use href="#ic-cal"/></svg>Citas<span class="dt-n" id="dtn-citas"></span></button>
+            <button type="button" data-dt="tareas"><svg class="ic ic-green" aria-hidden="true"><use href="#ic-check"/></svg>Tareas<span class="dt-n" id="dtn-tareas"></span></button>
+            <button type="button" data-dt="cobros"><svg class="ic ic-amber" aria-hidden="true"><use href="#ic-money"/></svg>Por cobrar<span class="dt-n" id="dtn-cobros"></span></button>
+            <button type="button" data-dt="compromisos"><svg class="ic ic-red" aria-hidden="true"><use href="#ic-pin"/></svg>Compromisos<span class="dt-n" id="dtn-compromisos"></span></button>
+            <button type="button" data-dt="depositos"><svg class="ic ic-green" aria-hidden="true"><use href="#ic-money"/></svg>Depósitos<span class="dt-n" id="dtn-depositos"></span></button>
+            <button type="button" data-dt="recientes"><svg class="ic ic-navy" aria-hidden="true"><use href="#ic-clock"/></svg>Actividad de hoy<span class="dt-n" id="dtn-recientes"></span></button>
           </div>
           <div class="dt-panel" data-dp="citas" id="dashCitas"></div>
           <div class="dt-panel" data-dp="tareas" id="dashTareas"></div>
@@ -1099,7 +1286,7 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
             <input class="search" id="buscar" type="search" placeholder="Buscar por nombre, teléfono o correo" oninput="renderClientesDebounced()">
             <span class="count" id="contador"></span>
             <span class="spacer"></span>
-            <button class="btn" onclick="abrirMasivo('clientes')">⬆️ Importar de Excel</button>
+            <button class="btn" onclick="abrirMasivo('clientes')"><svg class="ic ic-navy" aria-hidden="true"><use href="#ic-upload"/></svg>Importar de Excel</button>
             <button class="btn-primary" onclick="abrirModal()">+ Nuevo cliente</button>
           </div>
           <div class="tablewrap">
@@ -1118,7 +1305,7 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
         <div class="toolbar">
           <input class="search" id="buscarT" type="search" placeholder="Buscar por cliente, trámite o número de caso" oninput="renderTramites()">
           <span class="spacer"></span>
-          <button class="btn btn-quick" onclick="abrirRapido('cobro')">⚡ Cobro / Depósito</button>
+          <button class="btn btn-quick" onclick="abrirRapido('cobro')"><svg class="ic ic-amber" aria-hidden="true"><use href="#ic-bolt"/></svg>Cobro / Depósito</button>
           <button class="btn-primary" onclick="abrirModalT()">+ Nuevo trámite</button>
         </div>
         <div class="toolbar">
@@ -1169,8 +1356,8 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
           <input class="search" id="impBuscar" type="search" placeholder="Buscar cliente, teléfono o preparador" oninput="renderImpuestos()">
           <select class="filtro" id="impAnio" onchange="impCambiarAnio()"></select>
           <span class="spacer"></span>
-          <button class="btn" onclick="abrirArchivo()">🗄️ Archivo</button>
-          <button class="btn" onclick="abrirCampana()">📣 Campaña</button>
+          <button class="btn" onclick="abrirArchivo()"><svg class="ic ic-navy" aria-hidden="true"><use href="#ic-archive"/></svg>Archivo</button>
+          <button class="btn" onclick="abrirCampana()"><svg class="ic ic-red" aria-hidden="true"><use href="#ic-mega"/></svg>Campaña</button>
           <button class="btn-primary" onclick="abrirImpNueva()">+ Nueva declaración</button>
         </div>
         <div class="toolbar" style="margin-top:-6px">
@@ -1200,8 +1387,8 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
           <input class="search" id="cobBuscar" type="search" placeholder="Buscar cliente, teléfono o trámite…" oninput="renderCobros()">
           <span class="count" id="cobContador"></span>
           <span class="spacer"></span>
-          <button class="btn" onclick="abrirCorte()">🔐 Corte de caja</button>
-          <button class="btn-primary" onclick="cobrosImprimirLista()">🖨️ Imprimir lista de saldos</button>
+          <button class="btn" onclick="abrirCorte()"><svg class="ic ic-amber" aria-hidden="true"><use href="#ic-lock"/></svg>Corte de caja</button>
+          <button class="btn-primary" onclick="cobrosImprimirLista()"><svg class="ic ic-white" aria-hidden="true"><use href="#ic-print"/></svg>Imprimir lista de saldos</button>
         </div>
         <div class="cob-kpis" id="cobKpis"></div>
         <div class="cob-pills" id="cobPills"></div>
@@ -1215,9 +1402,9 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
           <span class="count" id="msgContador"></span>
           <span class="spacer"></span>
           <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;margin:0"><input type="checkbox" id="msgVerEnviados" onchange="renderMensajes()" style="width:auto;margin:0"> Ver enviados hoy</label>
-          <button class="btn" onclick="abrirSeguimiento()">⏰ + Seguimiento</button>
-          <button class="btn" onclick="abrirMsgConfig()">⚙️ Ajustes</button>
-          <button class="btn" onclick="window.open('../Guia_1_Pagina_Equipo_AmericaMex.html','_blank','noopener')">🖨️ Guía 1 pág.</button>
+          <button class="btn" onclick="abrirSeguimiento()"><svg class="ic ic-sky" aria-hidden="true"><use href="#ic-clock"/></svg>+ Seguimiento</button>
+          <button class="btn" onclick="abrirMsgConfig()"><svg class="ic ic-navy" aria-hidden="true"><use href="#ic-gear"/></svg>Ajustes</button>
+          <button class="btn" onclick="window.open('../Guia_1_Pagina_Equipo_AmericaMex.html','_blank','noopener')"><svg class="ic ic-navy" aria-hidden="true"><use href="#ic-print"/></svg>Guía 1 pág.</button>
         </div>
         <div class="cob-kpis" id="msgKpis"></div>
         <div class="cob-pills" id="msgPills"></div>
@@ -1240,8 +1427,8 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
         <div class="toolbar">
           <span class="muted" style="font-weight:600">🔒 Solo administradores · Plan Escrito de Seguridad de Información (WISP — IRS Pub. 5708 &amp; 16 CFR Part 314)</span>
           <span class="spacer"></span>
-          <button class="btn" onclick="wispCopiarTexto()">📋 Copiar WISP</button>
-          <button class="btn-primary" onclick="wispImprimirPdf()">🖨️ Imprimir / Guardar PDF Oficial (IRS)</button>
+          <button class="btn" onclick="wispCopiarTexto()"><svg class="ic ic-navy" aria-hidden="true"><use href="#ic-copy"/></svg>Copiar WISP</button>
+          <button class="btn-primary" onclick="wispImprimirPdf()"><svg class="ic ic-white" aria-hidden="true"><use href="#ic-print"/></svg>Imprimir / Guardar PDF Oficial (IRS)</button>
         </div>
         <div id="wispBody"></div>
       </div>
@@ -1259,8 +1446,8 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
           </select>
           <span class="count" id="pbContador"></span>
           <span class="spacer"></span>
-          <button class="btn" onclick="abrirMasivo('cajas')">📋 Cargar varias</button>
-          <button class="btn" onclick="exportarPobox()">⬇️ Lista para Excel</button>
+          <button class="btn" onclick="abrirMasivo('cajas')"><svg class="ic ic-navy" aria-hidden="true"><use href="#ic-doc"/></svg>Cargar varias</button>
+          <button class="btn" onclick="exportarPobox()"><svg class="ic ic-green" aria-hidden="true"><use href="#ic-download"/></svg>Lista para Excel</button>
           <button class="btn-primary" onclick="abrirPbForm()">+ Nueva caja</button>
         </div>
         <div class="imp-sum" id="pbResumen"></div>
@@ -1596,10 +1783,10 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
     <h3>Formulario para clientes</h3>
     <div class="dsub" style="margin-bottom:10px">Elige el enlace rápido, copia o mándalo por WhatsApp. <b>Viaja cifrado</b> y se borra solo al capturar o a los 7 días.</div>
     <div class="sqr-presets" id="sqrPresets">
-      <button type="button" class="chip on" data-sqp="">🌐 Elegir servicio</button>
-      <button type="button" class="chip" data-sqp="impuestos">🧾 Impuestos</button>
-      <button type="button" class="chip" data-sqp="carta">📩 Carta / Doc (20s)</button>
-      <button type="button" class="chip" data-sqp="itin">🪪 ITIN</button>
+      <button type="button" class="chip on" data-sqp=""><svg class="ic ic-sm ic-sky" aria-hidden="true"><use href="#ic-globe"/></svg> Elegir servicio</button>
+      <button type="button" class="chip" data-sqp="impuestos"><svg class="ic ic-sm ic-navy" aria-hidden="true"><use href="#ic-tax"/></svg> Impuestos</button>
+      <button type="button" class="chip" data-sqp="carta"><svg class="ic ic-sm ic-red" aria-hidden="true"><use href="#ic-mail"/></svg> Carta / Doc (20s)</button>
+      <button type="button" class="chip" data-sqp="itin"><svg class="ic ic-sm ic-amber" aria-hidden="true"><use href="#ic-id"/></svg> ITIN</button>
     </div>
     <div class="f"><label for="sqUrl">Enlace base del formulario</label><input id="sqUrl" type="url" oninput="solQR()"></div>
     <div class="f2">
@@ -1618,9 +1805,9 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
     <div class="sq-preview" id="sqPreview" title="Este es el enlace exacto que se copia y va en el QR"></div>
     <div id="sqCanvas" style="text-align:center;margin:10px 0"></div>
     <div class="dacts" style="justify-content:center">
-      <button class="btn btn-sm" onclick="solCopiarLink()">📋 Copiar enlace</button>
-      <button class="btn btn-sm" onclick="solWaLink()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>Mandar por WhatsApp</button>
-      <button class="btn btn-sm" onclick="solImprimirQR()">Imprimir QR</button>
+      <button class="btn btn-sm" onclick="solCopiarLink()"><svg class="ic ic-navy" aria-hidden="true"><use href="#ic-copy"/></svg>Copiar enlace</button>
+      <button class="btn btn-sm" onclick="solWaLink()"><svg class="ic ic-wa" aria-hidden="true"><use href="#ic-wa"/></svg>Mandar por WhatsApp</button>
+      <button class="btn btn-sm" onclick="solImprimirQR()"><svg class="ic ic-navy" aria-hidden="true"><use href="#ic-print"/></svg>Imprimir QR</button>
     </div>
     <div class="acts"><button class="btn" onclick="cerrarSolLink()">Cerrar</button></div>
   </div>
@@ -1812,12 +1999,12 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
 <!-- MODAL: PAGO COMPLETADO -> ¿MARCAR TRÁMITE COMO LISTO? -->
 <div class="overlay z45 hidden" id="overlayListo" onclick="if(event.target===this)cerrarPregListo()">
   <div class="modal" style="max-width:440px" role="dialog" aria-modal="true" aria-labelledby="listoTitulo">
-    <h3 id="listoTitulo">🎉 ¡Trámite pagado al 100%!</h3>
+    <h3 id="listoTitulo"><svg class="ic ic-lg ic-green" aria-hidden="true"><use href="#ic-check"/></svg> ¡Trámite pagado al 100%!</h3>
     <div class="listo-banner" id="listoDesc"></div>
     <p style="font-size:14px;color:var(--ink);margin:0 0 14px"><b>¿Este trámite ya quedó listo o entregado?</b><br><span class="muted" style="font-size:12.5px">Si lo marcas como Listo ya no te aparecerá atorado en pendientes.</span></p>
     <div class="acts">
       <button type="button" class="btn" onclick="cerrarPregListo()">No, sigue pendiente</button>
-      <button type="button" class="btn btn-ok-solid" id="btnConfirmarListo" onclick="confirmarTramiteListo()">✅ Sí, marcar como Listo</button>
+      <button type="button" class="btn btn-ok-solid" id="btnConfirmarListo" onclick="confirmarTramiteListo()"><svg class="ic ic-white" aria-hidden="true"><use href="#ic-check"/></svg>Sí, marcar como Listo</button>
     </div>
   </div>
 </div>
@@ -2205,7 +2392,7 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
 <!-- MODAL WHATSAPP RÁPIDO (PLANTILLAS UNIFICADAS · CON O SIN CLIENTE) -->
 <div class="overlay z45 hidden" id="overlayWAQ" onclick="if(event.target===this)cerrarWaRapido()">
   <div class="modal" style="max-width:580px" role="dialog" aria-modal="true" aria-labelledby="waqTitulo">
-    <h3 id="waqTitulo">📲 Plantillas de WhatsApp</h3>
+    <h3 id="waqTitulo"><svg class="ic ic-lg ic-wa" aria-hidden="true"><use href="#ic-wa"/></svg> Plantillas de WhatsApp</h3>
     <div class="dsub" id="waqSub" style="margin-bottom:10px">Elige una plantilla lista, ajusta si necesitas y manda en 1 clic.</div>
     <div class="f hidden" id="waqCliWrap">
       <label for="waqCliInput">Cliente (opcional — busca para llenar nombre, teléfono y saldo)</label>
@@ -2222,9 +2409,9 @@ tr.tr-day-sep td{padding:8px 16px!important;border-bottom:1px solid #D9E4F1!impo
       <textarea id="waqMsg" style="min-height:135px;line-height:1.5"></textarea>
     </div>
     <div class="dacts" style="justify-content:flex-start;margin-top:8px">
-      <button type="button" class="btn msg-btn-wa" onclick="waqEnviar(false)">📲 Abrir en WhatsApp</button>
-      <button type="button" class="btn msg-btn-done" onclick="waqEnviar(true)">✔ Mandar y registrar</button>
-      <button type="button" class="btn" onclick="waqCopiar()">📋 Copiar</button>
+      <button type="button" class="btn msg-btn-wa" onclick="waqEnviar(false)"><svg class="ic ic-white" aria-hidden="true"><use href="#ic-wa"/></svg>Abrir en WhatsApp</button>
+      <button type="button" class="btn msg-btn-done" onclick="waqEnviar(true)"><svg class="ic ic-green" aria-hidden="true"><use href="#ic-check"/></svg>Mandar y registrar</button>
+      <button type="button" class="btn" onclick="waqCopiar()"><svg class="ic ic-navy" aria-hidden="true"><use href="#ic-copy"/></svg>Copiar</button>
     </div>
     <div class="acts"><button type="button" class="btn" onclick="cerrarWaRapido()">Cerrar</button></div>
   </div>
@@ -2420,6 +2607,7 @@ let perfilId = null;
 let perfilTab = 'datos';
 
 const $ = id => document.getElementById(id);
+const ic = (n, cls) => '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#ic-' + n + '"/></svg>';
 const dashN = {};
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const _fmtUSD = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
@@ -2717,7 +2905,7 @@ async function entrar(user) {
     $('btnPrivMontos').classList.toggle('hidden', rol !== 'dueno');
     $('btnPrivMontos').classList.remove('on');
     $('btnPrivMontos').setAttribute('aria-pressed', 'false');
-    $('btnPrivMontos').innerHTML = '👁 <span>Ver ventas</span>';
+    $('btnPrivMontos').innerHTML = ic('eye', 'ic-white') + '<span>Ver ventas</span>';
   }
   llenarTiposList();
   renderDashboard();
@@ -3071,7 +3259,7 @@ function renderDashboard() {
     dashN.cobros = { n: conf.length };
     const fugasInfo = typeof resumenCobrosGlobal === 'function' ? resumenCobrosGlobal() : { fugasTax: [], sinPrecioTax: [] };
     const alertaTaxHtml = (fugasInfo.fugasTax.length || fugasInfo.sinPrecioTax.length)
-      ? '<div class="cob-banner" style="margin:0 0 10px;padding:10px 12px"><div><b>🚨 Alerta de temporada de impuestos</b><small>' +
+      ? '<div class="cob-banner" style="margin:0 0 10px;padding:10px 12px"><div><b>' + ic('alert', 'ic-red') + ' Alerta de temporada de impuestos</b><small>' +
         (fugasInfo.fugasTax.length ? fugasInfo.fugasTax.length + ' declaración(es) listas/enviadas SIN liquidar' : '') +
         (fugasInfo.fugasTax.length && fugasInfo.sinPrecioTax.length ? ' · ' : '') +
         (fugasInfo.sinPrecioTax.length ? fugasInfo.sinPrecioTax.length + ' declaración(es) sin precio capturado' : '') +
@@ -3080,7 +3268,7 @@ function renderDashboard() {
     $('dashCobros').innerHTML = alertaTaxHtml + (conf.length
       ? '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">' +
         (mostrarTotalesOficina() ? '<div class="dt-tot" style="margin:0">Total por cobrar: ' + money(totalPend) + '</div>' : '<span class="muted" style="font-size:12px">' + conf.length + (conf.length === 1 ? ' trámite con saldo' : ' trámites con saldo') + '</span>') +
-        '<button class="btn btn-sm" type="button" onclick="irA(\'cobros\')">💵 Control de cobros →</button></div>' +
+        '<button class="btn btn-sm" type="button" onclick="irA(\'cobros\')">' + ic('money', 'ic-amber') + 'Control de cobros →</button></div>' +
         conf.slice(0, 6).map(x => '<div class="row click" data-tid="' + esc(x.t.id) + '"><div><b>' + esc(nombreTramite(x.t)) + '</b><small>' + esc(x.t.tipo || 'Trámite') + '</small></div>' + badgeCobro(x.f) + '</div>').join('') +
         (conf.length > 6 ? '<div class="more" style="cursor:pointer" onclick="irA(\'cobros\')">Ver los ' + conf.length + ' saldos en Control de Cobros →</div>' : '')
       : (alertaTaxHtml ? '' : '<div class="empty">Todo cobrado. No hay saldos pendientes. ✅</div>'));
@@ -3201,19 +3389,19 @@ function cliResumenHtml(c) {
   const ch = [];
   (poboxes || []).filter(p => String(p.cliente_id) === String(c.id)).forEach(p => {
     const e = PB_EST[pbEstado(p)];
-    ch.push('<button class="cli-chip" data-cr="pb" data-id="' + esc(p.id) + '">📬 Caja #' + esc(p.numero) + ' <span class="badge ' + e.cls + '">' + e.ico + ' ' + esc(pbDiasTxt(p)) + '</span></button>');
+    ch.push('<button class="cli-chip" data-cr="pb" data-id="' + esc(p.id) + '">' + ic('mail', 'ic-sm ic-navy') + 'Caja #' + esc(p.numero) + ' <span class="badge ' + e.cls + '">' + esc(pbDiasTxt(p)) + '</span></button>');
   });
   (itins || []).filter(i => String(i.cliente_id) === String(c.id)).forEach(i => {
     const e = IT_ESTADOS[itEstado(i)];
-    ch.push('<button class="cli-chip" data-cr="it" data-id="' + esc(i.id) + '">🪪 ITIN ' + esc(i.relacion === 'cliente' ? '' : i.titular_nombre) + ' <span class="badge ' + e.cls + '">' + esc(e.t) + '</span>' + (itFaltaEst(i) ? ' <span class="badge b-wait">🏛 Falta estatal</span>' : '') + '</button>');
+    ch.push('<button class="cli-chip" data-cr="it" data-id="' + esc(i.id) + '">' + ic('id', 'ic-sm ic-amber') + 'ITIN ' + esc(i.relacion === 'cliente' ? '' : i.titular_nombre) + ' <span class="badge ' + e.cls + '">' + esc(e.t) + '</span>' + (itFaltaEst(i) ? ' <span class="badge b-wait">Falta estatal</span>' : '') + '</button>');
   });
   (declaraciones || []).filter(d => String(d.cliente_id) === String(c.id)).sort((a, b) => b.anio - a.anio).slice(0, 3).forEach(d => {
-    ch.push('<button class="cli-chip" data-cr="imp" data-id="' + esc(d.id) + '">🧾 Impuestos ' + esc(d.anio) + ' <span class="badge b-gray">' + esc(impNombreEstado(d.estado)) + '</span>' + (impFaltaEst(d) ? ' <span class="badge b-wait">🏛 Falta estatal</span>' : '') + '</button>');
+    ch.push('<button class="cli-chip" data-cr="imp" data-id="' + esc(d.id) + '">' + ic('tax', 'ic-sm ic-navy') + 'Impuestos ' + esc(d.anio) + ' <span class="badge b-gray">' + esc(impNombreEstado(d.estado)) + '</span>' + (impFaltaEst(d) ? ' <span class="badge b-wait">Falta estatal</span>' : '') + '</button>');
   });
   const r = resumenCliente(c);
-  if (r.pendiente > 0) ch.push('<button class="cli-chip" data-cr="pagos">💵 <span class="badge b-bad">Debe ' + esc(money(r.pendiente)) + '</span></button>');
+  if (r.pendiente > 0) ch.push('<button class="cli-chip" data-cr="pagos">' + ic('money', 'ic-sm ic-red') + '<span class="badge b-bad">Debe ' + esc(money(r.pendiente)) + '</span></button>');
   const na = (accesos || []).filter(a => String(a.cliente_id) === String(c.id)).length;
-  if (na) ch.push('<button class="cli-chip" data-cr="accesos">🔑 ' + na + (na === 1 ? ' acceso' : ' accesos') + '</button>');
+  if (na) ch.push('<button class="cli-chip" data-cr="accesos">' + ic('key', 'ic-sm ic-navy') + na + (na === 1 ? ' acceso' : ' accesos') + '</button>');
   return ch.length ? '<div class="cli-res">' + ch.join('') + '</div>' : '';
 }
 $('clientePerfil').addEventListener('click', e => {
@@ -3234,11 +3422,11 @@ function renderPerfil() {
     '<div style="flex:1;min-width:200px"><h2>' + esc(c.nombre) + '</h2><p>' + esc([fmtTel(c.telefono), c.correo].filter(Boolean).join('  ·  ') || 'Sin datos de contacto') + '</p></div>' +
     '<div class="phead-acts">' +
     '<button class="btn-primary" id="btnNuevoTCliHead">+ Nuevo trámite</button>' +
-    '<button class="btn msg-btn-wa" id="btnWaRapidoCli" style="padding:8px 14px">📲 WhatsApp</button>' +
+    '<button class="btn msg-btn-wa" id="btnWaRapidoCli" style="padding:8px 14px">' + ic('wa', 'ic-white') + 'WhatsApp</button>' +
     (waNumero(c.telefono) ? '<a class="btn" href="tel:+' + waNumero(c.telefono) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Llamar</a>' : '') +
-    '<button class="btn" id="btnSegCli">⏰ Seguimiento</button>' +
-    '<button class="btn" id="btnAnaliticaCli" style="border-color:#1A3A5C;color:#1A3A5C;background:#EBF1F7">📊 Analítica AI</button>' +
-    '<button class="btn" id="btnFirmarPdfCli" style="border-color:#1B6B3F;color:#1B6B3F;background:#E3F3EA">✍️ Firmar PDF</button>' +
+    '<button class="btn" id="btnSegCli">' + ic('clock', 'ic-sky') + 'Seguimiento</button>' +
+    '<button class="btn" id="btnAnaliticaCli" style="border-color:#1A3A5C;color:#1A3A5C;background:#EBF1F7">' + ic('chart', 'ic-navy') + 'Analítica AI</button>' +
+    '<button class="btn" id="btnFirmarPdfCli" style="border-color:#1B6B3F;color:#1B6B3F;background:#E3F3EA">' + ic('pen', 'ic-green') + 'Firmar PDF</button>' +
     '<button class="btn" id="btnEditar">Editar</button>' +
     (rol === 'dueno' ? '<button class="btn btn-danger" id="btnBorrar">Eliminar</button>' : '') + '</div></div>' +
     cliResumenHtml(c) +
@@ -3724,9 +3912,9 @@ function renderTrDiaBar() {
   html += chip('ayer', 'Ayer', conteos.get(ayerK) || 0);
   diasRecientes.forEach(k => { html += chip(k, trEtiquetaDiaCorto(k), conteos.get(k)); });
   html += chip('semana', 'Esta semana', nSem);
-  if (nPagSinCerrar > 0) html += chip('pagados_sin_cerrar', '✅ Pagados sin cerrar', nPagSinCerrar, 'warn');
+  if (nPagSinCerrar > 0) html += chip('pagados_sin_cerrar', ic('check', 'ic-sm') + 'Pagados sin cerrar', nPagSinCerrar, 'warn');
   const valPick = /^\d{4}-\d{2}-\d{2}$/.test(trDiaFiltro) ? trDiaFiltro : (trDiaFiltro === 'hoy' ? hoyK : (trDiaFiltro === 'ayer' ? ayerK : ''));
-  html += '<label class="tr-day-pick" title="Ver trámites de cualquier día exacto">📅 Día:<input type="date" id="filtroDiaTr" value="' + esc(valPick) + '" onchange="trElegirDia(this.value || \'todos\')"></label>';
+  html += '<label class="tr-day-pick" title="Ver trámites de cualquier día exacto">' + ic('cal', 'ic-sm ic-navy') + 'Día:<input type="date" id="filtroDiaTr" value="' + esc(valPick) + '" onchange="trElegirDia(this.value || \'todos\')"></label>';
   if (esFechaCustom) html += '<span class="badge b-wait" style="font-size:11.5px">' + esc(trEtiquetaDiaLargo(trDiaFiltro)) + '</span>';
   bar.innerHTML = html;
 }
@@ -3816,10 +4004,10 @@ function renderTramites() {
     if (agruparPorDia && dk !== ultDia) {
       ultDia = dk;
       const nDia = cntPorDia.get(dk) || 0;
-      rowsHtml.push('<tr class="tr-day-sep"><td colspan="8"><div class="tr-day-sep-in"><span>📅 ' + esc(trEtiquetaDiaLargo(dk)) + '</span><span class="tr-day-cnt">' + nDia + (nDia === 1 ? ' trámite' : ' trámites') + '</span></div></td></tr>');
+      rowsHtml.push('<tr class="tr-day-sep"><td colspan="8"><div class="tr-day-sep-in"><span>' + ic('cal', 'ic-sm ic-navy') + esc(trEtiquetaDiaLargo(dk)) + '</span><span class="tr-day-cnt">' + nDia + (nDia === 1 ? ' trámite' : ' trámites') + '</span></div></td></tr>');
     }
     const btnListoFila = (esActivo(t) && f.k === 'pagado')
-      ? '<button type="button" class="btn-mini-listo" data-listo-id="' + esc(t.id) + '" title="Ya está pagado · marcar como Listo en 1 clic">✔ Listo</button>'
+      ? '<button type="button" class="btn-mini-listo" data-listo-id="' + esc(t.id) + '" title="Ya está pagado · marcar como Listo en 1 clic">' + ic('check') + 'Listo</button>'
       : '';
     rowsHtml.push(
       '<tr data-id="' + esc(t.id) + '"><td><b>' + esc(nombreTramite(t)) + '</b>' + (sinCliente(t) ? ' <span class="badge b-gray">Sin cliente</span>' : '') + '</td><td>' + esc(t.tipo || '—') + '</td><td>' + badgeTramite(t) + btnListoFila + '</td>' +
@@ -3853,7 +4041,7 @@ async function marcarTramiteListo(tid, btn) {
     toast('✅ Trámite marcado como Listo (' + nombreTramite(t) + ').');
   } catch (e) {
     toast('No pude marcarlo como Listo: ' + e.message, true);
-    if (btn) { btn.disabled = false; btn.textContent = '✔ Listo'; }
+    if (btn) { btn.disabled = false; btn.innerHTML = ic('check') + 'Listo'; }
   }
 }
 
@@ -3877,7 +4065,7 @@ async function confirmarTramiteListo() {
   const btn = $('btnConfirmarListo');
   if (btn) { btn.disabled = true; btn.textContent = 'Guardando…'; }
   await marcarTramiteListo(id);
-  if (btn) { btn.disabled = false; btn.textContent = '✅ Sí, marcar como Listo'; }
+  if (btn) { btn.disabled = false; btn.innerHTML = ic('check', 'ic-white') + 'Sí, marcar como Listo'; }
   cerrarPregListo();
 }
 
@@ -3931,12 +4119,12 @@ function renderDetalle() {
     '</div>' +
     '<div class="dacts">' +
       '<button class="btn-primary" data-act="pago"' + (pagos === null ? ' disabled' : '') + '>+ Registrar pago</button>' +
-      (esActivo(t) ? '<button class="btn' + (f.k === 'pagado' ? ' btn-ok-solid' : '') + '" data-act="marcarListo">✅ Marcar listo</button>' : '') +
+      (esActivo(t) ? '<button class="btn' + (f.k === 'pagado' ? ' btn-ok-solid' : '') + '" data-act="marcarListo">' + ic('check', f.k === 'pagado' ? 'ic-white' : 'ic-green') + 'Marcar listo</button>' : '') +
       '<button class="btn" data-act="nuevaAct"' + (actualizaciones === null ? ' disabled' : '') + '>+ Nueva actualización</button>' +
-      '<button class="btn" data-act="nuevaTarea"' + (tareas === null ? ' disabled' : '') + '>✅ Nueva tarea</button>' +
-      '<button class="btn btn-wa-soft" data-act="seguimiento"' + (tareas === null ? ' disabled' : '') + '>📲 Seguimiento</button>' +
-      '<button class="btn" data-act="invoice"' + (documentos === null ? ' disabled' : '') + '>Emitir invoice</button>' +
-      (rol === 'dueno' && f.pagado > 0 ? '<button class="btn btn-danger" data-act="reembolso">↩ Reembolso</button>' : '') +
+      '<button class="btn" data-act="nuevaTarea"' + (tareas === null ? ' disabled' : '') + '>' + ic('check', 'ic-navy') + 'Nueva tarea</button>' +
+      '<button class="btn btn-wa-soft" data-act="seguimiento"' + (tareas === null ? ' disabled' : '') + '>' + ic('wa', 'ic-wa') + 'Seguimiento</button>' +
+      '<button class="btn" data-act="invoice"' + (documentos === null ? ' disabled' : '') + '>' + ic('doc', 'ic-navy') + 'Emitir invoice</button>' +
+      (rol === 'dueno' && f.pagado > 0 ? '<button class="btn btn-danger" data-act="reembolso">' + ic('refund', 'ic-red') + 'Reembolso</button>' : '') +
       '<button class="btn" data-act="editar">Editar trámite</button>' +
       '<span class="spacer"></span>' +
       '<button class="btn" data-act="cerrar">Cerrar</button>' +
@@ -4752,10 +4940,10 @@ function renderPobox() {
   const ven = n('vencida'), por = n('porvencer'), cor = n('corriente');
   const debe = r2(act.reduce((s, p) => s + pbSaldo(p), 0));
   $('pbResumen').innerHTML =
-    '<div class="mbox' + (n('sinfecha') ? ' pb-clic" data-pbf="sinfecha' : '') + '"><span>Cajas activas</span><b>' + act.length + '</b><small>' + (n('sinfecha') ? '⚪ ' + n('sinfecha') + ' sin fecha de vencimiento' : (poboxes.length - act.length) + ' cerradas') + '</small></div>' +
-    '<div class="mbox ' + (ven ? 'm-red' : '') + ' pb-clic" data-pbf="vencidas"><span>🔴 Vencidas</span><b>' + ven + '</b><small>avisar y cobrar</small></div>' +
-    '<div class="mbox ' + (por ? 'm-yellow' : '') + ' pb-clic" data-pbf="porvencer"><span>🟡 Por vencer</span><b>' + por + '</b><small>en los próximos ' + PB_AVISO + ' días</small></div>' +
-    '<div class="mbox m-green pb-clic" data-pbf="corriente"><span>🟢 Al corriente</span><b>' + cor + '</b><small>' + (debe > 0 ? (mostrarTotalesOficina() ? 'por cobrar ' + money(debe) : 'con saldos pendientes') : 'todo pagado') + '</small></div>';
+    '<div class="mbox' + (n('sinfecha') ? ' pb-clic" data-pbf="sinfecha' : '') + '"><span>' + ic('mail', 'ic-navy') + 'Cajas activas</span><b>' + act.length + '</b><small>' + (n('sinfecha') ? n('sinfecha') + ' sin fecha de vencimiento' : (poboxes.length - act.length) + ' cerradas') + '</small></div>' +
+    '<div class="mbox ' + (ven ? 'm-red' : '') + ' pb-clic" data-pbf="vencidas"><span>' + ic('dot', 'ic-red') + 'Vencidas</span><b>' + ven + '</b><small>avisar y cobrar</small></div>' +
+    '<div class="mbox ' + (por ? 'm-yellow' : '') + ' pb-clic" data-pbf="porvencer"><span>' + ic('dot', 'ic-amber') + 'Por vencer</span><b>' + por + '</b><small>en los próximos ' + PB_AVISO + ' días</small></div>' +
+    '<div class="mbox m-green pb-clic" data-pbf="corriente"><span>' + ic('dot', 'ic-green') + 'Al corriente</span><b>' + cor + '</b><small>' + (debe > 0 ? (mostrarTotalesOficina() ? 'por cobrar ' + money(debe) : 'con saldos pendientes') : 'todo pagado') + '</small></div>';
   const q = $('pbBuscar').value.trim(), fl = $('pbFiltro').value;
   const filas = poboxes.filter(p => {
     const e = pbEstado(p);
@@ -5328,36 +5516,36 @@ function renderDashDia() {
   const add = (n, ico, txt, sub, ir, urg) => items.push({ n, ico, txt, sub, ir, urg });
   if (pagos !== null && typeof resumenCobrosGlobal === 'function') {
     const fg = resumenCobrosGlobal().fugasTax;
-    if (fg.length) add(fg.length, '🚨', fg.length === 1 ? 'impuesto enviado/listo SIN liquidar' : 'impuestos enviados/listos SIN liquidar', mostrarTotalesOficina() ? money(fg.reduce((s, x) => s + (x.f.pendiente || 0), 0)) + ' por cobrar' : 'revisar y cobrar en Control de Cobros', 'cobros-fugas', true);
+    if (fg.length) add(fg.length, ic('alert', 'ic-red'), fg.length === 1 ? 'impuesto enviado/listo SIN liquidar' : 'impuestos enviados/listos SIN liquidar', mostrarTotalesOficina() ? money(fg.reduce((s, x) => s + (x.f.pendiente || 0), 0)) + ' por cobrar' : 'revisar y cobrar en Control de Cobros', 'cobros-fugas', true);
   }
   const solN = (solicitudes || []).filter(x => x.estado === 'nuevo').length;
-  add(solN, '📥', solN === 1 ? 'solicitud nueva por capturar' : 'solicitudes nuevas por capturar', 'se borran a los 7 días', 'solicitudes', true);
+  add(solN, ic('inbox', 'ic-red'), solN === 1 ? 'solicitud nueva por capturar' : 'solicitudes nuevas por capturar', 'se borran a los 7 días', 'solicitudes', true);
   const wmN = webNuevos();
-  add(wmN.length, '📩', wmN.length === 1 ? 'mensaje de la página web' : 'mensajes de la página web', wmN.length ? 'el más viejo ' + haceCuanto(wmN[wmN.length - 1].created_at) : '', 'webmsgs', true);
+  add(wmN.length, ic('mail', 'ic-red'), wmN.length === 1 ? 'mensaje de la página web' : 'mensajes de la página web', wmN.length ? 'el más viejo ' + haceCuanto(wmN[wmN.length - 1].created_at) : '', 'webmsgs', true);
   if (typeof msgConstruirCola === 'function') {
     const mq = msgConstruirCola().pendientes;
-    add(mq.length, '📲', mq.length === 1 ? 'mensaje de hoy por mandar' : 'mensajes de hoy por mandar', 'cola automática de WhatsApp', 'mensajes', mq.some(x => x.urgente));
+    add(mq.length, ic('wa', 'ic-wa'), mq.length === 1 ? 'mensaje de hoy por mandar' : 'mensajes de hoy por mandar', 'cola automática de WhatsApp', 'mensajes', mq.some(x => x.urgente));
   }
   const cH = (citas || []).filter(c => String(c.inicio).slice(0, 10) === hoy && ['programada', 'confirmada'].includes(c.estado)).sort((a, b) => String(a.inicio).localeCompare(String(b.inicio)));
   const prox = cH.find(c => new Date(c.inicio) >= ahora);
-  add(cH.length, '📅', cH.length === 1 ? 'cita hoy' : 'citas hoy', prox ? 'la próxima a las ' + new Date(prox.inicio).toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' }) : '', 'citas', false);
+  add(cH.length, ic('cal', 'ic-sky'), cH.length === 1 ? 'cita hoy' : 'citas hoy', prox ? 'la próxima a las ' + new Date(prox.inicio).toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' }) : '', 'citas', false);
   const tMias = (tareas || []).filter(t => !(typeof esWaLog === 'function' && esWaLog(t)) && !esSeg(t) && t.estado !== 'hecha' && t.fecha_limite && String(t.fecha_limite).slice(0, 10) <= hoy && (esMia(t) || !t.asignado_a));
-  add(tMias.length, '✅', tMias.length === 1 ? 'tarea tuya para hoy o atrasada' : 'tareas tuyas para hoy o atrasadas', '', 'tareas', tMias.some(t => String(t.fecha_limite).slice(0, 10) < hoy));
+  add(tMias.length, ic('check', 'ic-green'), tMias.length === 1 ? 'tarea tuya para hoy o atrasada' : 'tareas tuyas para hoy o atrasadas', '', 'tareas', tMias.some(t => String(t.fecha_limite).slice(0, 10) < hoy));
   const impT = (declaraciones || []).filter(d => !['aceptado', 'archivado'].includes(d.estado) && impNivel(d).n === 2).length;
-  add(impT, '🧾', impT === 1 ? 'declaración atorada' : 'declaraciones atoradas', 'llevan demasiado en su cuadro', 'impuestos', true);
+  add(impT, ic('tax', 'ic-red'), impT === 1 ? 'declaración atorada' : 'declaraciones atoradas', 'llevan demasiado en su cuadro', 'impuestos', true);
   const estD = (declaraciones || []).filter(impFaltaEst).length, estI = (itins || []).filter(itFaltaEst).length;
-  add(estD + estI, '🏛', estD + estI === 1 ? 'estatal por mandar' : 'estatales por mandar', [estD ? estD + ' de impuestos' : '', estI ? estI + ' de ITIN' : ''].filter(Boolean).join(' · '), estD ? 'impuestos' : 'itin-estatal', false);
+  add(estD + estI, ic('tax', 'ic-amber'), estD + estI === 1 ? 'estatal por mandar' : 'estatales por mandar', [estD ? estD + ' de impuestos' : '', estI ? estI + ' de ITIN' : ''].filter(Boolean).join(' · '), estD ? 'impuestos' : 'itin-estatal', false);
   { const ca = casosAbiertos(), urg = ca.filter(c => { const dd = casoDias(c); return dd !== null && dd <= 7; }).length;
-    add(ca.length, '📬', ca.length === 1 ? 'carta del IRS por responder' : 'cartas del IRS por responder', urg ? urg + (urg === 1 ? ' vence' : ' vencen') + ' en 7 días o menos' : '', 'impuestos', urg > 0); }
+    add(ca.length, ic('mail', 'ic-amber'), ca.length === 1 ? 'carta del IRS por responder' : 'cartas del IRS por responder', urg ? urg + (urg === 1 ? ' vence' : ' vencen') + ' en 7 días o menos' : '', 'impuestos', urg > 0); }
   if (cortes !== null && ahora.getHours() >= 16 && !corteDe(hoy) && (function () { const c = cajaDelDia(hoy); return c.nPagos > 0 || (c.nDeps || 0) > 0 || c.efDep > 0; })())
-    add(1, '🔐', 'falta el corte de caja de hoy', 'cuenta el efectivo antes de cerrar', 'corte', false);
+    add(1, ic('lock', 'ic-amber'), 'falta el corte de caja de hoy', 'cuenta el efectivo antes de cerrar', 'corte', false);
   let viejos = 0;
   (tramites || []).forEach(t => { const f = finanzas(t); if ((f.k === 'sin_pago' || f.k === 'parcial') && t.fecha_creacion && (ahora - new Date(t.fecha_creacion)) / 86400000 > 30) viejos++; });
-  add(viejos, '💵', viejos === 1 ? 'cobro con más de 30 días' : 'cobros con más de 30 días', '', 'cobros', false);
+  add(viejos, ic('money', 'ic-amber'), viejos === 1 ? 'cobro con más de 30 días' : 'cobros con más de 30 días', '', 'cobros', false);
   const pend = items.filter(x => x.n > 0);
-  box.innerHTML = '<div class="card dia-card"><div class="seg-head"><h2>☀️ Tu día</h2><span class="muted">' + (pend.length ? 'toca cualquier tarjeta para ir directo' : 'todo al corriente 🎉') + '</span></div>' +
+  box.innerHTML = '<div class="card dia-card"><div class="seg-head"><h2>' + ic('sun', 'ic-lg ic-amber') + 'Tu día</h2><span class="muted">' + (pend.length ? 'toca cualquier tarjeta para ir directo' : 'todo al corriente') + '</span></div>' +
     (pend.length ? '<div class="dia-grid">' + pend.map(x => '<button class="dia-it' + (x.n ? (x.urg ? ' urg' : ' on') : '') + '" data-dia="' + x.ir + '"' + (x.n ? '' : ' disabled') + '>' +
-      '<span class="dia-n">' + (x.n ? x.n : '✓') + '</span><span class="dia-t">' + x.ico + ' ' + esc(x.txt) + (x.sub && x.n ? '<small>' + esc(x.sub) + '</small>' : '') + '</span></button>').join('') + '</div>' : '<div class="dia-ok">Nada pendiente. Todo al corriente. 🎉</div>') + '</div>';
+      '<span class="dia-n">' + (x.n ? x.n : '✓') + '</span><span class="dia-t">' + x.ico + esc(x.txt) + (x.sub && x.n ? '<small>' + esc(x.sub) + '</small>' : '') + '</span></button>').join('') + '</div>' : '<div class="dia-ok">' + ic('check', 'ic-green') + ' Nada pendiente. Todo al corriente.</div>') + '</div>';
 }
 $('dashDia').addEventListener('click', e => {
   const b = e.target.closest('[data-dia]'); if (!b || b.disabled) return;
@@ -10279,7 +10467,7 @@ function toggleMontosOficina(forzar) {
   if (b) {
     b.classList.toggle('on', verMontosDueno);
     b.setAttribute('aria-pressed', verMontosDueno ? 'true' : 'false');
-    b.innerHTML = verMontosDueno ? '🙈 <span>Ocultar ventas</span>' : '👁 <span>Ver ventas</span>';
+    b.innerHTML = verMontosDueno ? ic('eye-off', 'ic-gold') + '<span>Ocultar ventas</span>' : ic('eye', 'ic-white') + '<span>Ver ventas</span>';
     b.title = verMontosDueno ? 'Ocultar totales de dinero en pantalla (Alt+V)' : 'Mostrar tus ventas del día, semana, mes y totales (Alt+V)';
   }
   refrescarTodo();
@@ -10352,21 +10540,21 @@ function renderDashActividad() {
   const mapT = new Map((tramites || []).map(t => [String(t.id), t]));
   const ev = [];
   (pagos || []).filter(p => esHoyF(p.fecha)).forEach(p => { const t = mapT.get(String(p.tramite_id)), re = Number(p.monto) < 0;
-    ev.push({ ts: p.created_at, ico: re ? '↩' : '💵', t: (re ? 'Reembolso de ' : 'Cobro de ') + money(Math.abs(p.monto)) + ' · ' + (METODOS[p.metodo] || p.metodo || ''), s: t ? nombreTramite(t) + ' · ' + (t.tipo || '') : '', por: p.registrado_nombre, tid: p.tramite_id, cls: re ? 'b-bad' : 'b-ok' }); });
+    ev.push({ ts: p.created_at, ico: re ? ic('refund', 'ic-red') : ic('money', 'ic-green'), t: (re ? 'Reembolso de ' : 'Cobro de ') + money(Math.abs(p.monto)) + ' · ' + (METODOS[p.metodo] || p.metodo || ''), s: t ? nombreTramite(t) + ' · ' + (t.tipo || '') : '', por: p.registrado_nombre, tid: p.tramite_id, cls: re ? 'b-bad' : 'b-ok' }); });
   (tramites || []).filter(t => esHoyTs(t.fecha_creacion || t.created_at) && !(pagos || []).some(p => String(p.tramite_id) === String(t.id) && esHoyF(p.fecha))).forEach(t =>
-    ev.push({ ts: t.fecha_creacion || t.created_at, ico: '📋', t: 'Trámite nuevo: ' + (t.tipo || ''), s: nombreTramite(t) + (t.monto != null ? ' · ' + money(t.monto) : ''), tid: t.id }));
-  (clientes || []).filter(c => esHoyTs(c.created_at)).forEach(c => ev.push({ ts: c.created_at, ico: '👤', t: 'Cliente nuevo: ' + c.nombre, s: c.telefono ? fmtTel(c.telefono) : 'sin teléfono', cid: c.id }));
+    ev.push({ ts: t.fecha_creacion || t.created_at, ico: ic('doc', 'ic-navy'), t: 'Trámite nuevo: ' + (t.tipo || ''), s: nombreTramite(t) + (t.monto != null ? ' · ' + money(t.monto) : ''), tid: t.id }));
+  (clientes || []).filter(c => esHoyTs(c.created_at)).forEach(c => ev.push({ ts: c.created_at, ico: ic('user', 'ic-sky'), t: 'Cliente nuevo: ' + c.nombre, s: c.telefono ? fmtTel(c.telefono) : 'sin teléfono', cid: c.id }));
   (tareas || []).filter(t => t.estado === 'hecha' && esHoyTs(t.fecha_hecha)).forEach(t => {
     if (String(t.descripcion || '').startsWith('[wa-undo]')) return;
     if (typeof esWaLog === 'function' && esWaLog(t)) {
-      ev.push({ ts: t.fecha_hecha, ico: '📲', t: 'WhatsApp: ' + String(t.titulo || '').replace(/^✔ WA ·\s*/, ''), s: '', por: t.hecha_por });
+      ev.push({ ts: t.fecha_hecha, ico: ic('wa', 'ic-wa'), t: 'WhatsApp: ' + String(t.titulo || '').replace(/^✔ WA ·\s*/, ''), s: '', por: t.hecha_por });
     } else {
-      ev.push({ ts: t.fecha_hecha, ico: '✅', t: 'Tarea hecha: ' + String(t.titulo || '').replace(/^📲\s*/, ''), s: '', por: t.hecha_por });
+      ev.push({ ts: t.fecha_hecha, ico: ic('check', 'ic-green'), t: 'Tarea hecha: ' + String(t.titulo || '').replace(/^📲\s*/, ''), s: '', por: t.hecha_por });
     }
   });
-  (depositos || []).filter(d => esHoyF(d.fecha)).forEach(d => ev.push({ ts: d.created_at, ico: '💰', t: 'Depósito de ' + money(d.monto) + ' · ' + (METODOS[d.metodo] || d.metodo || ''), s: 'apartado de cita', por: d.registrado_nombre, kc: d.cita_id }));
-  if (rol === 'dueno') (gastos || []).filter(g => esHoyF(g.fecha)).forEach(g => ev.push({ ts: g.created_at, ico: '🧾', t: 'Gasto de ' + money(g.monto), s: g.concepto || g.categoria || '', por: g.registrado_nombre, cls: 'b-wait' }));
-  (cortes || []).filter(c => esHoyF(c.fecha)).forEach(c => ev.push({ ts: c.created_at, ico: '🔐', t: 'Corte de caja' + (Math.abs(Number(c.diferencia)) >= 0.01 ? ' · diferencia ' + money(c.diferencia) : ' · cuadró ✔'), s: 'contado ' + money(c.contado), por: c.hecho_por, cls: Math.abs(Number(c.diferencia)) >= 0.01 ? 'b-bad' : 'b-ok' }));
+  (depositos || []).filter(d => esHoyF(d.fecha)).forEach(d => ev.push({ ts: d.created_at, ico: ic('money', 'ic-amber'), t: 'Depósito de ' + money(d.monto) + ' · ' + (METODOS[d.metodo] || d.metodo || ''), s: 'apartado de cita', por: d.registrado_nombre, kc: d.cita_id }));
+  if (rol === 'dueno') (gastos || []).filter(g => esHoyF(g.fecha)).forEach(g => ev.push({ ts: g.created_at, ico: ic('doc', 'ic-amber'), t: 'Gasto de ' + money(g.monto), s: g.concepto || g.categoria || '', por: g.registrado_nombre, cls: 'b-wait' }));
+  (cortes || []).filter(c => esHoyF(c.fecha)).forEach(c => ev.push({ ts: c.created_at, ico: ic('lock', 'ic-navy'), t: 'Corte de caja' + (Math.abs(Number(c.diferencia)) >= 0.01 ? ' · diferencia ' + money(c.diferencia) : ' · cuadró ✔'), s: 'contado ' + money(c.contado), por: c.hecho_por, cls: Math.abs(Number(c.diferencia)) >= 0.01 ? 'b-bad' : 'b-ok' }));
   ev.sort((a, b) => String(b.ts || '').localeCompare(String(a.ts || '')));
   dashN.recientes = { n: ev.length };
   box.innerHTML = ev.length ? ev.slice(0, 40).map(x => {
@@ -11368,10 +11556,10 @@ function renderCobros() {
   const verTotCob = mostrarTotalesOficina();
   const nConSaldo = r.saldosTax.length + r.saldosOtros.length;
   $('cobKpis').innerHTML =
-    '<div class="mbox ' + (r.fugasTax.length ? 'm-red' : 'm-green') + '"><span>🚨 Fugas en Taxes</span><b>' + r.fugasTax.length + '</b><small>' + (r.fugasTax.length ? (verTotCob ? money(r.totalFugasUsd) + ' en enviados/listos' : 'enviados/listos sin liquidar') : 'Ninguna fuga detectada ✅') + '</small></div>' +
-    '<div class="mbox ' + (r.sinPrecioTax.length ? 'm-yellow' : '') + '"><span>⚠️ Taxes sin precio</span><b>' + r.sinPrecioTax.length + '</b><small>' + (r.sinPrecioTax.length ? 'Falta capturar monto' : 'Todos con precio ✅') + '</small></div>' +
-    '<div class="mbox ' + (nConSaldo > 0 ? 'm-yellow' : 'm-green') + '"><span>' + (verTotCob ? '💵 Total por cobrar' : '💵 Clientes con saldo') + '</span><b>' + (verTotCob ? money(r.totalPorCobrar) : nConSaldo) + '</b><small>' + (verTotCob ? nConSaldo + ' clientes con saldo' : 'abre cada fila para ver y cobrar') + '</small></div>' +
-    '<div class="mbox m-green"><span>' + (verTotCob ? '✅ Cobrado hoy' : '✅ Movimientos hoy') + '</span><b>' + (verTotCob ? money(cajaHoy.total) : nMovsHoy) + '</b><small>' + (verTotCob ? nMovsHoy + (nMovsHoy === 1 ? ' cobro / depósito hoy' : ' cobros / depósitos hoy') : (nMovsHoy === 1 ? 'cobro o depósito registrado hoy' : 'cobros / depósitos registrados hoy')) + '</small></div>';
+    '<div class="mbox ' + (r.fugasTax.length ? 'm-red' : 'm-green') + '"><span>' + ic('alert', r.fugasTax.length ? 'ic-red' : 'ic-green') + 'Fugas en Taxes</span><b>' + r.fugasTax.length + '</b><small>' + (r.fugasTax.length ? (verTotCob ? money(r.totalFugasUsd) + ' en enviados/listos' : 'enviados/listos sin liquidar') : 'Ninguna fuga detectada') + '</small></div>' +
+    '<div class="mbox ' + (r.sinPrecioTax.length ? 'm-yellow' : '') + '"><span>' + ic('alert', 'ic-amber') + 'Taxes sin precio</span><b>' + r.sinPrecioTax.length + '</b><small>' + (r.sinPrecioTax.length ? 'Falta capturar monto' : 'Todos con precio') + '</small></div>' +
+    '<div class="mbox ' + (nConSaldo > 0 ? 'm-yellow' : 'm-green') + '"><span>' + ic('money', nConSaldo > 0 ? 'ic-amber' : 'ic-green') + (verTotCob ? 'Total por cobrar' : 'Clientes con saldo') + '</span><b>' + (verTotCob ? money(r.totalPorCobrar) : nConSaldo) + '</b><small>' + (verTotCob ? nConSaldo + ' clientes con saldo' : 'abre cada fila para ver y cobrar') + '</small></div>' +
+    '<div class="mbox m-green"><span>' + ic('check', 'ic-green') + (verTotCob ? 'Cobrado hoy' : 'Movimientos hoy') + '</span><b>' + (verTotCob ? money(cajaHoy.total) : nMovsHoy) + '</b><small>' + (verTotCob ? nMovsHoy + (nMovsHoy === 1 ? ' cobro / depósito hoy' : ' cobros / depósitos hoy') : (nMovsHoy === 1 ? 'cobro o depósito registrado hoy' : 'cobros / depósitos registrados hoy')) + '</small></div>';
 
   const todosMap = new Map();
   [...r.fugasTax, ...r.saldosTax, ...r.sinPrecioTax, ...r.saldosOtros, ...r.sinPrecioOtros].forEach(x => {
@@ -11381,10 +11569,10 @@ function renderCobros() {
 
   const pills = [
     ['todos', 'Todos', todos.length, false],
-    ['fugas', '🚨 Fugas Taxes', r.fugasTax.length, true],
-    ['tax', '🧾 Solo Impuestos', new Set([...r.saldosTax, ...r.sinPrecioTax].map(x => x.t.id)).size, false],
-    ['otros', '📋 Otros Trámites', r.saldosOtros.length, false],
-    ['sin_precio', '⚠️ Sin Precio', r.sinPrecioTax.length + r.sinPrecioOtros.length, false],
+    ['fugas', ic('alert', 'ic-sm ic-red') + 'Fugas Taxes', r.fugasTax.length, true],
+    ['tax', ic('tax', 'ic-sm ic-navy') + 'Solo Impuestos', new Set([...r.saldosTax, ...r.sinPrecioTax].map(x => x.t.id)).size, false],
+    ['otros', ic('doc', 'ic-sm ic-sky') + 'Otros Trámites', r.saldosOtros.length, false],
+    ['sin_precio', ic('alert', 'ic-sm ic-amber') + 'Sin Precio', r.sinPrecioTax.length + r.sinPrecioOtros.length, false],
   ];
   $('cobPills').innerHTML = pills.map(([k, lbl, n, danger]) =>
     '<button type="button" class="cob-pill' + (danger ? ' danger' : '') + (cobFiltro === k ? ' on' : '') + '" onclick="cobFiltro=\'' + k + '\';renderCobros()">' + lbl + '<span class="cnt">' + n + '</span></button>'
@@ -11987,18 +12175,18 @@ function renderMensajes() {
   const totalCobroUsd = r2(cCobro.reduce((s, x) => s + (x.monto || 0), 0));
 
   $('msgKpis').innerHTML =
-    '<div class="mbox ' + (pendientes.length ? 'm-yellow' : 'm-green') + '"><span>📲 Pendientes hoy</span><b>' + pendientes.length + '</b><small>' + (pendientes.length ? 'Ordenados por prioridad' : '¡Cola vacía! Todo al día ✅') + '</small></div>' +
-    '<div class="mbox ' + (cCobro.length ? 'm-red' : 'm-green') + '"><span>🚨 Cobros / Saldos</span><b>' + cCobro.length + '</b><small>' + (cCobro.length ? (mostrarTotalesOficina() ? money(totalCobroUsd) + ' por recordar' : 'recordatorios de saldo') : 'Sin saldos en cola ✅') + '</small></div>' +
-    '<div class="mbox ' + ((cFirma.length + cDocs.length) ? 'm-yellow' : '') + '"><span>✍️ Firmas y 📄 Docs</span><b>' + (cFirma.length + cDocs.length) + '</b><small>' + cFirma.length + ' firmas · ' + cDocs.length + ' faltan docs</small></div>' +
-    '<div class="mbox m-green"><span>✅ Enviados hoy</span><b>' + enviadosHoy.length + '</b><small>Sincronizado para todo el equipo</small></div>';
+    '<div class="mbox ' + (pendientes.length ? 'm-yellow' : 'm-green') + '"><span>' + ic('wa', 'ic-wa') + 'Pendientes hoy</span><b>' + pendientes.length + '</b><small>' + (pendientes.length ? 'Ordenados por prioridad' : '¡Cola vacía! Todo al día') + '</small></div>' +
+    '<div class="mbox ' + (cCobro.length ? 'm-red' : 'm-green') + '"><span>' + ic('alert', cCobro.length ? 'ic-red' : 'ic-green') + 'Cobros / Saldos</span><b>' + cCobro.length + '</b><small>' + (cCobro.length ? (mostrarTotalesOficina() ? money(totalCobroUsd) + ' por recordar' : 'recordatorios de saldo') : 'Sin saldos en cola') + '</small></div>' +
+    '<div class="mbox ' + ((cFirma.length + cDocs.length) ? 'm-yellow' : '') + '"><span>' + ic('pen', 'ic-amber') + 'Firmas y Docs</span><b>' + (cFirma.length + cDocs.length) + '</b><small>' + cFirma.length + ' firmas · ' + cDocs.length + ' faltan docs</small></div>' +
+    '<div class="mbox m-green"><span>' + ic('check', 'ic-green') + 'Enviados hoy</span><b>' + enviadosHoy.length + '</b><small>Sincronizado para todo el equipo</small></div>';
 
   const pills = [
     ['todos', 'Todos', pendientes.length, false],
-    ['cobro', '🚨 Cobros', cCobro.length, true],
-    ['firma', '✍️ Firmas', cFirma.length, false],
-    ['docs',  '📄 Faltan docs', cDocs.length, false],
-    ['cita',  '📅 Citas', cCita.length, false],
-    ['seg',   '📲 Seguimientos', cSeg.length, false]
+    ['cobro', ic('alert', 'ic-sm ic-red') + 'Cobros', cCobro.length, true],
+    ['firma', ic('pen', 'ic-sm ic-amber') + 'Firmas', cFirma.length, false],
+    ['docs',  ic('doc', 'ic-sm ic-sky') + 'Faltan docs', cDocs.length, false],
+    ['cita',  ic('cal', 'ic-sm ic-navy') + 'Citas', cCita.length, false],
+    ['seg',   ic('wa', 'ic-sm ic-wa') + 'Seguimientos', cSeg.length, false]
   ];
   $('msgPills').innerHTML = pills.map(([k, lbl, n, danger]) =>
     '<button type="button" class="cob-pill' + (danger ? ' danger' : '') + (msgFiltro === k ? ' on' : '') + '" onclick="msgFiltro=\'' + k + '\';renderMensajes()">' + lbl + '<span class="cnt">' + n + '</span></button>'
@@ -12116,7 +12304,7 @@ function abrirWaRapido(cid, plantillaIni) {
     const ctx = waqContextoCliente(c.id);
     const defPlant = plantillaIni || (ctx.pendiente > 0 ? 'pago' : (ctx.queFalta ? 'docs' : (ctx.cuando ? 'cita' : 'docs')));
     waqState = { clienteId: c.id, plantilla: defPlant };
-    $('waqTitulo').textContent = '📲 WhatsApp · ' + (c.nombre || '');
+    $('waqTitulo').innerHTML = ic('wa', 'ic-lg ic-wa') + ' WhatsApp · ' + esc(c.nombre || '');
     $('waqSub').textContent = 'Elige una plantilla lista (se llena sola con los datos del cliente) y manda en 1 clic.';
     $('waqTel').value = fmtTel(c.telefono || '');
     waqPintarChips();
@@ -12134,7 +12322,7 @@ function abrirWaRapido(cid, plantillaIni) {
     if ($('waqCliInput')) $('waqCliInput').value = '';
     if (wrap) wrap.classList.remove('hidden');
     waqState = { clienteId: null, plantilla: plantillaIni || 'formulario' };
-    $('waqTitulo').textContent = '📲 Plantillas de WhatsApp';
+    $('waqTitulo').innerHTML = ic('wa', 'ic-lg ic-wa') + ' Plantillas de WhatsApp';
     $('waqSub').textContent = 'Envía enlaces y respuestas oficiales en 1 clic (para clientes o personas nuevas).';
     $('waqTel').value = '';
     waqPintarChips();
